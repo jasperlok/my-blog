@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+  <meta name="generator" content="distill" />
+
+  <style type="text/css">
+  /* Hide doc at startup (prevent jankiness while JS renders/transforms) */
+  body {
+    visibility: hidden;
+  }
+  </style>
+
+ <!--radix_placeholder_import_source-->
+ <!--/radix_placeholder_import_source-->
+
+<style type="text/css">code{white-space: pre;}</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  { color: #00769e; background-color: #f1f3f5; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span { color: #00769e; } /* Normal */
+code span.al { color: #ad0000; } /* Alert */
+code span.an { color: #5e5e5e; } /* Annotation */
+code span.at { color: #657422; } /* Attribute */
+code span.bn { color: #ad0000; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #00769e; } /* ControlFlow */
+code span.ch { color: #20794d; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #5e5e5e; } /* Comment */
+code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+code span.dt { color: #ad0000; } /* DataType */
+code span.dv { color: #ad0000; } /* DecVal */
+code span.er { color: #ad0000; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #ad0000; } /* Float */
+code span.fu { color: #4758ab; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #5e5e5e; } /* Information */
+code span.kw { color: #00769e; } /* Keyword */
+code span.op { color: #5e5e5e; } /* Operator */
+code span.ot { color: #00769e; } /* Other */
+code span.pp { color: #ad0000; } /* Preprocessor */
+code span.sc { color: #5e5e5e; } /* SpecialChar */
+code span.ss { color: #20794d; } /* SpecialString */
+code span.st { color: #20794d; } /* String */
+code span.va { color: #111111; } /* Variable */
+code span.vs { color: #20794d; } /* VerbatimString */
+code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+</style>
+
+<style>
+  div.csl-bib-body { }
+  div.csl-entry {
+    clear: both;
+    }
+  .hanging div.csl-entry {
+    margin-left:2em;
+    text-indent:-2em;
+  }
+  div.csl-left-margin {
+    min-width:2em;
+    float:left;
+  }
+  div.csl-right-inline {
+    margin-left:2em;
+    padding-left:1em;
+  }
+  div.csl-indent {
+    margin-left: 2em;
+  }
+</style>
+
+  <!--radix_placeholder_meta_tags-->
+  <title>When predictors change: time-dependent survival analysis in R</title>
+
+  <meta property="description" itemprop="description" content="Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations."/>
+
+
+  <!--  https://schema.org/Article -->
+  <meta property="article:published" itemprop="datePublished" content="2026-10-04"/>
+  <meta property="article:created" itemprop="dateCreated" content="2026-10-04"/>
+  <meta name="article:author" content="Jasper Lok"/>
+
+  <!--  https://developers.facebook.com/docs/sharing/webmasters#markup -->
+  <meta property="og:title" content="When predictors change: time-dependent survival analysis in R"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:description" content="Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations."/>
+  <meta property="og:locale" content="en_US"/>
+
+  <!--  https://dev.twitter.com/cards/types/summary -->
+  <meta property="twitter:card" content="summary"/>
+  <meta property="twitter:title" content="When predictors change: time-dependent survival analysis in R"/>
+  <meta property="twitter:description" content="Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations."/>
+
+  <!--/radix_placeholder_meta_tags-->
+  
+  <meta name="citation_reference" content="citation_title=Using time dependent covariates and time dependent coefficients in the cox model;citation_author=Terry Therneau;citation_author=Cynthia Crowson;citation_author=Elizabeth Atkinson"/>
+  <meta name="citation_reference" content="citation_title=condSURV: Estimation of the conditional survival function for ordered multivariate failure time data;citation_author=condSURV: Estimation of the conditional survival function for ordered multivariate failure time data"/>
+  <!--radix_placeholder_rmarkdown_metadata-->
+
+  <script type="text/json" id="radix-rmarkdown-metadata">
+  {"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["title","description","author","date","output","bibliography","biblio-style","link-citations","categories"]}},"value":[{"type":"character","attributes":{},"value":["When predictors change: time-dependent survival analysis in R"]},{"type":"character","attributes":{},"value":["Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations.\n"]},{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","url"]}},"value":[{"type":"character","attributes":{},"value":["Jasper Lok"]},{"type":"character","attributes":{},"value":["https://jasperlok.netlify.app/"]}]}]},{"type":"character","attributes":{},"value":["2026-10-04"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["distill::distill_article"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["toc","toc_depth","self_contained"]}},"value":[{"type":"logical","attributes":{},"value":[true]},{"type":"integer","attributes":{},"value":[4]},{"type":"logical","attributes":{},"value":[false]}]}]},{"type":"character","attributes":{},"value":["ref.bib"]},{"type":"character","attributes":{},"value":["apa"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["Machine Learning","Survival Model"]}]}
+  </script>
+  <!--/radix_placeholder_rmarkdown_metadata-->
+  
+  <script type="text/json" id="radix-resource-manifest">
+  {"type":"character","attributes":{},"value":["image/justin-veenema-gf03H-I7C9Y-unsplash.jpg","image/oladimeji-ajegbile-URkqBy5EuPg-unsplash.jpg","ref.bib","survival_time-dependent_files/figure-html5/ph-plot-1.png","survival_time-dependent_files/figure-html5/varying-plot-1.png"]}
+  </script>
+  <!--radix_placeholder_navigation_in_header-->
+  <!--/radix_placeholder_navigation_in_header-->
+  <!--radix_placeholder_distill-->
+
+  <style type="text/css">
+
+  body {
+    background-color: white;
+  }
+
+  .pandoc-table {
+    width: 100%;
+  }
+
+  .pandoc-table>caption {
+    margin-bottom: 10px;
+  }
+
+  .pandoc-table th:not([align]) {
+    text-align: left;
+  }
+
+  .pagedtable-footer {
+    font-size: 15px;
+  }
+
+  d-byline .byline {
+    grid-template-columns: 2fr 2fr;
+  }
+
+  d-byline .byline h3 {
+    margin-block-start: 1.5em;
+  }
+
+  d-byline .byline .authors-affiliations h3 {
+    margin-block-start: 0.5em;
+  }
+
+  .authors-affiliations .orcid-id {
+    width: 16px;
+    height:16px;
+    margin-left: 4px;
+    margin-right: 4px;
+    vertical-align: middle;
+    padding-bottom: 2px;
+  }
+
+  d-title .dt-tags {
+    margin-top: 1em;
+    grid-column: text;
+  }
+
+  .dt-tags .dt-tag {
+    text-decoration: none;
+    display: inline-block;
+    color: rgba(0,0,0,0.6);
+    padding: 0em 0.4em;
+    margin-right: 0.5em;
+    margin-bottom: 0.4em;
+    font-size: 70%;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  d-article table.gt_table td,
+  d-article table.gt_table th {
+    border-bottom: none;
+    font-size: 100%;
+  }
+
+  .html-widget {
+    margin-bottom: 2.0em;
+  }
+
+  .l-screen-inset {
+    padding-right: 16px;
+  }
+
+  .l-screen .caption {
+    margin-left: 10px;
+  }
+
+  .shaded {
+    background: rgb(247, 247, 247);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .shaded .html-widget {
+    margin-bottom: 0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .shaded .shaded-content {
+    background: white;
+  }
+
+  .text-output {
+    margin-top: 0;
+    line-height: 1.5em;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  hr.section-separator {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    margin: 0px;
+  }
+
+
+  d-byline {
+    border-top: none;
+  }
+
+  d-article {
+    padding-top: 2.5rem;
+    padding-bottom: 30px;
+    border-top: none;
+  }
+
+  d-appendix {
+    padding-top: 30px;
+  }
+
+  d-article>p>img {
+    width: 100%;
+  }
+
+  d-article h2 {
+    margin: 1rem 0 1.5rem 0;
+  }
+
+  d-article h3 {
+    margin-top: 1.5rem;
+  }
+
+  d-article iframe {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 2.0em;
+    width: 100%;
+  }
+
+  /* Tweak code blocks */
+
+  d-article div.sourceCode code,
+  d-article pre code {
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  }
+
+  d-article pre,
+  d-article div.sourceCode,
+  d-article div.sourceCode pre {
+    overflow: auto;
+  }
+
+  d-article div.sourceCode {
+    background-color: white;
+  }
+
+  d-article div.sourceCode pre {
+    padding-left: 10px;
+    font-size: 12px;
+    border-left: 2px solid rgba(0,0,0,0.1);
+  }
+
+  d-article pre {
+    font-size: 12px;
+    color: black;
+    background: none;
+    margin-top: 0;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 1.5;
+
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+  }
+
+  d-article pre a {
+    border-bottom: none;
+  }
+
+  d-article pre a:hover {
+    border-bottom: none;
+    text-decoration: underline;
+  }
+
+  d-article details {
+    grid-column: text;
+    margin-bottom: 0.8em;
+  }
+
+  @media(min-width: 768px) {
+
+  d-article pre,
+  d-article div.sourceCode,
+  d-article div.sourceCode pre {
+    overflow: visible !important;
+  }
+
+  d-article div.sourceCode pre {
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  /* tweak for Pandoc numbered line within distill */
+  d-article pre.numberSource code > span {
+      left: -2em;
+  }
+
+  d-article pre {
+    font-size: 14px;
+  }
+
+  }
+
+  figure img.external {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  /* CSS for d-contents */
+
+  .d-contents {
+    grid-column: text;
+    color: rgba(0,0,0,0.8);
+    font-size: 0.9em;
+    padding-bottom: 1em;
+    margin-bottom: 1em;
+    padding-bottom: 0.5em;
+    margin-bottom: 1em;
+    padding-left: 0.25em;
+    justify-self: start;
+  }
+
+  @media(min-width: 1000px) {
+    .d-contents.d-contents-float {
+      height: 0;
+      grid-column-start: 1;
+      grid-column-end: 4;
+      justify-self: center;
+      padding-right: 3em;
+      padding-left: 2em;
+    }
+  }
+
+  .d-contents nav h3 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 1em;
+  }
+
+  .d-contents li {
+    list-style-type: none
+  }
+
+  .d-contents nav > ul {
+    padding-left: 0;
+  }
+
+  .d-contents ul {
+    padding-left: 1em
+  }
+
+  .d-contents nav ul li {
+    margin-top: 0.6em;
+    margin-bottom: 0.2em;
+  }
+
+  .d-contents nav a {
+    font-size: 13px;
+    border-bottom: none;
+    text-decoration: none
+    color: rgba(0, 0, 0, 0.8);
+  }
+
+  .d-contents nav a:hover {
+    text-decoration: underline solid rgba(0, 0, 0, 0.6)
+  }
+
+  .d-contents nav > ul > li > a {
+    font-weight: 600;
+  }
+
+  .d-contents nav > ul > li > ul {
+    font-weight: inherit;
+  }
+
+  .d-contents nav > ul > li > ul > li {
+    margin-top: 0.2em;
+  }
+
+
+  .d-contents nav ul {
+    margin-top: 0;
+    margin-bottom: 0.25em;
+  }
+
+  .d-article-with-toc h2:nth-child(2) {
+    margin-top: 0;
+  }
+
+
+  /* Figure */
+
+  .figure {
+    position: relative;
+    margin-bottom: 2.5em;
+    margin-top: 1.5em;
+  }
+
+  .figure .caption {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 12px;
+    line-height: 1.5em;
+  }
+
+  .figure img.external {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  .figure .caption a {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .figure .caption b,
+  .figure .caption strong, {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 1.0);
+  }
+
+  /* Citations */
+
+  d-article .citation {
+    color: inherit;
+    cursor: inherit;
+  }
+
+  div.hanging-indent{
+    margin-left: 1em; text-indent: -1em;
+  }
+
+  /* Citation hover box */
+
+  .tippy-box[data-theme~=light-border] {
+    background-color: rgba(250, 250, 250, 0.95);
+  }
+
+  .tippy-content > p {
+    margin-bottom: 0;
+    padding: 2px;
+  }
+
+
+  /* Tweak 1000px media break to show more text */
+
+  @media(min-width: 1000px) {
+    .base-grid,
+    distill-header,
+    d-title,
+    d-abstract,
+    d-article,
+    d-appendix,
+    distill-appendix,
+    d-byline,
+    d-footnote-list,
+    d-citation-list,
+    distill-footer {
+      grid-template-columns: [screen-start] 1fr [page-start kicker-start] 80px [middle-start] 50px [text-start kicker-end] 65px 65px 65px 65px 65px 65px 65px 65px [text-end gutter-start] 65px [middle-end] 65px [page-end gutter-end] 1fr [screen-end];
+      grid-column-gap: 16px;
+    }
+
+    .grid {
+      grid-column-gap: 16px;
+    }
+
+    d-article {
+      font-size: 1.06rem;
+      line-height: 1.7em;
+    }
+    figure .caption, .figure .caption, figure figcaption {
+      font-size: 13px;
+    }
+  }
+
+  @media(min-width: 1180px) {
+    .base-grid,
+    distill-header,
+    d-title,
+    d-abstract,
+    d-article,
+    d-appendix,
+    distill-appendix,
+    d-byline,
+    d-footnote-list,
+    d-citation-list,
+    distill-footer {
+      grid-template-columns: [screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] 60px 60px 60px 60px 60px 60px 60px 60px [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];
+      grid-column-gap: 32px;
+    }
+
+    .grid {
+      grid-column-gap: 32px;
+    }
+  }
+
+
+  /* Get the citation styles for the appendix (not auto-injected on render since
+     we do our own rendering of the citation appendix) */
+
+  d-appendix .citation-appendix,
+  .d-appendix .citation-appendix {
+    font-size: 11px;
+    line-height: 15px;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    padding-left: 18px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.02);
+    padding: 10px 18px;
+    border-radius: 3px;
+    color: rgba(150, 150, 150, 1);
+    overflow: hidden;
+    margin-top: -12px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* Include appendix styles here so they can be overridden */
+
+  d-appendix {
+    contain: layout style;
+    font-size: 0.8em;
+    line-height: 1.7em;
+    margin-top: 60px;
+    margin-bottom: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    color: rgba(0,0,0,0.5);
+    padding-top: 60px;
+    padding-bottom: 48px;
+  }
+
+  d-appendix h3 {
+    grid-column: page-start / text-start;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 1em;
+    margin-bottom: 0;
+    color: rgba(0,0,0,0.65);
+  }
+
+  d-appendix h3 + * {
+    margin-top: 1em;
+  }
+
+  d-appendix ol {
+    padding: 0 0 0 15px;
+  }
+
+  @media (min-width: 768px) {
+    d-appendix ol {
+      padding: 0 0 0 30px;
+      margin-left: -30px;
+    }
+  }
+
+  d-appendix li {
+    margin-bottom: 1em;
+  }
+
+  d-appendix a {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  d-appendix > * {
+    grid-column: text;
+  }
+
+  d-appendix > d-footnote-list,
+  d-appendix > d-citation-list,
+  d-appendix > distill-appendix {
+    grid-column: screen;
+  }
+
+  /* Include footnote styles here so they can be overridden */
+
+  d-footnote-list {
+    contain: layout style;
+  }
+
+  d-footnote-list > * {
+    grid-column: text;
+  }
+
+  d-footnote-list a.footnote-backlink {
+    color: rgba(0,0,0,0.3);
+    padding-left: 0.5em;
+  }
+
+
+
+  /* Anchor.js */
+
+  .anchorjs-link {
+    /*transition: all .25s linear; */
+    text-decoration: none;
+    border-bottom: none;
+  }
+  *:hover > .anchorjs-link {
+    margin-left: -1.125em !important;
+    text-decoration: none;
+    border-bottom: none;
+  }
+
+  /* Social footer */
+
+  .social_footer {
+    margin-top: 30px;
+    margin-bottom: 0;
+    color: rgba(0,0,0,0.67);
+  }
+
+  .disqus-comments {
+    margin-right: 30px;
+  }
+
+  .disqus-comment-count {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+
+  #disqus_thread {
+    margin-top: 30px;
+  }
+
+  .article-sharing a {
+    border-bottom: none;
+    margin-right: 8px;
+  }
+
+  .article-sharing a:hover {
+    border-bottom: none;
+  }
+
+  .sidebar-section.subscribe {
+    font-size: 12px;
+    line-height: 1.6em;
+  }
+
+  .subscribe p {
+    margin-bottom: 0.5em;
+  }
+
+
+  .article-footer .subscribe {
+    font-size: 15px;
+    margin-top: 45px;
+  }
+
+
+  .sidebar-section.custom {
+    font-size: 12px;
+    line-height: 1.6em;
+  }
+
+  .custom p {
+    margin-bottom: 0.5em;
+  }
+
+  /* Styles for listing layout (hide title) */
+  .layout-listing d-title, .layout-listing .d-title {
+    display: none;
+  }
+
+  /* Styles for posts lists (not auto-injected) */
+
+
+  .posts-with-sidebar {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .posts-list .description h2,
+  .posts-list .description p {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .posts-list .description h2 {
+    font-weight: 700;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .posts-list h2.post-tag {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    padding-bottom: 12px;
+  }
+  .posts-list {
+    margin-top: 60px;
+    margin-bottom: 24px;
+  }
+
+  .posts-list .post-preview {
+    text-decoration: none;
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 24px 0;
+  }
+
+  .post-preview-last {
+    border-bottom: none !important;
+  }
+
+  .posts-list .posts-list-caption {
+    grid-column: screen;
+    font-weight: 400;
+  }
+
+  .posts-list .post-preview h2 {
+    margin: 0 0 6px 0;
+    line-height: 1.2em;
+    font-style: normal;
+    font-size: 24px;
+  }
+
+  .posts-list .post-preview p {
+    margin: 0 0 12px 0;
+    line-height: 1.4em;
+    font-size: 16px;
+  }
+
+  .posts-list .post-preview .thumbnail {
+    box-sizing: border-box;
+    margin-bottom: 24px;
+    position: relative;
+    max-width: 500px;
+  }
+  .posts-list .post-preview img {
+    width: 100%;
+    display: block;
+  }
+
+  .posts-list .metadata {
+    font-size: 12px;
+    line-height: 1.4em;
+    margin-bottom: 18px;
+  }
+
+  .posts-list .metadata > * {
+    display: inline-block;
+  }
+
+  .posts-list .metadata .publishedDate {
+    margin-right: 2em;
+  }
+
+  .posts-list .metadata .dt-authors {
+    display: block;
+    margin-top: 0.3em;
+    margin-right: 2em;
+  }
+
+  .posts-list .dt-tags {
+    display: block;
+    line-height: 1em;
+  }
+
+  .posts-list .dt-tags .dt-tag {
+    display: inline-block;
+    color: rgba(0,0,0,0.6);
+    padding: 0.3em 0.4em;
+    margin-right: 0.2em;
+    margin-bottom: 0.4em;
+    font-size: 60%;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .posts-list img {
+    opacity: 1;
+  }
+
+  .posts-list img[data-src] {
+    opacity: 0;
+  }
+
+  .posts-more {
+    clear: both;
+  }
+
+
+  .posts-sidebar {
+    font-size: 16px;
+  }
+
+  .posts-sidebar h3 {
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .sidebar-section {
+    margin-bottom: 30px;
+  }
+
+  .categories ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .categories li {
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 0;
+  }
+
+  .categories li>a {
+    border-bottom: none;
+  }
+
+  .categories li>a:hover {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  }
+
+  .categories .active {
+    font-weight: 600;
+  }
+
+  .categories .category-count {
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+
+  @media(min-width: 768px) {
+    .posts-list .post-preview h2 {
+      font-size: 26px;
+    }
+    .posts-list .post-preview .thumbnail {
+      float: right;
+      width: 30%;
+      margin-bottom: 0;
+    }
+    .posts-list .post-preview .description {
+      float: left;
+      width: 45%;
+    }
+    .posts-list .post-preview .metadata {
+      float: left;
+      width: 20%;
+      margin-top: 8px;
+    }
+    .posts-list .post-preview p {
+      margin: 0 0 12px 0;
+      line-height: 1.5em;
+      font-size: 16px;
+    }
+    .posts-with-sidebar .posts-list {
+      float: left;
+      width: 75%;
+    }
+    .posts-with-sidebar .posts-sidebar {
+      float: right;
+      width: 20%;
+      margin-top: 60px;
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+  }
+
+
+  /* Improve display for browsers without grid (IE/Edge <= 15) */
+
+  .downlevel {
+    line-height: 1.6em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+  }
+
+  .downlevel .d-title {
+    padding-top: 6rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .downlevel .d-title h1 {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.1em;
+    margin: 0 0 0.5rem;
+  }
+
+  .downlevel .d-title p {
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.55em;
+    margin-top: 0;
+  }
+
+  .downlevel .d-byline {
+    padding-top: 0.8em;
+    padding-bottom: 0.8em;
+    font-size: 0.8rem;
+    line-height: 1.8em;
+  }
+
+  .downlevel .section-separator {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .downlevel .d-article {
+    font-size: 1.06rem;
+    line-height: 1.7em;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+
+
+  .downlevel .d-appendix {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
+    font-size: 0.8em;
+    line-height: 1.7em;
+    margin-bottom: 0;
+    color: rgba(0,0,0,0.5);
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .downlevel .footnotes ol {
+    padding-left: 13px;
+  }
+
+  .downlevel .base-grid,
+  .downlevel .distill-header,
+  .downlevel .d-title,
+  .downlevel .d-abstract,
+  .downlevel .d-article,
+  .downlevel .d-appendix,
+  .downlevel .distill-appendix,
+  .downlevel .d-byline,
+  .downlevel .d-footnote-list,
+  .downlevel .d-citation-list,
+  .downlevel .distill-footer,
+  .downlevel .appendix-bottom,
+  .downlevel .posts-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media(min-width: 768px) {
+    .downlevel .base-grid,
+    .downlevel .distill-header,
+    .downlevel .d-title,
+    .downlevel .d-abstract,
+    .downlevel .d-article,
+    .downlevel .d-appendix,
+    .downlevel .distill-appendix,
+    .downlevel .d-byline,
+    .downlevel .d-footnote-list,
+    .downlevel .d-citation-list,
+    .downlevel .distill-footer,
+    .downlevel .appendix-bottom,
+    .downlevel .posts-container {
+    padding-left: 150px;
+    padding-right: 150px;
+    max-width: 900px;
+  }
+  }
+
+  .downlevel pre code {
+    display: block;
+    border-left: 2px solid rgba(0, 0, 0, .1);
+    padding: 0 0 0 20px;
+    font-size: 14px;
+  }
+
+  .downlevel code, .downlevel pre {
+    color: black;
+    background: none;
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 1.5;
+
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+  }
+
+  .downlevel .posts-list .post-preview {
+    color: inherit;
+  }
+
+
+
+  </style>
+
+  <script type="application/javascript">
+
+  function is_downlevel_browser() {
+    if (bowser.isUnsupportedBrowser({ msie: "12", msedge: "16"},
+                                   window.navigator.userAgent)) {
+      return true;
+    } else {
+      return window.load_distill_framework === undefined;
+    }
+  }
+
+  // show body when load is complete
+  function on_load_complete() {
+
+    // add anchors
+    if (window.anchors) {
+      window.anchors.options.placement = 'left';
+      window.anchors.add('d-article > h2, d-article > h3, d-article > h4, d-article > h5');
+    }
+
+
+    // set body to visible
+    document.body.style.visibility = 'visible';
+
+    // force redraw for leaflet widgets
+    if (window.HTMLWidgets) {
+      var maps = window.HTMLWidgets.findAll(".leaflet");
+      $.each(maps, function(i, el) {
+        var map = this.getMap();
+        map.invalidateSize();
+        map.eachLayer(function(layer) {
+          if (layer instanceof L.TileLayer)
+            layer.redraw();
+        });
+      });
+    }
+
+    // trigger 'shown' so htmlwidgets resize
+    $('d-article').trigger('shown');
+  }
+
+  function init_distill() {
+
+    init_common();
+
+    // create front matter
+    var front_matter = $('<d-front-matter></d-front-matter>');
+    $('#distill-front-matter').wrap(front_matter);
+
+    // create d-title
+    $('.d-title').changeElementType('d-title');
+
+    // separator
+    var separator = '<hr class="section-separator" style="clear: both"/>';
+    // prepend separator above appendix
+    $('.d-byline').before(separator);
+    $('.d-article').before(separator);
+
+    // create d-byline
+    var byline = $('<d-byline></d-byline>');
+    $('.d-byline').replaceWith(byline);
+
+    // create d-article
+    var article = $('<d-article></d-article>');
+    $('.d-article').wrap(article).children().unwrap();
+
+    // move posts container into article
+    $('.posts-container').appendTo($('d-article'));
+
+    // create d-appendix
+    $('.d-appendix').changeElementType('d-appendix');
+
+    // flag indicating that we have appendix items
+    var appendix = $('.appendix-bottom').children('h3').length > 0;
+
+    // replace footnotes with <d-footnote>
+    $('.footnote-ref').each(function(i, val) {
+      appendix = true;
+      var href = $(this).attr('href');
+      var id = href.replace('#', '');
+      var fn = $('#' + id);
+      var fn_p = $('#' + id + '>p');
+      fn_p.find('.footnote-back').remove();
+      var text = fn_p.html();
+      var dtfn = $('<d-footnote></d-footnote>');
+      dtfn.html(text);
+      $(this).replaceWith(dtfn);
+    });
+    // remove footnotes
+    $('.footnotes').remove();
+
+    // move refs into #references-listing
+    $('#references-listing').replaceWith($('#refs'));
+
+    $('h1.appendix, h2.appendix').each(function(i, val) {
+      $(this).changeElementType('h3');
+    });
+    $('h3.appendix').each(function(i, val) {
+      var id = $(this).attr('id');
+      $('.d-contents a[href="#' + id + '"]').parent().remove();
+      appendix = true;
+      $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('d-appendix'));
+    });
+
+    // show d-appendix if we have appendix content
+    $("d-appendix").css('display', appendix ? 'grid' : 'none');
+
+    // localize layout chunks to just output
+    $('.layout-chunk').each(function(i, val) {
+
+      // capture layout
+      var layout = $(this).attr('data-layout');
+
+      // apply layout to markdown level block elements
+      var elements = $(this).children().not('details, div.sourceCode, pre, script');
+      elements.each(function(i, el) {
+        var layout_div = $('<div class="' + layout + '"></div>');
+        if (layout_div.hasClass('shaded')) {
+          var shaded_content = $('<div class="shaded-content"></div>');
+          $(this).wrap(shaded_content);
+          $(this).parent().wrap(layout_div);
+        } else {
+          $(this).wrap(layout_div);
+        }
+      });
+
+
+      // unwrap the layout-chunk div
+      $(this).children().unwrap();
+    });
+
+    // remove code block used to force  highlighting css
+    $('.distill-force-highlighting-css').parent().remove();
+
+    // remove empty line numbers inserted by pandoc when using a
+    // custom syntax highlighting theme, except when numbering line
+    // in code chunk
+    $('pre:not(.numberLines) code.sourceCode a:empty').remove();
+
+    // load distill framework
+    load_distill_framework();
+
+    // wait for window.distillRunlevel == 4 to do post processing
+    function distill_post_process() {
+
+      if (!window.distillRunlevel || window.distillRunlevel < 4)
+        return;
+
+      // hide author/affiliations entirely if we have no authors
+      var front_matter = JSON.parse($("#distill-front-matter").html());
+      var have_authors = front_matter.authors && front_matter.authors.length > 0;
+      if (!have_authors)
+        $('d-byline').addClass('hidden');
+
+      // article with toc class
+      $('.d-contents').parent().addClass('d-article-with-toc');
+
+      // strip links that point to #
+      $('.authors-affiliations').find('a[href="#"]').removeAttr('href');
+
+      // add orcid ids
+      $('.authors-affiliations').find('.author').each(function(i, el) {
+        var orcid_id = front_matter.authors[i].orcidID;
+        var author_name = front_matter.authors[i].author
+        if (orcid_id) {
+          var a = $('<a></a>');
+          a.attr('href', 'https://orcid.org/' + orcid_id);
+          var img = $('<img></img>');
+          img.addClass('orcid-id');
+          img.attr('alt', author_name ? 'ORCID ID for ' + author_name : 'ORCID ID');
+          img.attr('src','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==');
+          a.append(img);
+          $(this).append(a);
+        }
+      });
+
+      // hide elements of author/affiliations grid that have no value
+      function hide_byline_column(caption) {
+        $('d-byline').find('h3:contains("' + caption + '")').parent().css('visibility', 'hidden');
+      }
+
+      // affiliations
+      var have_affiliations = false;
+      for (var i = 0; i<front_matter.authors.length; ++i) {
+        var author = front_matter.authors[i];
+        if (author.affiliation !== "&nbsp;") {
+          have_affiliations = true;
+          break;
+        }
+      }
+      if (!have_affiliations)
+        $('d-byline').find('h3:contains("Affiliations")').css('visibility', 'hidden');
+
+      // published date
+      if (!front_matter.publishedDate)
+        hide_byline_column("Published");
+
+      // document object identifier
+      var doi = $('d-byline').find('h3:contains("DOI")');
+      var doi_p = doi.next().empty();
+      if (!front_matter.doi) {
+        // if we have a citation and valid citationText then link to that
+        if ($('#citation').length > 0 && front_matter.citationText) {
+          doi.html('Citation');
+          $('<a href="#citation"></a>')
+            .text(front_matter.citationText)
+            .appendTo(doi_p);
+        } else {
+          hide_byline_column("DOI");
+        }
+      } else {
+        $('<a></a>')
+           .attr('href', "https://doi.org/" + front_matter.doi)
+           .html(front_matter.doi)
+           .appendTo(doi_p);
+      }
+
+       // change plural form of authors/affiliations
+      if (front_matter.authors.length === 1) {
+        var grid = $('.authors-affiliations');
+        grid.children('h3:contains("Authors")').text('Author');
+        grid.children('h3:contains("Affiliations")').text('Affiliation');
+      }
+
+      // remove d-appendix and d-footnote-list local styles
+      $('d-appendix > style:first-child').remove();
+      $('d-footnote-list > style:first-child').remove();
+
+      // move appendix-bottom entries to the bottom
+      $('.appendix-bottom').appendTo('d-appendix').children().unwrap();
+      $('.appendix-bottom').remove();
+
+      // hoverable references
+      $('span.citation[data-cites]').each(function() {
+        const citeChild = $(this).children()[0]
+        // Do not process if @xyz has been used without escaping and without bibliography activated
+        // https://github.com/rstudio/distill/issues/466
+        if (citeChild === undefined) return true
+
+        if (citeChild.nodeName == "D-FOOTNOTE") {
+          var fn = citeChild
+          $(this).html(fn.shadowRoot.querySelector("sup"))
+          $(this).id = fn.id
+          fn.remove()
+        }
+        var refs = $(this).attr('data-cites').split(" ");
+        var refHtml = refs.map(function(ref) {
+          // Could use CSS.escape too here, we insure backward compatibility in navigator
+          return "<p>" + $('div[id="ref-' + ref + '"]').html() + "</p>";
+        }).join("\n");
+        window.tippy(this, {
+          allowHTML: true,
+          content: refHtml,
+          maxWidth: 500,
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start'
+        });
+      });
+
+      // fix footnotes in tables (#411)
+      // replacing broken distill.pub feature
+      $('table d-footnote').each(function() {
+        // we replace internal showAtNode methode which is triggered when hovering a footnote
+        this.hoverBox.showAtNode = function(node) {
+          // ported from https://github.com/distillpub/template/pull/105/files
+          calcOffset = function(elem) {
+              let x = elem.offsetLeft;
+              let y = elem.offsetTop;
+              // Traverse upwards until an `absolute` element is found or `elem`
+              // becomes null.
+              while (elem = elem.offsetParent && elem.style.position != 'absolute') {
+                  x += elem.offsetLeft;
+                  y += elem.offsetTop;
+              }
+
+              return { left: x, top: y };
+          }
+          // https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetTop
+          const bbox = node.getBoundingClientRect();
+          const offset = calcOffset(node);
+          this.show([offset.left + bbox.width, offset.top + bbox.height]);
+        }
+      })
+
+      // clear polling timer
+      clearInterval(tid);
+
+      // show body now that everything is ready
+      on_load_complete();
+    }
+
+    var tid = setInterval(distill_post_process, 50);
+    distill_post_process();
+
+  }
+
+  function init_downlevel() {
+
+    init_common();
+
+     // insert hr after d-title
+    $('.d-title').after($('<hr class="section-separator"/>'));
+
+    // check if we have authors
+    var front_matter = JSON.parse($("#distill-front-matter").html());
+    var have_authors = front_matter.authors && front_matter.authors.length > 0;
+
+    // manage byline/border
+    if (!have_authors)
+      $('.d-byline').remove();
+    $('.d-byline').after($('<hr class="section-separator"/>'));
+    $('.d-byline a').remove();
+
+    // remove toc
+    $('.d-contents').remove();
+
+    // move appendix elements
+    $('h1.appendix, h2.appendix').each(function(i, val) {
+      $(this).changeElementType('h3');
+    });
+    $('h3.appendix').each(function(i, val) {
+      $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('.d-appendix'));
+    });
+
+
+    // inject headers into references and footnotes
+    var refs_header = $('<h3></h3>');
+    refs_header.text('References');
+    $('#refs').prepend(refs_header);
+
+    var footnotes_header = $('<h3></h3');
+    footnotes_header.text('Footnotes');
+    $('.footnotes').children('hr').first().replaceWith(footnotes_header);
+
+    // move appendix-bottom entries to the bottom
+    $('.appendix-bottom').appendTo('.d-appendix').children().unwrap();
+    $('.appendix-bottom').remove();
+
+    // remove appendix if it's empty
+    if ($('.d-appendix').children().length === 0)
+      $('.d-appendix').remove();
+
+    // prepend separator above appendix
+    $('.d-appendix').before($('<hr class="section-separator" style="clear: both"/>'));
+
+    // trim code
+    $('pre>code').each(function(i, val) {
+      $(this).html($.trim($(this).html()));
+    });
+
+    // move posts-container right before article
+    $('.posts-container').insertBefore($('.d-article'));
+
+    $('body').addClass('downlevel');
+
+    on_load_complete();
+  }
+
+
+  function init_common() {
+
+    // jquery plugin to change element types
+    (function($) {
+      $.fn.changeElementType = function(newType) {
+        var attrs = {};
+
+        $.each(this[0].attributes, function(idx, attr) {
+          attrs[attr.nodeName] = attr.nodeValue;
+        });
+
+        this.replaceWith(function() {
+          return $("<" + newType + "/>", attrs).append($(this).contents());
+        });
+      };
+    })(jQuery);
+
+    // prevent underline for linked images
+    $('a > img').parent().css({'border-bottom' : 'none'});
+
+    // mark non-body figures created by knitr chunks as 100% width
+    $('.layout-chunk').each(function(i, val) {
+      var figures = $(this).find('img, .html-widget');
+      // ignore leaflet img layers (#106)
+      figures = figures.filter(':not(img[class*="leaflet"])')
+      if ($(this).attr('data-layout') !== "l-body") {
+        figures.css('width', '100%');
+      } else {
+        figures.css('max-width', '100%');
+        figures.filter("[width]").each(function(i, val) {
+          var fig = $(this);
+          fig.css('width', fig.attr('width') + 'px');
+        });
+
+      }
+    });
+
+    // auto-append index.html to post-preview links in file: protocol
+    // and in rstudio ide preview
+    $('.post-preview').each(function(i, val) {
+      if (window.location.protocol === "file:")
+        $(this).attr('href', $(this).attr('href') + "index.html");
+    });
+
+    // get rid of index.html references in header
+    if (window.location.protocol !== "file:") {
+      $('.distill-site-header a[href]').each(function(i,val) {
+        $(this).attr('href', $(this).attr('href').replace(/^index[.]html/, "./"));
+      });
+    }
+
+    // add class to pandoc style tables
+    $('tr.header').parent('thead').parent('table').addClass('pandoc-table');
+    $('.kable-table').children('table').addClass('pandoc-table');
+
+    // add figcaption style to table captions
+    $('caption').parent('table').addClass("figcaption");
+
+    // initialize posts list
+    if (window.init_posts_list)
+      window.init_posts_list();
+
+    // implmement disqus comment link
+    $('.disqus-comment-count').click(function() {
+      window.headroom_prevent_pin = true;
+      $('#disqus_thread').toggleClass('hidden');
+      if (!$('#disqus_thread').hasClass('hidden')) {
+        var offset = $(this).offset();
+        $(window).resize();
+        $('html, body').animate({
+          scrollTop: offset.top - 35
+        });
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (is_downlevel_browser())
+      init_downlevel();
+    else
+      window.addEventListener('WebComponentsReady', init_distill);
+  });
+
+  </script>
+
+  <!--/radix_placeholder_distill-->
+  <script src="survival_time-dependent_files/header-attrs/header-attrs.js"></script>
+  <script src="survival_time-dependent_files/kePrint/kePrint.js"></script>
+  <link href="survival_time-dependent_files/lightable/lightable.css" rel="stylesheet" />
+  <link href="survival_time-dependent_files/bsTable/bootstrapTable.min.css" rel="stylesheet" />
+  <script src="survival_time-dependent_files/bsTable/bootstrapTable.js"></script>
+  <script src="survival_time-dependent_files/jquery/jquery-3.6.0.min.js"></script>
+  <script src="survival_time-dependent_files/popper/popper.min.js"></script>
+  <link href="survival_time-dependent_files/tippy/tippy.css" rel="stylesheet" />
+  <link href="survival_time-dependent_files/tippy/tippy-light-border.css" rel="stylesheet" />
+  <script src="survival_time-dependent_files/tippy/tippy.umd.min.js"></script>
+  <script src="survival_time-dependent_files/anchor/anchor.min.js"></script>
+  <script src="survival_time-dependent_files/bowser/bowser.min.js"></script>
+  <script src="survival_time-dependent_files/webcomponents/webcomponents.js"></script>
+  <script src="survival_time-dependent_files/distill/template.v2.js"></script>
+  <!--radix_placeholder_site_in_header-->
+  <!--/radix_placeholder_site_in_header-->
+
+
+</head>
+
+<body>
+
+<!--radix_placeholder_front_matter-->
+
+<script id="distill-front-matter" type="text/json">
+{"title":"When predictors change: time-dependent survival analysis in R","description":"Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations.","authors":[{"author":"Jasper Lok","authorURL":"https://jasperlok.netlify.app/","affiliation":"&nbsp;","affiliationURL":"#","orcidID":""}],"publishedDate":"2026-10-04T00:00:00.000+08:00","citationText":"Lok, 2026"}
+</script>
+
+<!--/radix_placeholder_front_matter-->
+<!--radix_placeholder_navigation_before_body-->
+<!--/radix_placeholder_navigation_before_body-->
+<!--radix_placeholder_site_before_body-->
+<!--/radix_placeholder_site_before_body-->
+
+<div class="d-title">
+<h1>When predictors change: time-dependent survival analysis in R</h1>
+
+<!--radix_placeholder_categories-->
+<div class="dt-tags">
+<div class="dt-tag">Machine Learning</div>
+<div class="dt-tag">Survival Model</div>
+</div>
+<!--/radix_placeholder_categories-->
+<p><p>Using breast cancer recurrence to explain start-stop data, time-dependent Cox models, and their limitations.</p></p>
+</div>
+
+<div class="d-byline">
+  Jasper Lok <a href="https://jasperlok.netlify.app/" class="uri">https://jasperlok.netlify.app/</a> 
+  
+<br/>2026-10-04
+</div>
+
+<div class="d-article">
+<div class="d-contents d-contents-float">
+<nav class="l-text toc figcaption" id="TOC">
+<h3>Contents</h3>
+<ul>
+<li><a href="#why-allow-predictors-to-change" id="toc-why-allow-predictors-to-change">Why allow predictors to change?</a>
+<ul>
+<li><a href="#two-different-meanings-of-time-dependence" id="toc-two-different-meanings-of-time-dependence">Two different meanings of time dependence</a></li>
+<li><a href="#when-is-this-approach-useful" id="toc-when-is-this-approach-useful">When is this approach useful?</a></li>
+</ul></li>
+<li><a href="#setup" id="toc-setup">Setup</a></li>
+<li><a href="#import-and-check-the-data" id="toc-import-and-check-the-data">Import and Check the Data</a></li>
+<li><a href="#convert-one-patient-into-one-or-more-intervals" id="toc-convert-one-patient-into-one-or-more-intervals">Convert one patient into one or more intervals</a>
+<ul>
+<li><a href="#describe-the-observed-exposure-time" id="toc-describe-the-observed-exposure-time">Describe the observed exposure time</a></li>
+</ul></li>
+<li><a href="#fit-the-time-dependent-cox-model" id="toc-fit-the-time-dependent-cox-model">Fit the time-dependent Cox model</a>
+<ul>
+<li><a href="#why-not-use-ever-had-recurrence-at-baseline" id="toc-why-not-use-ever-had-recurrence-at-baseline">Why not use ‘ever had recurrence’ at baseline?</a></li>
+</ul></li>
+<li><a href="#check-whether-the-recurrence-effect-changes-over-time" id="toc-check-whether-the-recurrence-effect-changes-over-time">Check whether the recurrence effect changes over time</a>
+<ul>
+<li><a href="#an-exploratory-time-dependent-coefficient" id="toc-an-exploratory-time-dependent-coefficient">An exploratory time-dependent coefficient</a></li>
+</ul></li>
+<li><a href="#sensitivity-to-when-recurrence-becomes-available" id="toc-sensitivity-to-when-recurrence-becomes-available">Sensitivity to when recurrence becomes available</a></li>
+<li><a href="#practical-considerations-advantages-and-limitations" id="toc-practical-considerations-advantages-and-limitations">Practical considerations, advantages, and limitations</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+</ul>
+</nav>
+</div>
+<h1 id="why-allow-predictors-to-change">Why allow predictors to change?</h1>
+<p>A conventional Cox model often uses information collected at the beginning of follow-up: age, tumour size, or treatment allocation. However, a patient’s condition can change. Someone who starts follow-up without a recurrence may experience one several months later. How should we represent that change when analysing subsequent death?</p>
+<p>In this post, we will reuse the German breast cancer data, <code>gbcsCS</code>, from the <code>condSURV</code> package. Our question is:</p>
+<blockquote>
+<p>Among patients still alive at the same time since the start of follow-up, how is a previously recorded recurrence associated with the instantaneous hazard of death, after adjustment for baseline characteristics?</p>
+</blockquote>
+<p>This is an <strong>association question</strong>, not an estimate of the effect of preventing recurrence. We will construct start-stop data, fit a time-dependent Cox model, interpret its results, and investigate whether a single recurrence hazard ratio adequately describes the data.</p>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/justin-veenema-gf03H-I7C9Y-unsplash.jpg" width="100%" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@justinveenema?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Justin Veenema</a> on <a href="https://unsplash.com/photos/neon-sign-reading-time-is-precious-gf03H-I7C9Y?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></p>
+<h2 id="two-different-meanings-of-time-dependence">Two different meanings of time dependence</h2>
+<p>A <strong>time-dependent covariate</strong> changes value during follow-up. Here, recurrence history starts at zero and becomes one after a recorded recurrence. A <strong>time-dependent coefficient</strong> means that the association of a predictor with the hazard changes with time. These are separate ideas: updating recurrence status does not automatically allow its hazard ratio to change.</p>
+<p>Our initial model is</p>
+<p><span class="math display">\[
+h_i(t \mid \mathcal H_i(t^-)) = h_0(t)
+\exp\{\beta_R R_i(t^-) + \boldsymbol\beta^\top \mathbf X_i\},
+\]</span></p>
+<p>where <span class="math inline">\(R_i(t^-)\)</span> indicates a recurrence recorded strictly before time <span class="math inline">\(t\)</span>, and <span class="math inline">\(\mathbf X_i\)</span> contains baseline characteristics. The model compares the information available immediately before each death. It initially assumes a constant recurrence hazard ratio, <span class="math inline">\(\exp(\beta_R)\)</span>.</p>
+<p>The practical rule is to use only information already available at the relevant time. The survival package’s time-dependent covariate vignette explains the risk-set construction and the distinction between covariates and coefficients <span class="citation" data-cites="TherneauTimeDependent">(<a href="#ref-TherneauTimeDependent" role="doc-biblioref">Therneau et al. 2026</a>)</span>.</p>
+<h2 id="when-is-this-approach-useful">When is this approach useful?</h2>
+<p>Use a time-dependent covariate when an exposure or characteristic changes after entry and its timing is recorded: treatment initiation, transplantation, a new diagnosis, or repeated measurements. You need a well-defined time origin, event indicator, end of observation, and dates for changes in the predictor.</p>
+<p>If predictors are all measured at baseline, an ordinary Cox model may suffice. If the concern is a baseline treatment effect that weakens over time, consider a time-dependent <em>coefficient</em>. If the goal is probabilities of being recurrence-free, living after recurrence, or dead, a multi-state model addresses those transitions more directly. For prognosis at a particular follow-up visit, a landmark analysis is another option, conditional on being alive at that visit.</p>
+<h1 id="setup">Setup</h1>
+<p>Install these packages once if needed; installation is deliberately separate from knitting the document.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/utils/install.packages.html'>install.packages</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"pacman"</span>, <span class='st'>"survival"</span>, <span class='st'>"condSURV"</span>, <span class='st'>"knitr"</span>, <span class='st'>"kableExtra"</span>,</span>
+<span>                   <span class='st'>"rmarkdown"</span>, <span class='st'>"distill"</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>First, load the packages used for the analysis.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'>pacman</span><span class='fu'>::</span><span class='fu'><a href='https://rdrr.io/pkg/pacman/man/p_load.html'>p_load</a></span><span class='op'>(</span><span class='va'>survival</span>, <span class='va'>condSURV</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>package &#39;cubature&#39; successfully unpacked and MD5 sums checked
+package &#39;crs&#39; successfully unpacked and MD5 sums checked
+package &#39;rngtools&#39; successfully unpacked and MD5 sums checked
+package &#39;np&#39; successfully unpacked and MD5 sums checked
+package &#39;doRNG&#39; successfully unpacked and MD5 sums checked
+package &#39;condSURV&#39; successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+    C:\Users\jaspe\AppData\Local\Temp\RtmpI7so50\downloaded_packages</code></pre>
+</div>
+<h1 id="import-and-check-the-data">Import and Check the Data</h1>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/utils/data.html'>data</a></span><span class='op'>(</span><span class='st'>"gbcsCS"</span>, package <span class='op'>=</span> <span class='st'>"condSURV"</span><span class='op'>)</span></span>
+<span><span class='va'>d</span> <span class='op'>&lt;-</span> <span class='va'>gbcsCS</span></span>
+<span><span class='va'>required</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"id"</span>, <span class='st'>"rectime"</span>, <span class='st'>"censrec"</span>, <span class='st'>"survtime"</span>, <span class='st'>"censdead"</span>, <span class='st'>"age"</span>,</span>
+<span>              <span class='st'>"menopause"</span>, <span class='st'>"hormone"</span>, <span class='st'>"size"</span>, <span class='st'>"grade"</span>, <span class='st'>"nodes"</span>,</span>
+<span>              <span class='st'>"prog_recp"</span>, <span class='st'>"estrg_recp"</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>required</span> <span class='op'><a href='https://rdrr.io/r/base/match.html'>%in%</a></span> <span class='fu'><a href='https://rdrr.io/r/base/names.html'>names</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>)</span><span class='op'>)</span>, <span class='op'>!</span><span class='fu'><a href='https://rdrr.io/r/base/duplicated.html'>anyDuplicated</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>id</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='va'>missing_count</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/colSums.html'>colSums</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/NA.html'>is.na</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>[</span><span class='va'>required</span><span class='op'>]</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span>variable <span class='op'>=</span> <span class='va'>required</span>, missing <span class='op'>=</span> <span class='va'>missing_count</span><span class='op'>)</span>, row.names <span class='op'>=</span> <span class='cn'>FALSE</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+variable
+</th>
+<th style="text-align:right;">
+missing
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+id
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rectime
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+censrec
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+survtime
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+censdead
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+age
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+menopause
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hormone
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+size
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grade
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+nodes
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prog_recp
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+estrg_recp
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='op'>!</span><span class='fu'><a href='https://rdrr.io/r/base/NA.html'>anyNA</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>[</span><span class='va'>required</span><span class='op'>]</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span> <span class='op'>&gt;</span> <span class='fl'>0</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span> <span class='op'><a href='https://rdrr.io/r/base/match.html'>%in%</a></span> <span class='fl'>0</span><span class='op'>:</span><span class='fl'>1</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'><a href='https://rdrr.io/r/base/match.html'>%in%</a></span> <span class='fl'>0</span><span class='op'>:</span><span class='fl'>1</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>&gt;</span> <span class='fl'>0</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>&lt;=</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>The condSURV documentation describes 686 patients with primary node-positive breast cancer <span class="citation" data-cites="condSURVManual">(<a href="#ref-condSURVManual" role="doc-biblioref"><span class="nocase">condSURV package authors</span>, n.d.</a>)</span>. <code>rectime</code> is time to recurrence or censoring, and <code>survtime</code> is time to death or censoring. Their event indicators are <code>censrec</code> and <code>censdead</code>, respectively: <strong>one means an observed event</strong> despite the variable names.</p>
+<p>We use the supplied elapsed times in days. The code below checks their consistency with the supplied date fields. These dates can represent the end of observation rather than an event; the indicators determine whether an event occurred.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>origin</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/as.Date.html'>as.Date</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>diagdateb</span>, format <span class='op'>=</span> <span class='st'>"%d-%m-%Y"</span><span class='op'>)</span></span>
+<span><span class='va'>rec_end</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/as.Date.html'>as.Date</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>recdate</span>, format <span class='op'>=</span> <span class='st'>"%d-%m-%Y"</span><span class='op'>)</span></span>
+<span><span class='va'>death_end</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/as.Date.html'>as.Date</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>deathdate</span>, format <span class='op'>=</span> <span class='st'>"%d-%m-%Y"</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='op'>!</span><span class='fu'><a href='https://rdrr.io/r/base/NA.html'>anyNA</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='va'>origin</span>, <span class='va'>rec_end</span>, <span class='va'>death_end</span><span class='op'>)</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/numeric.html'>as.numeric</a></span><span class='op'>(</span><span class='va'>rec_end</span> <span class='op'>-</span> <span class='va'>origin</span><span class='op'>)</span> <span class='op'>==</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/numeric.html'>as.numeric</a></span><span class='op'>(</span><span class='va'>death_end</span> <span class='op'>-</span> <span class='va'>origin</span><span class='op'>)</span> <span class='op'>==</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='va'>audit</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span></span>
+<span>  quantity <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"Patients"</span>, <span class='st'>"Recorded recurrences"</span>, <span class='st'>"Recorded deaths"</span>,</span>
+<span>               <span class='st'>"Recurrence at end of follow-up"</span>, <span class='st'>"Recurrence and death on same day"</span>,</span>
+<span>               <span class='st'>"Deaths without recorded recurrence"</span>, <span class='st'>"Recurrence observation ends before death follow-up, no recurrence"</span><span class='op'>)</span>,</span>
+<span>  count <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/nrow.html'>nrow</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span><span class='op'>)</span>,</span>
+<span>            <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>1</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>==</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span>,</span>
+<span>            <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>1</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span> <span class='op'>==</span> <span class='fl'>1</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>==</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span>,</span>
+<span>            <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>0</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span> <span class='op'>==</span> <span class='fl'>1</span><span class='op'>)</span>,</span>
+<span>            <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>0</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>&lt;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>audit</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+quantity
+</th>
+<th style="text-align:right;">
+count
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Patients
+</td>
+<td style="text-align:right;">
+686
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Recorded recurrences
+</td>
+<td style="text-align:right;">
+299
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Recorded deaths
+</td>
+<td style="text-align:right;">
+171
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Recurrence at end of follow-up
+</td>
+<td style="text-align:right;">
+38
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Recurrence and death on same day
+</td>
+<td style="text-align:right;">
+21
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Deaths without recorded recurrence
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Recurrence observation ends before death follow-up, no recurrence
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There are 686 patients, 299 recorded recurrences, and 171 deaths. All recorded deaths are among patients whose recurrence indicator is one. However, 21 deaths share the recorded recurrence day. The data cannot establish the within-day ordering for those patients.</p>
+<p>We retain <code>censdead</code> exactly as supplied. <strong>Equal recurrence and survival times do not establish death</strong>: both follow-up periods may simply end together. Likewise, a recurrence censoring time is not a recurrence date. These distinctions correct the event construction used in the earlier multi-state example.</p>
+<p>The absence of deaths without a recorded recurrence also limits how widely we should generalise this dataset’s relationship. Before substantive use, investigate how recurrence and death were recorded in the source study.</p>
+<h1 id="convert-one-patient-into-one-or-more-intervals">Convert one patient into one or more intervals</h1>
+<p>For a hypothetical patient with recurrence at day 400 and death at day 900, the required structure is:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Start</th>
+<th style="text-align: right;">Stop</th>
+<th style="text-align: right;">Prior recurrence</th>
+<th style="text-align: right;">Death at stop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Intervals are <span class="math inline">\((\text{start},\text{stop}]\)</span>. At day 400, the patient still contributes the pre-recurrence value; the new value applies afterward. This <strong>counting-process representation is not interval censoring</strong>. Splitting the record does not mean that the death time is only known to lie somewhere inside an interval.</p>
+<p>First, make the baseline covariates explicit. Age is scaled per ten years and tumour size per ten recorded units. Menopause, hormone treatment, and grade are categorical; we retain the original numeric category labels rather than infer labels from undocumented coding. Skewed node and receptor values use <code>log1p(x) = log(1 + x)</code> as a transparent working choice, not a demonstrated optimal functional form.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>d</span><span class='op'>$</span><span class='va'>age10</span> <span class='op'>&lt;-</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>age</span> <span class='op'>/</span> <span class='fl'>10</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>size10</span> <span class='op'>&lt;-</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>size</span> <span class='op'>/</span> <span class='fl'>10</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>menopause</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/factor.html'>factor</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>menopause</span><span class='op'>)</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>hormone</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/factor.html'>factor</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>hormone</span><span class='op'>)</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>grade</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/factor.html'>factor</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>grade</span><span class='op'>)</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>log_nodes</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>log1p</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>nodes</span><span class='op'>)</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>log_prog</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>log1p</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>prog_recp</span><span class='op'>)</span></span>
+<span><span class='va'>d</span><span class='op'>$</span><span class='va'>log_estrg</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>log1p</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>estrg_recp</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>Use <code>tmerge()</code> to define the observation window and death outcome, then update recurrence status <strong>only for observed recurrences</strong>.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>td</span> <span class='op'>&lt;-</span> <span class='fu'>tmerge</span><span class='op'>(</span>data1 <span class='op'>=</span> <span class='va'>d</span>, data2 <span class='op'>=</span> <span class='va'>d</span>, id <span class='op'>=</span> <span class='va'>id</span>,</span>
+<span>             death <span class='op'>=</span> <span class='fu'>event</span><span class='op'>(</span><span class='va'>survtime</span>, <span class='va'>censdead</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='va'>recurrences</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/subset.html'>subset</a></span><span class='op'>(</span><span class='va'>d</span>, <span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>1</span><span class='op'>)</span></span>
+<span><span class='va'>td</span> <span class='op'>&lt;-</span> <span class='fu'>tmerge</span><span class='op'>(</span>data1 <span class='op'>=</span> <span class='va'>td</span>, data2 <span class='op'>=</span> <span class='va'>recurrences</span>, id <span class='op'>=</span> <span class='va'>id</span>,</span>
+<span>             recurrence <span class='op'>=</span> <span class='fu'>tdc</span><span class='op'>(</span><span class='va'>rectime</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='co'># Check boundary updates and any out-of-range records before manipulating td.</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/print.html'>print</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/attr.html'>attr</a></span><span class='op'>(</span><span class='va'>td</span>, <span class='st'>"tcount"</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>           early late gap within boundary leading trailing tied
+death          0    0   0      0        0       0      686    0
+recurrence     0    0   0    261        0       0       38    0
+           missid
+death           0
+recurrence      0</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>example_id</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/utils/head.html'>head</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>id</span><span class='op'>[</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>1</span> <span class='op'>&amp;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>&lt;</span> <span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>]</span>, <span class='fl'>3</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>td</span><span class='op'>[</span><span class='va'>td</span><span class='op'>$</span><span class='va'>id</span> <span class='op'><a href='https://rdrr.io/r/base/match.html'>%in%</a></span> <span class='va'>example_id</span>,</span>
+<span>                <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"id"</span>, <span class='st'>"tstart"</span>, <span class='st'>"tstop"</span>, <span class='st'>"recurrence"</span>, <span class='st'>"death"</span><span class='op'>)</span><span class='op'>]</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:right;">
+id
+</th>
+<th style="text-align:right;">
+tstart
+</th>
+<th style="text-align:right;">
+tstop
+</th>
+<th style="text-align:right;">
+recurrence
+</th>
+<th style="text-align:right;">
+death
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+1337
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+1337
+</td>
+<td style="text-align:right;">
+2282
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+1420
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1420
+</td>
+<td style="text-align:right;">
+2006
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+1279
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+1279
+</td>
+<td style="text-align:right;">
+1456
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+1
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>tdc(rectime)</code> starts at zero and switches to one after the update time. A recurrence at the end of follow-up creates no post-recurrence exposure. If recurrence and death share a day, death therefore contributes to the group without a <em>prior</em> recorded recurrence. This is an explicit timing convention, not proof of biological ordering. Efron handling of tied death times later on does not resolve this ambiguity.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>td</span><span class='op'>$</span><span class='va'>tstart</span> <span class='op'>&lt;</span> <span class='va'>td</span><span class='op'>$</span><span class='va'>tstop</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>td</span><span class='op'>$</span><span class='va'>death</span><span class='op'>)</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span><span class='op'>)</span>,</span>
+<span>          <span class='fu'><a href='https://rdrr.io/r/base/length.html'>length</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/unique.html'>unique</a></span><span class='op'>(</span><span class='va'>td</span><span class='op'>$</span><span class='va'>id</span><span class='op'>)</span><span class='op'>)</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/nrow.html'>nrow</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='va'>checks</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/lapply.html'>vapply</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/split.html'>split</a></span><span class='op'>(</span><span class='va'>td</span>, <span class='va'>td</span><span class='op'>$</span><span class='va'>id</span><span class='op'>)</span>, <span class='kw'>function</span><span class='op'>(</span><span class='va'>z</span><span class='op'>)</span> <span class='op'>{</span></span>
+<span>  <span class='va'>z</span> <span class='op'>&lt;-</span> <span class='va'>z</span><span class='op'>[</span><span class='fu'><a href='https://rdrr.io/r/base/order.html'>order</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>tstart</span><span class='op'>)</span>, <span class='op'>]</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>tstart</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='fl'>0</span>, <span class='fu'><a href='https://rdrr.io/r/utils/head.html'>head</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>tstop</span>, <span class='op'>-</span><span class='fl'>1</span><span class='op'>)</span><span class='op'>)</span><span class='op'>)</span> <span class='op'>&amp;&amp;</span></span>
+<span>    <span class='fu'><a href='https://rdrr.io/r/utils/head.html'>tail</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>tstop</span>, <span class='fl'>1</span><span class='op'>)</span> <span class='op'>==</span> <span class='va'>z</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>[</span><span class='fl'>1</span><span class='op'>]</span> <span class='op'>&amp;&amp;</span></span>
+<span>    <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>death</span><span class='op'>)</span> <span class='op'>==</span> <span class='va'>z</span><span class='op'>$</span><span class='va'>censdead</span><span class='op'>[</span><span class='fl'>1</span><span class='op'>]</span> <span class='op'>&amp;&amp;</span></span>
+<span>    <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/utils/head.html'>head</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>death</span>, <span class='op'>-</span><span class='fl'>1</span><span class='op'>)</span> <span class='op'>==</span> <span class='fl'>0</span><span class='op'>)</span> <span class='op'>&amp;&amp;</span></span>
+<span>    <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>recurrence</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/integer.html'>as.integer</a></span><span class='op'>(</span><span class='va'>z</span><span class='op'>$</span><span class='va'>censrec</span> <span class='op'>==</span> <span class='fl'>1</span> <span class='op'>&amp;</span> <span class='va'>z</span><span class='op'>$</span><span class='va'>tstart</span> <span class='op'>&gt;=</span> <span class='va'>z</span><span class='op'>$</span><span class='va'>rectime</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='op'>}</span>, <span class='fu'><a href='https://rdrr.io/r/base/logical.html'>logical</a></span><span class='op'>(</span><span class='fl'>1</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='va'>checks</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>td</span><span class='op'>$</span><span class='va'>tstop</span> <span class='op'>-</span> <span class='va'>td</span><span class='op'>$</span><span class='va'>tstart</span><span class='op'>)</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>survtime</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>There are now 947 rows but still only 686 patients and 171 deaths. Extra rows do not create extra independent patients or events.</p>
+<h2 id="describe-the-observed-exposure-time">Describe the observed exposure time</h2>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>exposure</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/aggregate.html'>aggregate</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/cbind.html'>cbind</a></span><span class='op'>(</span>days <span class='op'>=</span> <span class='va'>tstop</span> <span class='op'>-</span> <span class='va'>tstart</span>, deaths <span class='op'>=</span> <span class='va'>death</span><span class='op'>)</span> <span class='op'>~</span> <span class='va'>recurrence</span>,</span>
+<span>                      data <span class='op'>=</span> <span class='va'>td</span>, FUN <span class='op'>=</span> <span class='va'>sum</span><span class='op'>)</span></span>
+<span><span class='va'>exposure</span><span class='op'>$</span><span class='va'>person_years</span> <span class='op'>&lt;-</span> <span class='va'>exposure</span><span class='op'>$</span><span class='va'>days</span> <span class='op'>/</span> <span class='fl'>365.25</span></span>
+<span><span class='va'>exposure</span><span class='op'>$</span><span class='va'>deaths_per_100_py</span> <span class='op'>&lt;-</span> <span class='fl'>100</span> <span class='op'>*</span> <span class='va'>exposure</span><span class='op'>$</span><span class='va'>deaths</span> <span class='op'>/</span> <span class='va'>exposure</span><span class='op'>$</span><span class='va'>person_years</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>exposure</span>, digits <span class='op'>=</span> <span class='fl'>2</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:right;">
+recurrence
+</th>
+<th style="text-align:right;">
+days
+</th>
+<th style="text-align:right;">
+deaths
+</th>
+<th style="text-align:right;">
+person_years
+</th>
+<th style="text-align:right;">
+deaths_per_100_py
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+771400
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+2111.98
+</td>
+<td style="text-align:right;">
+0.99
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+134540
+</td>
+<td style="text-align:right;">
+150
+</td>
+<td style="text-align:right;">
+368.35
+</td>
+<td style="text-align:right;">
+40.72
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are crude incidence rates over person-time in each status. They are neither adjusted hazard ratios nor probabilities of dying. Patients can contribute time to both rows. The pre-recurrence deaths in this construction are precisely the same-day recurrence/death records, making timing a central limitation.</p>
+<h1 id="fit-the-time-dependent-cox-model">Fit the time-dependent Cox model</h1>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>fit</span> <span class='op'>&lt;-</span> <span class='fu'>coxph</span><span class='op'>(</span></span>
+<span>  <span class='fu'>Surv</span><span class='op'>(</span><span class='va'>tstart</span>, <span class='va'>tstop</span>, <span class='va'>death</span><span class='op'>)</span> <span class='op'>~</span> <span class='va'>recurrence</span> <span class='op'>+</span> <span class='va'>age10</span> <span class='op'>+</span> <span class='va'>menopause</span> <span class='op'>+</span> <span class='va'>hormone</span> <span class='op'>+</span></span>
+<span>    <span class='va'>size10</span> <span class='op'>+</span> <span class='va'>grade</span> <span class='op'>+</span> <span class='va'>log_nodes</span> <span class='op'>+</span> <span class='va'>log_prog</span> <span class='op'>+</span> <span class='va'>log_estrg</span>,</span>
+<span>  data <span class='op'>=</span> <span class='va'>td</span>, ties <span class='op'>=</span> <span class='st'>"efron"</span>, x <span class='op'>=</span> <span class='cn'>TRUE</span>, model <span class='op'>=</span> <span class='cn'>TRUE</span>, na.action <span class='op'>=</span> <span class='va'>na.fail</span></span>
+<span><span class='op'>)</span></span>
+<span><span class='va'>hr_table</span> <span class='op'>&lt;-</span> <span class='kw'>function</span><span class='op'>(</span><span class='va'>model</span><span class='op'>)</span> <span class='op'>{</span></span>
+<span>  <span class='va'>s</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/summary.html'>summary</a></span><span class='op'>(</span><span class='va'>model</span><span class='op'>)</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span>term <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/colnames.html'>rownames</a></span><span class='op'>(</span><span class='va'>s</span><span class='op'>$</span><span class='va'>coefficients</span><span class='op'>)</span>,</span>
+<span>             HR <span class='op'>=</span> <span class='va'>s</span><span class='op'>$</span><span class='va'>conf.int</span><span class='op'>[</span>, <span class='st'>"exp(coef)"</span><span class='op'>]</span>,</span>
+<span>             lower <span class='op'>=</span> <span class='va'>s</span><span class='op'>$</span><span class='va'>conf.int</span><span class='op'>[</span>, <span class='st'>"lower .95"</span><span class='op'>]</span>,</span>
+<span>             upper <span class='op'>=</span> <span class='va'>s</span><span class='op'>$</span><span class='va'>conf.int</span><span class='op'>[</span>, <span class='st'>"upper .95"</span><span class='op'>]</span>,</span>
+<span>             p <span class='op'>=</span> <span class='va'>s</span><span class='op'>$</span><span class='va'>coefficients</span><span class='op'>[</span>, <span class='st'>"Pr(&gt;|z|)"</span><span class='op'>]</span>, row.names <span class='op'>=</span> <span class='cn'>NULL</span><span class='op'>)</span></span>
+<span><span class='op'>}</span></span>
+<span><span class='va'>results</span> <span class='op'>&lt;-</span> <span class='fu'>hr_table</span><span class='op'>(</span><span class='va'>fit</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>results</span>, digits <span class='op'>=</span> <span class='fl'>3</span>,</span>
+<span>             col.names <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"Term"</span>, <span class='st'>"HR"</span>, <span class='st'>"95% lower"</span>, <span class='st'>"95% upper"</span>, <span class='st'>"p-value"</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+HR
+</th>
+<th style="text-align:right;">
+95% lower
+</th>
+<th style="text-align:right;">
+95% upper
+</th>
+<th style="text-align:right;">
+p-value
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+recurrence
+</td>
+<td style="text-align:right;">
+31.411
+</td>
+<td style="text-align:right;">
+19.069
+</td>
+<td style="text-align:right;">
+51.739
+</td>
+<td style="text-align:right;">
+0.000
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+age10
+</td>
+<td style="text-align:right;">
+1.219
+</td>
+<td style="text-align:right;">
+0.968
+</td>
+<td style="text-align:right;">
+1.535
+</td>
+<td style="text-align:right;">
+0.093
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+menopause2
+</td>
+<td style="text-align:right;">
+0.912
+</td>
+<td style="text-align:right;">
+0.538
+</td>
+<td style="text-align:right;">
+1.548
+</td>
+<td style="text-align:right;">
+0.734
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hormone2
+</td>
+<td style="text-align:right;">
+0.822
+</td>
+<td style="text-align:right;">
+0.580
+</td>
+<td style="text-align:right;">
+1.163
+</td>
+<td style="text-align:right;">
+0.268
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+size10
+</td>
+<td style="text-align:right;">
+1.097
+</td>
+<td style="text-align:right;">
+1.000
+</td>
+<td style="text-align:right;">
+1.203
+</td>
+<td style="text-align:right;">
+0.049
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grade2
+</td>
+<td style="text-align:right;">
+1.209
+</td>
+<td style="text-align:right;">
+0.517
+</td>
+<td style="text-align:right;">
+2.827
+</td>
+<td style="text-align:right;">
+0.662
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grade3
+</td>
+<td style="text-align:right;">
+1.455
+</td>
+<td style="text-align:right;">
+0.594
+</td>
+<td style="text-align:right;">
+3.568
+</td>
+<td style="text-align:right;">
+0.412
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_nodes
+</td>
+<td style="text-align:right;">
+1.268
+</td>
+<td style="text-align:right;">
+1.024
+</td>
+<td style="text-align:right;">
+1.570
+</td>
+<td style="text-align:right;">
+0.029
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_prog
+</td>
+<td style="text-align:right;">
+0.842
+</td>
+<td style="text-align:right;">
+0.759
+</td>
+<td style="text-align:right;">
+0.934
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_estrg
+</td>
+<td style="text-align:right;">
+0.978
+</td>
+<td style="text-align:right;">
+0.887
+</td>
+<td style="text-align:right;">
+1.078
+</td>
+<td style="text-align:right;">
+0.653
+</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>r</span> <span class='op'>&lt;-</span> <span class='va'>results</span><span class='op'>[</span><span class='va'>results</span><span class='op'>$</span><span class='va'>term</span> <span class='op'>==</span> <span class='st'>"recurrence"</span>, <span class='op'>]</span></span></code></pre>
+</div>
+</div>
+<p>The recurrence hazard ratio is <strong>31.41 (95% CI 19.07 to 51.74)</strong>. Under this model, patients with a recurrence recorded before the current time have an estimated instantaneous death hazard about 31.41 times that of patients without a prior recorded recurrence, conditional on the included baseline characteristics and being alive at the same follow-up time.</p>
+<p>This does <strong>not</strong> mean their probability of death is multiplied by that amount, nor that recurrence causes that increase. Disease severity, treatment changes, and the recording process may contribute to the association. The large estimate must also be read alongside the timing audit and diagnostics below.</p>
+<p>For age, the adjusted HR per ten years is 1.22 (95% CI 0.97–1.54). Its interval includes one, so this analysis does not give a precise direction for the age association after adjustment. Higher log-transformed node count is associated with higher hazard (HR 1.27), while higher log-transformed progesterone receptor value is associated with lower hazard (HR 0.84). A one-unit increase in a log-transformed predictor multiplies its original value <strong>plus one</strong> by <span class="math inline">\(e\)</span>; these are not per-node or per-unit receptor effects.</p>
+<p>These baseline coefficients describe associations conditional on recurrence history. In particular, the hormone coefficient should not be read as the total treatment effect: recurrence can lie on the pathway between treatment and death. We chose the adjustment set for demonstration, not through stepwise significance screening or a causal identification argument.</p>
+<p>No patient-level robust variance is required merely because each patient has multiple non-overlapping rows and at most one death. For recurrent outcomes or other within-patient dependence, the variance and event model need separate consideration.</p>
+<h2 id="why-not-use-ever-had-recurrence-at-baseline">Why not use ‘ever had recurrence’ at baseline?</h2>
+<p>Assigning eventual recurrence status at time zero uses future information. A patient must survive long enough to enter that group, but their earlier time would already be labelled exposed. This is a form of immortal-time bias; its net effect on an estimate need not have a predictable direction.</p>
+<p>This dataset adds another problem: there are no deaths in the never-recorded-recurrence group. A naive Cox coefficient can consequently diverge because of separation. We therefore do not present a naive baseline recurrence HR as a valid comparator. A Kaplan–Meier curve grouped by eventual recurrence has the same future-information problem.</p>
+<h1 id="check-whether-the-recurrence-effect-changes-over-time">Check whether the recurrence effect changes over time</h1>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>zph</span> <span class='op'>&lt;-</span> <span class='fu'>cox.zph</span><span class='op'>(</span><span class='va'>fit</span>, transform <span class='op'>=</span> <span class='st'>"km"</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>zph</span><span class='op'>$</span><span class='va'>table</span>, digits <span class='op'>=</span> <span class='fl'>4</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+chisq
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+recurrence
+</td>
+<td style="text-align:right;">
+9.2266
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.0024
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+age10
+</td>
+<td style="text-align:right;">
+0.1307
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.7177
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+menopause
+</td>
+<td style="text-align:right;">
+0.0265
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.8707
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hormone
+</td>
+<td style="text-align:right;">
+0.1660
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.6837
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+size10
+</td>
+<td style="text-align:right;">
+0.0973
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.7550
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+grade
+</td>
+<td style="text-align:right;">
+1.7596
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.4149
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_nodes
+</td>
+<td style="text-align:right;">
+0.9173
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.3382
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_prog
+</td>
+<td style="text-align:right;">
+3.0562
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.0804
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+log_estrg
+</td>
+<td style="text-align:right;">
+1.5227
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.2172
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+GLOBAL
+</td>
+<td style="text-align:right;">
+15.0924
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0.1287
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recurrence-specific proportional-hazards test has p = 0.00239, while the global test has p = 0.129. The recurrence-specific result suggests that the constant recurrence coefficient is inadequate, even though the global test does not cross the conventional 0.05 threshold. A non-significant global test does not establish that every effect is constant.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/graphics/plot.default.html'>plot</a></span><span class='op'>(</span><span class='va'>zph</span>, var <span class='op'>=</span> <span class='st'>"recurrence"</span>, resid <span class='op'>=</span> <span class='cn'>TRUE</span>,</span>
+<span>     xlab <span class='op'>=</span> <span class='st'>"Follow-up time (days; KM-transformed spacing)"</span>,</span>
+<span>     ylab <span class='op'>=</span> <span class='st'>"Estimated recurrence coefficient"</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/graphics/abline.html'>abline</a></span><span class='op'>(</span>h <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/stats/coef.html'>coef</a></span><span class='op'>(</span><span class='va'>fit</span><span class='op'>)</span><span class='op'>[</span><span class='st'>"recurrence"</span><span class='op'>]</span>, col <span class='op'>=</span> <span class='st'>"#B45309"</span>, lty <span class='op'>=</span> <span class='fl'>3</span><span class='op'>)</span></span></code></pre>
+</div>
+<div class="figure"><span style="display:block;" id="fig:ph-plot"></span>
+<img src="survival_time-dependent_files/figure-html5/ph-plot-1.png" alt="Scaled Schoenfeld residual diagnostic for recurrence. A constant coefficient would be compatible with a horizontal trend; the dashed bands express uncertainty." width="100%" />
+<p class="caption">
+Figure 1: Scaled Schoenfeld residual diagnostic for recurrence. A constant coefficient would be compatible with a horizontal trend; the dashed bands express uncertainty.
+</p>
+</div>
+</div>
+<p>Inspect the trend and uncertainty, especially where events are sparse. This diagnostic evaluates constancy of the coefficient, not whether recurrence itself changes value. It also does not assess whether age or tumour size has the correct functional form. For a substantive analysis, compare sensible spline specifications, examine influential observations, and assess the stability of the recurrence estimate.</p>
+<h2 id="an-exploratory-time-dependent-coefficient">An exploratory time-dependent coefficient</h2>
+<p>A simple extension lets the recurrence log-HR change linearly with log follow-up time:</p>
+<p><span class="math display">\[
+\log\{HR_R(t)\} = \beta_R + \gamma\log(t/365.25).
+\]</span></p>
+<p>At one year, the log term is zero. The time axis is <strong>time since study origin</strong>, not time since recurrence. Using <code>tt()</code> evaluates time at the event times within risk sets; multiplying recurrence by each row’s final follow-up time would not do this correctly.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>fit_tv</span> <span class='op'>&lt;-</span> <span class='fu'>coxph</span><span class='op'>(</span></span>
+<span>  <span class='fu'>Surv</span><span class='op'>(</span><span class='va'>tstart</span>, <span class='va'>tstop</span>, <span class='va'>death</span><span class='op'>)</span> <span class='op'>~</span> <span class='va'>recurrence</span> <span class='op'>+</span> <span class='fu'>tt</span><span class='op'>(</span><span class='va'>recurrence</span><span class='op'>)</span> <span class='op'>+</span> <span class='va'>age10</span> <span class='op'>+</span></span>
+<span>    <span class='va'>menopause</span> <span class='op'>+</span> <span class='va'>hormone</span> <span class='op'>+</span> <span class='va'>size10</span> <span class='op'>+</span> <span class='va'>grade</span> <span class='op'>+</span> <span class='va'>log_nodes</span> <span class='op'>+</span> <span class='va'>log_prog</span> <span class='op'>+</span> <span class='va'>log_estrg</span>,</span>
+<span>  data <span class='op'>=</span> <span class='va'>td</span>, ties <span class='op'>=</span> <span class='st'>"efron"</span>, na.action <span class='op'>=</span> <span class='va'>na.fail</span>,</span>
+<span>  tt <span class='op'>=</span> <span class='kw'>function</span><span class='op'>(</span><span class='va'>x</span>, <span class='va'>t</span>, <span class='va'>...</span><span class='op'>)</span> <span class='va'>x</span> <span class='op'>*</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>log</a></span><span class='op'>(</span><span class='va'>t</span> <span class='op'>/</span> <span class='fl'>365.25</span><span class='op'>)</span></span>
+<span><span class='op'>)</span></span>
+<span><span class='va'>b</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/coef.html'>coef</a></span><span class='op'>(</span><span class='va'>fit_tv</span><span class='op'>)</span><span class='op'>[</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"recurrence"</span>, <span class='st'>"tt(recurrence)"</span><span class='op'>)</span><span class='op'>]</span></span>
+<span><span class='va'>V</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/vcov.html'>vcov</a></span><span class='op'>(</span><span class='va'>fit_tv</span><span class='op'>)</span><span class='op'>[</span><span class='fu'><a href='https://rdrr.io/r/base/names.html'>names</a></span><span class='op'>(</span><span class='va'>b</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/names.html'>names</a></span><span class='op'>(</span><span class='va'>b</span><span class='op'>)</span><span class='op'>]</span></span>
+<span><span class='va'>hr_at</span> <span class='op'>&lt;-</span> <span class='kw'>function</span><span class='op'>(</span><span class='va'>years</span><span class='op'>)</span> <span class='op'>{</span></span>
+<span>  <span class='va'>X</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/cbind.html'>cbind</a></span><span class='op'>(</span><span class='fl'>1</span>, <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>log</a></span><span class='op'>(</span><span class='va'>years</span><span class='op'>)</span><span class='op'>)</span></span>
+<span>  <span class='va'>eta</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/drop.html'>drop</a></span><span class='op'>(</span><span class='va'>X</span> <span class='op'><a href='https://rdrr.io/r/base/matmult.html'>%*%</a></span> <span class='va'>b</span><span class='op'>)</span></span>
+<span>  <span class='va'>se</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/MathFun.html'>sqrt</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/colSums.html'>rowSums</a></span><span class='op'>(</span><span class='op'>(</span><span class='va'>X</span> <span class='op'><a href='https://rdrr.io/r/base/matmult.html'>%*%</a></span> <span class='va'>V</span><span class='op'>)</span> <span class='op'>*</span> <span class='va'>X</span><span class='op'>)</span><span class='op'>)</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span>years <span class='op'>=</span> <span class='va'>years</span>, HR <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>exp</a></span><span class='op'>(</span><span class='va'>eta</span><span class='op'>)</span>,</span>
+<span>             lower <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>exp</a></span><span class='op'>(</span><span class='va'>eta</span> <span class='op'>-</span> <span class='fl'>1.96</span> <span class='op'>*</span> <span class='va'>se</span><span class='op'>)</span>, upper <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/Log.html'>exp</a></span><span class='op'>(</span><span class='va'>eta</span> <span class='op'>+</span> <span class='fl'>1.96</span> <span class='op'>*</span> <span class='va'>se</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='op'>}</span></span>
+<span><span class='va'>varying_results</span> <span class='op'>&lt;-</span> <span class='fu'>hr_at</span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='fl'>1</span>, <span class='fl'>3</span>, <span class='fl'>5</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='va'>varying_results</span>, digits <span class='op'>=</span> <span class='fl'>2</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:right;">
+years
+</th>
+<th style="text-align:right;">
+HR
+</th>
+<th style="text-align:right;">
+lower
+</th>
+<th style="text-align:right;">
+upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+65.72
+</td>
+<td style="text-align:right;">
+28.83
+</td>
+<td style="text-align:right;">
+149.84
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+22.33
+</td>
+<td style="text-align:right;">
+13.30
+</td>
+<td style="text-align:right;">
+37.48
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+13.52
+</td>
+<td style="text-align:right;">
+6.31
+</td>
+<td style="text-align:right;">
+28.95
+</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>lr</span> <span class='op'>&lt;-</span> <span class='fl'>2</span> <span class='op'>*</span> <span class='op'>(</span><span class='va'>fit_tv</span><span class='op'>$</span><span class='va'>loglik</span><span class='op'>[</span><span class='fl'>2</span><span class='op'>]</span> <span class='op'>-</span> <span class='va'>fit</span><span class='op'>$</span><span class='va'>loglik</span><span class='op'>[</span><span class='fl'>2</span><span class='op'>]</span><span class='op'>)</span></span>
+<span><span class='va'>lr_p</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/Chisquare.html'>pchisq</a></span><span class='op'>(</span><span class='va'>lr</span>, df <span class='op'>=</span> <span class='fl'>1</span>, lower.tail <span class='op'>=</span> <span class='cn'>FALSE</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>The estimated recurrence HR is 65.72 at one year, 22.33 at three years, and 13.52 at five years. The added log-time term has a likelihood-ratio test p-value of 0.0141 against the constant-effect model. The confidence intervals in the table are pointwise and include covariance between the two recurrence coefficients.</p>
+<p>This extension is exploratory, prompted by the diagnostic. It imposes a particular smooth shape and does not prove that the revised model is adequate. <code>cox.zph()</code> does not support models containing <code>tt()</code> terms. Further work could compare prespecified time bands or flexible time interactions. An effect depending on time <em>since recurrence</em> would require another model specification.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>curve_data</span> <span class='op'>&lt;-</span> <span class='fu'>hr_at</span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/seq.html'>seq</a></span><span class='op'>(</span><span class='fl'>1</span>, <span class='fl'>5</span>, length.out <span class='op'>=</span> <span class='fl'>150</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/with.html'>with</a></span><span class='op'>(</span><span class='va'>curve_data</span>, <span class='op'>{</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/graphics/plot.default.html'>plot</a></span><span class='op'>(</span><span class='va'>years</span>, <span class='va'>HR</span>, type <span class='op'>=</span> <span class='st'>"n"</span>, log <span class='op'>=</span> <span class='st'>"y"</span>, ylim <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/range.html'>range</a></span><span class='op'>(</span><span class='va'>lower</span>, <span class='va'>upper</span><span class='op'>)</span>,</span>
+<span>       xlab <span class='op'>=</span> <span class='st'>"Years since follow-up origin"</span>, ylab <span class='op'>=</span> <span class='st'>"Recurrence hazard ratio (log scale)"</span><span class='op'>)</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/graphics/polygon.html'>polygon</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='va'>years</span>, <span class='fu'><a href='https://rdrr.io/r/base/rev.html'>rev</a></span><span class='op'>(</span><span class='va'>years</span><span class='op'>)</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='va'>lower</span>, <span class='fu'><a href='https://rdrr.io/r/base/rev.html'>rev</a></span><span class='op'>(</span><span class='va'>upper</span><span class='op'>)</span><span class='op'>)</span>,</span>
+<span>          col <span class='op'>=</span> <span class='st'>"#DBEAFE"</span>, border <span class='op'>=</span> <span class='cn'>NA</span><span class='op'>)</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/graphics/lines.html'>lines</a></span><span class='op'>(</span><span class='va'>years</span>, <span class='va'>HR</span>, col <span class='op'>=</span> <span class='st'>"#1D4ED8"</span>, lwd <span class='op'>=</span> <span class='fl'>2</span><span class='op'>)</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/graphics/abline.html'>abline</a></span><span class='op'>(</span>h <span class='op'>=</span> <span class='fl'>1</span>, lty <span class='op'>=</span> <span class='fl'>2</span>, col <span class='op'>=</span> <span class='st'>"grey50"</span><span class='op'>)</span></span>
+<span><span class='op'>}</span><span class='op'>)</span></span></code></pre>
+</div>
+<div class="figure"><span style="display:block;" id="fig:varying-plot"></span>
+<img src="survival_time-dependent_files/figure-html5/varying-plot-1.png" alt="Estimated recurrence hazard ratio over follow-up; shaded region is a pointwise 95% confidence band. Display is restricted to 1–5 years to avoid extrapolating to the time origin." width="100%" />
+<p class="caption">
+Figure 2: Estimated recurrence hazard ratio over follow-up; shaded region is a pointwise 95% confidence band. Display is restricted to 1–5 years to avoid extrapolating to the time origin.
+</p>
+</div>
+</div>
+<h1 id="sensitivity-to-when-recurrence-becomes-available">Sensitivity to when recurrence becomes available</h1>
+<p>A same-day ordering cannot be recovered from dates alone. As a modest sensitivity analysis, suppose recurrence becomes available one day later. This retains every patient and the original death outcome; it changes only the covariate update time.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>recurrences</span><span class='op'>$</span><span class='va'>update_day</span> <span class='op'>&lt;-</span> <span class='va'>recurrences</span><span class='op'>$</span><span class='va'>rectime</span> <span class='op'>+</span> <span class='fl'>1</span></span>
+<span><span class='va'>td_lag</span> <span class='op'>&lt;-</span> <span class='fu'>tmerge</span><span class='op'>(</span><span class='va'>d</span>, <span class='va'>d</span>, id <span class='op'>=</span> <span class='va'>id</span>, death <span class='op'>=</span> <span class='fu'>event</span><span class='op'>(</span><span class='va'>survtime</span>, <span class='va'>censdead</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='co'># Updates at or after follow-up end cannot contribute exposed person-time.</span></span>
+<span><span class='va'>rec_lag</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/subset.html'>subset</a></span><span class='op'>(</span><span class='va'>recurrences</span>, <span class='va'>update_day</span> <span class='op'>&lt;</span> <span class='va'>survtime</span><span class='op'>)</span></span>
+<span><span class='va'>td_lag</span> <span class='op'>&lt;-</span> <span class='fu'>tmerge</span><span class='op'>(</span><span class='va'>td_lag</span>, <span class='va'>rec_lag</span>, id <span class='op'>=</span> <span class='va'>id</span>, recurrence <span class='op'>=</span> <span class='fu'>tdc</span><span class='op'>(</span><span class='va'>update_day</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>td_lag</span><span class='op'>$</span><span class='va'>death</span><span class='op'>)</span> <span class='op'>==</span> <span class='fu'><a href='https://rdrr.io/r/base/sum.html'>sum</a></span><span class='op'>(</span><span class='va'>d</span><span class='op'>$</span><span class='va'>censdead</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='va'>fit_lag</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/update.html'>update</a></span><span class='op'>(</span><span class='va'>fit</span>, data <span class='op'>=</span> <span class='va'>td_lag</span><span class='op'>)</span></span>
+<span><span class='va'>lag_r</span> <span class='op'>&lt;-</span> <span class='fu'>hr_table</span><span class='op'>(</span><span class='va'>fit_lag</span><span class='op'>)</span></span>
+<span><span class='va'>lag_r</span> <span class='op'>&lt;-</span> <span class='va'>lag_r</span><span class='op'>[</span><span class='va'>lag_r</span><span class='op'>$</span><span class='va'>term</span> <span class='op'>==</span> <span class='st'>"recurrence"</span>, <span class='op'>]</span></span>
+<span><span class='fu'>post_table</span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/cbind.html'>rbind</a></span><span class='op'>(</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span>convention <span class='op'>=</span> <span class='st'>"Update after recorded day"</span>, <span class='va'>r</span><span class='op'>[</span>, <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"HR"</span>, <span class='st'>"lower"</span>, <span class='st'>"upper"</span><span class='op'>)</span><span class='op'>]</span><span class='op'>)</span>,</span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/base/data.frame.html'>data.frame</a></span><span class='op'>(</span>convention <span class='op'>=</span> <span class='st'>"Update one day later"</span>, <span class='va'>lag_r</span><span class='op'>[</span>, <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"HR"</span>, <span class='st'>"lower"</span>, <span class='st'>"upper"</span><span class='op'>)</span><span class='op'>]</span><span class='op'>)</span></span>
+<span><span class='op'>)</span>, digits <span class='op'>=</span> <span class='fl'>2</span>, row.names <span class='op'>=</span> <span class='cn'>FALSE</span><span class='op'>)</span></span></code></pre>
+</div>
+<table class="table" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+convention
+</th>
+<th style="text-align:right;">
+HR
+</th>
+<th style="text-align:right;">
+lower
+</th>
+<th style="text-align:right;">
+upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Update after recorded day
+</td>
+<td style="text-align:right;">
+31.41
+</td>
+<td style="text-align:right;">
+19.07
+</td>
+<td style="text-align:right;">
+51.74
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Update one day later
+</td>
+<td style="text-align:right;">
+31.58
+</td>
+<td style="text-align:right;">
+19.17
+</td>
+<td style="text-align:right;">
+52.03
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The constant-effect HR changes from 31.41 to 31.58 under this delay. This checks sensitivity to a short recording lag, but both conventions assign same-day deaths to pre-recurrence time. It <strong>does not resolve the principal ambiguity</strong>. Moving those recurrences before death without supporting records would invent ordering; excluding same-day deaths would remove all pre-recurrence deaths here and create separation. Neither is a routine fix. Obtain finer timing or explicitly model the observation process before making a substantive claim.</p>
+<h1 id="practical-considerations-advantages-and-limitations">Practical considerations, advantages, and limitations</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Advantage</th>
+<th style="text-align: left;">What it buys us</th>
+<th style="text-align: left;">Limitation or cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Correct temporal allocation</td>
+<td style="text-align: left;">Patients contribute unexposed time before recurrence and exposed time afterward</td>
+<td style="text-align: left;">Requires reliable dates and a documented ordering convention</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uses follow-up as it unfolds</td>
+<td style="text-align: left;">Retains early follow-up that a later landmark would omit</td>
+<td style="text-align: left;">More data preparation and opportunities for gaps or overlap</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flexible regression</td>
+<td style="text-align: left;">Adjusts for baseline and changing covariates without specifying the baseline hazard</td>
+<td style="text-align: left;">Functional forms and coefficient constancy still need checking</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Familiar effect measure</td>
+<td style="text-align: left;">Produces conditional hazard ratios</td>
+<td style="text-align: left;">Hazard ratios are not absolute risks or causal effects</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Extensible</td>
+<td style="text-align: left;">Can allow time interactions and multiple updates</td>
+<td style="text-align: left;">Sparse events and complex models can produce unstable estimates</td>
+</tr>
+</tbody>
+</table>
+<p>Before applying the workflow to another dataset, consider the following:</p>
+<ul>
+<li><strong>Time origin and entry:</strong> use one consistent time scale. If patients enter observation later, represent delayed entry explicitly instead of assuming everyone is observed from zero.</li>
+<li><strong>Observation and censoring:</strong> standard inference requires censoring to be non-informative conditional on the modelled information. If recurrence surveillance stops before death follow-up, absence of a later recorded recurrence cannot safely be treated as continued absence of recurrence.</li>
+<li><strong>Repeated measurements:</strong> carrying a biomarker forward assumes the last measurement remains an appropriate summary until the next. Do not interpolate using a future value. Measurement error and visits triggered by worsening health may require a joint longitudinal-survival model.</li>
+<li><strong>Missingness:</strong> this example has no missing values in its analysis fields. In other data, silently dropping incomplete intervals can lose deaths or produce gaps. Plan an imputation or weighting strategy compatible with the survival process.</li>
+<li><strong>Confounding:</strong> recurrence is an internal covariate, generated by the disease process. For treatment questions with time-varying confounders affected by prior treatment, ordinary time-dependent adjustment may be biased; causal methods such as marginal structural models need additional assumptions and careful design.</li>
+<li><strong>Prediction:</strong> a future recurrence path is unknown at baseline. A survival curve calculated under a specified path is conditional on that path, not a ready-to-use patient prognosis. Use a suitable dynamic prediction or multi-state framework and validate it separately.</li>
+<li><strong>Validation:</strong> split or resample by patient, not by interval. Otherwise, rows from the same patient can leak across training and validation sets. Apparent discrimination from this fitted model is not evidence of validated predictive performance.</li>
+</ul>
+<p>Here death is the endpoint and recurrence is a changing predictor; recurrence does not censor death follow-up. If recurrence itself were the endpoint, death before recurrence would require a competing-risk formulation appropriate to the question.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>The same breast cancer dataset can answer a different question once recurrence is treated as information that arrives during follow-up. The start-stop construction preserves all 171 recorded deaths and assigns person-time according to recurrence history at that time.</p>
+<p>The fitted association is large, but a single HR is an incomplete description: diagnostics suggest a changing effect, and the pre-recurrence deaths depend entirely on same-day records. The most defensible conclusion is that recorded recurrence history is strongly associated with subsequent death hazard <strong>within this dataset and these modelling conventions</strong>. It is not a causal estimate or a clinically validated prediction rule.</p>
+<p>For an applied analysis, the next priorities are to clarify same-day timing and the recording rules, check functional forms, and validate the model for the intended population and use.</p>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/oladimeji-ajegbile-URkqBy5EuPg-unsplash.jpg" width="100%" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@hellodimeji?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Oladimeji Ajegbile</a> on <a href="https://unsplash.com/photos/round-black-and-white-analog-wall-clock-in-front-of-man-URkqBy5EuPg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></p>
+<p>Thanks for reading the post until the end.</p>
+<p>Feel free to contact me through <a href="mailto:jasper.jh.lok@gmail.com">email</a> or <a href="https://www.linkedin.com/in/jasper-l-13426232/">LinkedIn</a> if you have any suggestions on future topics to share.</p>
+<p>Refer to this link for the <a href="https://jasperlok.netlify.app/blog_disclaimer.html">blog disclaimer</a>.</p>
+<p>Till next time, happy learning!</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r distill-force-highlighting-css"><code class="sourceCode r"></code></pre></div>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-condSURVManual" class="csl-entry" role="listitem">
+<span class="nocase">condSURV package authors</span>. n.d. <em>condSURV: Estimation of the Conditional Survival Function for Ordered Multivariate Failure Time Data</em>. <a href="https://cran.r-project.org/web/packages/condSURV/condSURV.pdf">https://cran.r-project.org/web/packages/condSURV/condSURV.pdf</a>.
+</div>
+<div id="ref-TherneauTimeDependent" class="csl-entry" role="listitem">
+Therneau, Terry, Cynthia Crowson, and Elizabeth Atkinson. 2026. <em>Using Time Dependent Covariates and Time Dependent Coefficients in the Cox Model</em>. <a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/timedep.pdf">https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/timedep.pdf</a>.
+</div>
+</div>
+<!--radix_placeholder_article_footer-->
+<!--/radix_placeholder_article_footer-->
+</div>
+
+<div class="d-appendix">
+</div>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+<!--radix_placeholder_site_after_body-->
+<!--/radix_placeholder_site_after_body-->
+<!--radix_placeholder_appendices-->
+<div class="appendix-bottom">
+<h3 id="references">References</h3>
+<div id="references-listing"></div>
+</div>
+<!--/radix_placeholder_appendices-->
+<!--radix_placeholder_navigation_after_body-->
+<!--/radix_placeholder_navigation_after_body-->
+
+</body>
+
+</html>
