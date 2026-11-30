@@ -1,0 +1,302 @@
+---
+title: "Synthetic Data"
+description: |
+   
+author:
+  - name: Jasper Lok 
+    url: https://jasperlok.netlify.app/
+date: 11-30-2026
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 4
+    self_contained: false
+bibliography: ["ref.bib"]
+biblio-style: "apa"
+link-citations: true
+categories:
+  - Synthetic Data
+---
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+
+pacman::p_load(knitr, kableExtra, tidyverse)
+
+knitr::opts_chunk$set(fig.retina = 3,                       
+                      echo = TRUE,                       
+                      eval = TRUE,                       
+                      message = FALSE,                       
+                      warning = FALSE,
+                      out.width="100%")
+
+```
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/sr-_NqoPyZxRe4-unsplash.jpg")
+
+```
+
+Photo by <a href="https://unsplash.com/@lemonmelon?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">SR</a> on <a href="https://unsplash.com/photos/people-standing-near-lighted-ferris-wheel-during-night-time-_NqoPyZxRe4?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+      
+
+In this post, I will be exploring synthetic data. I will be using deep research function from different LLMs to help me to gain a deeper understanding of synthetic data.
+
+# What is synthetic data?
+
+According to [European Data Protection Supervisor](https://www.edps.europa.eu/press-publications/publications/techsonar/synthetic-data_en), Synthetic data refers to artificial information that is generated from original datasets, from knowledge compiled by analysts, or through a combination of both.  Its defining characteristic lies in its ability to accurately reproduce the statistical properties, relationships, and structural patterns of the original, real-world data. This means that when subjected to the same statistical analyses, synthetic data should yield results highly similar to those obtained from the original data. The effectiveness and utility of synthetic data are directly measured by the degree to which it serves as an accurate proxy for its real-world counterpart.
+
+The primary purpose of synthetic data is to act as a substitute for real-world information, particularly for training machine learning algorithms that necessitate vast amounts of labeled data.
+
+The generative process is also known as 'synthesis'. Below are some of the common synthetic data generation techniques[https://www.ibm.com/think/topics/synthetic-data]:
+
+- Statistical methods
+
+- Generative adversarial networks (GAN)
+
+- Transformer models
+
+- Variational autoencoders (VAEs)
+
+- Agent-based modeling
+
+
+# Type of different synthetic data
+
+There are three types of synthetic data[https://www.ibm.com/think/topics/synthetic-data]:
+
+- Fully synthetic
+
+    - Fully synthetic data entails generating entirely new data that doesn’t include any real-world information. It estimates the attributes, patterns and relationships underpinning real data to emulate it as closely as possible.
+
+- Partially synthetic
+
+    - Partially synthetic data is derived from real-world information but replaces portions of the original dataset—typically those containing sensitive information—with artificial values. This privacy-preserving technique helps protect personal data while still maintaining the characteristics of real data.
+
+- Hybrid
+
+    - Hybrid synthetic data combines real datasets with fully synthetic ones. It takes records from the original dataset and randomly pairs them with records from their synthetic counterparts. Hybrid synthetic data can be used to analyze and glean insights from customer data, for instance, without tracing back any sensitive data to a specific customer.
+
+
+# What are the pros and cons of using synthetic data?
+
+The advantages of using synthetic data includes:
+
+- Cost-effectiveness
+
+- Data Privacy and Security
+
+- Scalability
+
+- Diversity of the Data
+
+- Reduction of Bias
+
+- 
+
+
+
+# Demonstration
+
+In this demonstration, I will be using `synthpop` package in generating synthetic data.
+
+```{r}
+pacman::p_load(tidyverse, synthpop, modeldatatoo, tidymodels)
+
+```
+
+## Import Data
+
+First, I read in the dataset into the environment.
+
+```{r}
+df <- data_taxi()
+
+```
+
+I will create different variables to test how the synthesize function would behave.
+
+```{r}
+df <- df %>%
+  mutate(hour = as.numeric(hour)
+         ,var_1 = distance * 1.5
+         ,var_2 = distance * 1.5 + hour * 1.2
+         ,var_3 = distance * 1.5 + rnorm(nrow(df), 0, 1))
+
+```
+
+## Synthesize dataset
+
+To synthesize the data, we will use `syn` function.
+
+```{r}
+syn_df_cart <- syn(df)
+
+```
+
+According to the documentation, the variables are synthesised using `cart` method from `rpart` package.
+
+The sequence of the variables being synthesized will be included in the output as well.
+
+Another observation is that if the variables are perfectly collinear, the subsequent variable will be derived from the previous variable. However, this would not work if the variable is derived based on more than one variable or the relationship is not perfectly collinear.
+
+
+Alternatively, we could extract the sequences of the variables being read to be synthesized by calling `visit.sequence` in the fitted object.
+
+```{r}
+syn_df_cart$visit.sequence
+
+```
+
+We can change the `visit.sequence` by passing the necessary order as an argument.
+
+```{r}
+syn_df_cart_diffOr <- syn(df, visit.sequence = c(10, 1, 2, 4, 6, 7, 9, 3, 5, 8))
+
+```
+
+To convert the synthesized data to tibble format, we will need to pull the `syn` object from the fitted object and pass into `as_tibble` function.
+
+```{r}
+syn_df_cart_tb <- as_tibble(syn_df_cart$syn)
+
+```
+
+
+We can change the synthesize method by passing the relevant method into the argument.
+
+```{r}
+syn_df_sample <- syn(df, method = "sample")
+
+```
+
+We can also indicate different synthesize methods on different variables by doing the following:
+
+```{r}
+method_vec <- c("sample", "norm", "cart", "rf", "cart", "cart", "rf", "norm", "cart", "cart")
+names(method_vec) <- names(df)
+
+syn_df_custom <- syn(df, method = method_vec)
+
+```
+
+There are also other methods can be used to generate the synthetic data.
+
+
+## Compare Distribution
+
+To compare the distribution between original dataset and synthetic data, we can use `compare` function. By default, the function will use `S_pMSE` as the metrics, where `S_pMSE` stands for standardized propensity mean squared error.
+
+```{r}
+compare(syn_df_cart, data = df)
+
+```
+
+
+
+
+
+## Use model to check
+
+To check how is our synthetic data performing, we will use the both original and synthetic datasets to fit two models and compare their model performance.
+
+To do so, I will be using functions from `tidymodels` package to perform this task.
+
+```{r}
+# define the model formula and dataset
+recipe_original <- recipe(tip ~ ., data = df)
+recipe_synthetic <- recipe(tip ~ ., data = syn_df_cart_tb)
+
+# define what model to build
+ranger_spec <- rand_forest() %>% 
+  set_engine("ranger") %>% 
+  set_mode("classification")
+
+# create the model building workflow
+wf_original <- workflow() %>% 
+  add_recipe(recipe_original) %>% 
+  add_model(ranger_spec)
+
+wf_synthetic <- workflow() %>% 
+  add_recipe(recipe_synthetic) %>% 
+  add_model(ranger_spec)
+
+# fit the model
+fit_original <- wf_original %>% 
+  fit(df)
+
+fit_synthetic <- wf_synthetic %>% 
+  fit(syn_df_cart_tb)
+
+```
+
+
+
+
+```{r}
+# Model Results
+tibble(
+  dataset = rep(c("Original", "Synthetic"), 5)
+  ,metric = c(
+    rep("ROC AUC", 2)
+    ,rep("Sensitivity", 2)
+    ,rep("Precision", 2)
+    ,rep("Recall", 2)
+    ,rep("Specificity", 2)
+    )
+  ,performance = c(
+    # ROC AUC
+    roc_auc(augment(fit_original, df, type.predict = "response"), truth = tip, .pred_yes)$.estimate
+    ,roc_auc(augment(fit_synthetic, syn_df_cart_tb, type.predict = "response"), truth = tip, .pred_yes)$.estimate
+    # Sensitivity
+    ,sens(augment(fit_original, df, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    ,sens(augment(fit_synthetic, syn_df_cart_tb, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    # Precision
+    ,precision(augment(fit_original, df, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    ,precision(augment(fit_synthetic, syn_df_cart_tb, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    # Recall
+    ,recall(augment(fit_original, df, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    ,recall(augment(fit_synthetic, syn_df_cart_tb, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    # Specificity
+    ,spec(augment(fit_original, df, type.predict = "response"), truth = tip, .pred_class)$.estimate
+    ,spec(augment(fit_synthetic, syn_df_cart_tb, type.predict = "response"), truth = tip, .pred_class)$.estimate
+  )
+) %>% 
+  pivot_wider(names_from = metric
+              ,values_from = performance)
+
+
+```
+
+
+# What if we want to generate more synthetic data?
+
+
+```{r}
+new_syn <- syn(df, k = 100000)
+
+```
+
+
+
+
+
+# Conclusion
+
+That's all for the day!
+
+Thanks for reading the post until the end.
+
+Feel free to contact me through [email](mailto:jasper.jh.lok@gmail.com) or [LinkedIn](https://www.linkedin.com/in/jasper-l-13426232/) if you have any suggestions on future topics to share.
+
+Refer to this link for the [blog disclaimer](https://jasperlok.netlify.app/blog_disclaimer.html).
+
+Till next time, happy learning!
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/3d-illustrations-RieM0VfTHzE-unsplash.jpg")
+
+```
+
+Photo by <a href="https://unsplash.com/@illlustrations?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">3d illustrations</a> on <a href="https://unsplash.com/photos/a-close-up-view-of-a-gold-colored-mattress-RieM0VfTHzE?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+      

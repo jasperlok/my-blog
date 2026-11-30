@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+  <meta name="generator" content="distill" />
+
+  <style type="text/css">
+  /* Hide doc at startup (prevent jankiness while JS renders/transforms) */
+  body {
+    visibility: hidden;
+  }
+  </style>
+
+ <!--radix_placeholder_import_source-->
+ <!--/radix_placeholder_import_source-->
+
+<style type="text/css">code{white-space: pre;}</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  { color: #00769e; background-color: #f1f3f5; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span { color: #00769e; } /* Normal */
+code span.al { color: #ad0000; } /* Alert */
+code span.an { color: #5e5e5e; } /* Annotation */
+code span.at { color: #657422; } /* Attribute */
+code span.bn { color: #ad0000; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #00769e; } /* ControlFlow */
+code span.ch { color: #20794d; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #5e5e5e; } /* Comment */
+code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+code span.dt { color: #ad0000; } /* DataType */
+code span.dv { color: #ad0000; } /* DecVal */
+code span.er { color: #ad0000; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #ad0000; } /* Float */
+code span.fu { color: #4758ab; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #5e5e5e; } /* Information */
+code span.kw { color: #00769e; } /* Keyword */
+code span.op { color: #5e5e5e; } /* Operator */
+code span.ot { color: #00769e; } /* Other */
+code span.pp { color: #ad0000; } /* Preprocessor */
+code span.sc { color: #5e5e5e; } /* SpecialChar */
+code span.ss { color: #20794d; } /* SpecialString */
+code span.st { color: #20794d; } /* String */
+code span.va { color: #111111; } /* Variable */
+code span.vs { color: #20794d; } /* VerbatimString */
+code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+</style>
+
+<style>
+  div.csl-bib-body { }
+  div.csl-entry {
+    clear: both;
+    }
+  .hanging div.csl-entry {
+    margin-left:2em;
+    text-indent:-2em;
+  }
+  div.csl-left-margin {
+    min-width:2em;
+    float:left;
+  }
+  div.csl-right-inline {
+    margin-left:2em;
+    padding-left:1em;
+  }
+  div.csl-indent {
+    margin-left: 2em;
+  }
+</style>
+
+  <!--radix_placeholder_meta_tags-->
+<title>When Actuarial Science Collides with Data Science: From trees to rules: understanding RuleFit in R</title>
+
+<meta property="description" itemprop="description" content="How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels."/>
+
+
+<!--  https://schema.org/Article -->
+<meta property="article:published" itemprop="datePublished" content="2026-11-01"/>
+<meta property="article:created" itemprop="dateCreated" content="2026-11-01"/>
+<meta name="article:author" content="Jasper Lok"/>
+
+<!--  https://developers.facebook.com/docs/sharing/webmasters#markup -->
+<meta property="og:title" content="When Actuarial Science Collides with Data Science: From trees to rules: understanding RuleFit in R"/>
+<meta property="og:type" content="article"/>
+<meta property="og:description" content="How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels."/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="When Actuarial Science Collides with Data Science"/>
+
+<!--  https://dev.twitter.com/cards/types/summary -->
+<meta property="twitter:card" content="summary"/>
+<meta property="twitter:title" content="When Actuarial Science Collides with Data Science: From trees to rules: understanding RuleFit in R"/>
+<meta property="twitter:description" content="How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels."/>
+
+<!--/radix_placeholder_meta_tags-->
+  
+  <meta name="citation_reference" content="citation_title=Edgar anderson’s iris data;citation_author=Edgar anderson’s iris data"/>
+  <!--radix_placeholder_rmarkdown_metadata-->
+
+<script type="text/json" id="radix-rmarkdown-metadata">
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["title","description","author","date","output","bibliography","biblio-style","link-citations","categories"]}},"value":[{"type":"character","attributes":{},"value":["From trees to rules: understanding RuleFit in R"]},{"type":"character","attributes":{},"value":["How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels."]},{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","url"]}},"value":[{"type":"character","attributes":{},"value":["Jasper Lok"]},{"type":"character","attributes":{},"value":["https://jasperlok.netlify.app/"]}]}]},{"type":"character","attributes":{},"value":["2026-11-01"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["distill::distill_article"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["toc","toc_depth","self_contained"]}},"value":[{"type":"logical","attributes":{},"value":[true]},{"type":"integer","attributes":{},"value":[4]},{"type":"logical","attributes":{},"value":[false]}]}]},{"type":"character","attributes":{},"value":["ref.bib"]},{"type":"character","attributes":{},"value":["apa"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["Machine Learning","Supervised Learning"]}]}
+</script>
+<!--/radix_placeholder_rmarkdown_metadata-->
+  
+  <script type="text/json" id="radix-resource-manifest">
+  {"type":"character","attributes":{},"value":["image/eskay-lim-PK6NDtsYy00-unsplash.jpg","image/marissa-grootes--CtAY9dnZb8-unsplash.jpg","ref.bib","rulefit_files/anchor/anchor.min.js","rulefit_files/bowser/bowser.min.js","rulefit_files/distill/template.v2.js","rulefit_files/figure-html5/residuals-1.png","rulefit_files/figure-html5/tune-1.png","rulefit_files/header-attrs/header-attrs.js","rulefit_files/jquery/jquery-3.6.0.js","rulefit_files/jquery/jquery-3.6.0.min.js","rulefit_files/jquery/jquery-3.6.0.min.map","rulefit_files/popper/popper.min.js","rulefit_files/tippy/tippy-bundle.umd.min.js","rulefit_files/tippy/tippy-light-border.css","rulefit_files/tippy/tippy.css","rulefit_files/tippy/tippy.umd.min.js","rulefit_files/webcomponents/webcomponents.js"]}
+  </script>
+  <!--radix_placeholder_navigation_in_header-->
+<meta name="distill:offset" content="../.."/>
+
+<script type="application/javascript">
+
+  window.headroom_prevent_pin = false;
+
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+
+    // initialize headroom for banner
+    var header = $('header').get(0);
+    var headerHeight = header.offsetHeight;
+    var headroom = new Headroom(header, {
+      tolerance: 5,
+      onPin : function() {
+        if (window.headroom_prevent_pin) {
+          window.headroom_prevent_pin = false;
+          headroom.unpin();
+        }
+      }
+    });
+    headroom.init();
+    if(window.location.hash)
+      headroom.unpin();
+    $(header).addClass('headroom--transition');
+
+    // offset scroll location for banner on hash change
+    // (see: https://github.com/WickyNilliams/headroom.js/issues/38)
+    window.addEventListener("hashchange", function(event) {
+      window.scrollTo(0, window.pageYOffset - (headerHeight + 25));
+    });
+
+    // responsive menu
+    $('.distill-site-header').each(function(i, val) {
+      var topnav = $(this);
+      var toggle = topnav.find('.nav-toggle');
+      toggle.on('click', function() {
+        topnav.toggleClass('responsive');
+      });
+    });
+
+    // nav dropdowns
+    $('.nav-dropbtn').click(function(e) {
+      $(this).next('.nav-dropdown-content').toggleClass('nav-dropdown-active');
+      $(this).parent().siblings('.nav-dropdown')
+         .children('.nav-dropdown-content').removeClass('nav-dropdown-active');
+    });
+    $("body").click(function(e){
+      $('.nav-dropdown-content').removeClass('nav-dropdown-active');
+    });
+    $(".nav-dropdown").click(function(e){
+      e.stopPropagation();
+    });
+  });
+</script>
+
+<style type="text/css">
+
+/* Theme (user-documented overrideables for nav appearance) */
+
+.distill-site-nav {
+  color: rgba(255, 255, 255, 0.8);
+  background-color: #0F2E3D;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.distill-site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.distill-site-nav a:hover {
+  color: white;
+}
+
+@media print {
+  .distill-site-nav {
+    display: none;
+  }
+}
+
+.distill-site-header {
+
+}
+
+.distill-site-footer {
+
+}
+
+
+/* Site Header */
+
+.distill-site-header {
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 3;
+}
+
+.distill-site-header .nav-left {
+  display: inline-block;
+  margin-left: 8px;
+}
+
+@media screen and (max-width: 768px) {
+  .distill-site-header .nav-left {
+    margin-left: 0;
+  }
+}
+
+
+.distill-site-header .nav-right {
+  float: right;
+  margin-right: 8px;
+}
+
+.distill-site-header a,
+.distill-site-header .title {
+  display: inline-block;
+  text-align: center;
+  padding: 14px 10px 14px 10px;
+}
+
+.distill-site-header .title {
+  font-size: 18px;
+  min-width: 150px;
+}
+
+.distill-site-header .logo {
+  padding: 0;
+}
+
+.distill-site-header .logo img {
+  display: none;
+  max-height: 20px;
+  width: auto;
+  margin-bottom: -4px;
+}
+
+.distill-site-header .nav-image img {
+  max-height: 18px;
+  width: auto;
+  display: inline-block;
+  margin-bottom: -3px;
+}
+
+
+
+@media screen and (min-width: 1000px) {
+  .distill-site-header .logo img {
+    display: inline-block;
+  }
+  .distill-site-header .nav-left {
+    margin-left: 20px;
+  }
+  .distill-site-header .nav-right {
+    margin-right: 20px;
+  }
+  .distill-site-header .title {
+    padding-left: 12px;
+  }
+}
+
+
+.distill-site-header .nav-toggle {
+  display: none;
+}
+
+.nav-dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+.nav-dropdown .nav-dropbtn {
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 16px 10px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+  margin-top: 1px;
+  z-index: 2;
+}
+
+.nav-dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 4px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+  z-index: 1;
+  margin-top: 2px;
+  white-space: nowrap;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.nav-dropdown-content hr {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav-dropdown-active {
+  display: block;
+}
+
+.nav-dropdown-content a, .nav-dropdown-content .nav-dropdown-header {
+  color: black;
+  padding: 6px 24px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nav-dropdown-content .nav-dropdown-header {
+  display: block;
+  padding: 5px 24px;
+  padding-bottom: 0;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #999999;
+  white-space: nowrap;
+}
+
+.nav-dropdown:hover .nav-dropbtn {
+  color: white;
+}
+
+.nav-dropdown-content a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.nav-right .nav-dropdown-content {
+  margin-left: -45%;
+  right: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .distill-site-header a, .distill-site-header .nav-dropdown  {display: none;}
+  .distill-site-header a.nav-toggle {
+    float: right;
+    display: block;
+  }
+  .distill-site-header .title {
+    margin-left: 0;
+  }
+  .distill-site-header .nav-right {
+    margin-right: 0;
+  }
+  .distill-site-header {
+    overflow: hidden;
+  }
+  .nav-right .nav-dropdown-content {
+    margin-left: 0;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .distill-site-header.responsive {position: relative; min-height: 500px; }
+  .distill-site-header.responsive a.nav-toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .distill-site-header.responsive a,
+  .distill-site-header.responsive .nav-dropdown {
+    display: block;
+    text-align: left;
+  }
+  .distill-site-header.responsive .nav-left,
+  .distill-site-header.responsive .nav-right {
+    width: 100%;
+  }
+  .distill-site-header.responsive .nav-dropdown {float: none;}
+  .distill-site-header.responsive .nav-dropdown-content {position: relative;}
+  .distill-site-header.responsive .nav-dropdown .nav-dropbtn {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Site Footer */
+
+.distill-site-footer {
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 3;
+  margin-top: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+/* Headroom */
+
+d-title {
+  padding-top: 6rem;
+}
+
+@media print {
+  d-title {
+    padding-top: 4rem;
+  }
+}
+
+.headroom {
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.headroom--transition {
+  transition: all .4s ease-in-out;
+}
+
+.headroom--unpinned {
+  top: -100px;
+}
+
+.headroom--pinned {
+  top: 0;
+}
+
+/* adjust viewport for navbar height */
+/* helps vertically center bootstrap (non-distill) content */
+.min-vh-100 {
+  min-height: calc(100vh - 100px) !important;
+}
+
+</style>
+
+<script src="../../site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="../../site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"/>
+<link href="../../site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"/>
+<script src="../../site_libs/headroom-0.9.4/headroom.min.js"></script>
+<script src="../../site_libs/autocomplete-0.37.1/autocomplete.min.js"></script>
+<script src="../../site_libs/fuse-6.4.1/fuse.min.js"></script>
+
+<script type="application/javascript">
+
+function getMeta(metaName) {
+  var metas = document.getElementsByTagName('meta');
+  for (let i = 0; i < metas.length; i++) {
+    if (metas[i].getAttribute('name') === metaName) {
+      return metas[i].getAttribute('content');
+    }
+  }
+  return '';
+}
+
+function offsetURL(url) {
+  var offset = getMeta('distill:offset');
+  return offset ? offset + '/' + url : url;
+}
+
+function createFuseIndex() {
+
+  // create fuse index
+  var options = {
+    keys: [
+      { name: 'title', weight: 20 },
+      { name: 'categories', weight: 15 },
+      { name: 'description', weight: 10 },
+      { name: 'contents', weight: 5 },
+    ],
+    ignoreLocation: true,
+    threshold: 0
+  };
+  var fuse = new window.Fuse([], options);
+
+  // fetch the main search.json
+  return fetch(offsetURL('search.json'))
+    .then(function(response) {
+      if (response.status == 200) {
+        return response.json().then(function(json) {
+          // index main articles
+          json.articles.forEach(function(article) {
+            fuse.add(article);
+          });
+          // download collections and index their articles
+          return Promise.all(json.collections.map(function(collection) {
+            return fetch(offsetURL(collection)).then(function(response) {
+              if (response.status === 200) {
+                return response.json().then(function(articles) {
+                  articles.forEach(function(article) {
+                    fuse.add(article);
+                  });
+                })
+              } else {
+                return Promise.reject(
+                  new Error('Unexpected status from search index request: ' +
+                            response.status)
+                );
+              }
+            });
+          })).then(function() {
+            return fuse;
+          });
+        });
+
+      } else {
+        return Promise.reject(
+          new Error('Unexpected status from search index request: ' +
+                      response.status)
+        );
+      }
+    });
+}
+
+window.document.addEventListener("DOMContentLoaded", function (event) {
+
+  // get search element (bail if we don't have one)
+  var searchEl = window.document.getElementById('distill-search');
+  if (!searchEl)
+    return;
+
+  createFuseIndex()
+    .then(function(fuse) {
+
+      // make search box visible
+      searchEl.classList.remove('hidden');
+
+      // initialize autocomplete
+      var options = {
+        autoselect: true,
+        hint: false,
+        minLength: 2,
+      };
+      window.autocomplete(searchEl, options, [{
+        source: function(query, callback) {
+          const searchOptions = {
+            isCaseSensitive: false,
+            shouldSort: true,
+            minMatchCharLength: 2,
+            limit: 10,
+          };
+          var results = fuse.search(query, searchOptions);
+          callback(results
+            .map(function(result) { return result.item; })
+          );
+        },
+        templates: {
+          suggestion: function(suggestion) {
+            var img = suggestion.preview && Object.keys(suggestion.preview).length > 0
+              ? `<img src="${offsetURL(suggestion.preview)}"</img>`
+              : '';
+            var html = `
+              <div class="search-item">
+                <h3>${suggestion.title}</h3>
+                <div class="search-item-description">
+                  ${suggestion.description || ''}
+                </div>
+                <div class="search-item-preview">
+                  ${img}
+                </div>
+              </div>
+            `;
+            return html;
+          }
+        }
+      }]).on('autocomplete:selected', function(event, suggestion) {
+        window.location.href = offsetURL(suggestion.path);
+      });
+      // remove inline display style on autocompleter (we want to
+      // manage responsive display via css)
+      $('.algolia-autocomplete').css("display", "");
+    })
+    .catch(function(error) {
+      console.log(error);
+    });
+
+});
+
+</script>
+
+<style type="text/css">
+
+.nav-search {
+  font-size: x-small;
+}
+
+/* Algolioa Autocomplete */
+
+.algolia-autocomplete {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: sub;
+  background-color: white;
+  color: black;
+  padding: 6px;
+  padding-top: 8px;
+  padding-bottom: 0;
+  border-radius: 6px;
+  border: 1px #0F2E3D solid;
+  width: 180px;
+}
+
+
+@media screen and (max-width: 768px) {
+  .distill-site-nav .algolia-autocomplete {
+    display: none;
+    visibility: hidden;
+  }
+  .distill-site-nav.responsive .algolia-autocomplete {
+    display: inline-block;
+    visibility: visible;
+  }
+  .distill-site-nav.responsive .algolia-autocomplete .aa-dropdown-menu {
+    margin-left: 0;
+    width: 400px;
+    max-height: 400px;
+  }
+}
+
+.algolia-autocomplete .aa-input, .algolia-autocomplete .aa-hint {
+  width: 90%;
+  outline: none;
+  border: none;
+}
+
+.algolia-autocomplete .aa-hint {
+  color: #999;
+}
+.algolia-autocomplete .aa-dropdown-menu {
+  width: 550px;
+  max-height: 70vh;
+  overflow-x: visible;
+  overflow-y: scroll;
+  padding: 5px;
+  margin-top: 3px;
+  margin-left: -150px;
+  background-color: #fff;
+  border-radius: 5px;
+  border: 1px solid #999;
+  border-top: none;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion {
+  cursor: pointer;
+  padding: 5px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion:last-of-type {
+  border-bottom: none;
+  margin-bottom: 2px;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item {
+  overflow: hidden;
+  font-size: 0.8em;
+  line-height: 1.4em;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item h3 {
+  font-size: 1rem;
+  margin-block-start: 0;
+  margin-block-end: 5px;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-description {
+  display: inline-block;
+  overflow: hidden;
+  height: 2.8em;
+  width: 80%;
+  margin-right: 4%;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview {
+  display: inline-block;
+  width: 15%;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview img {
+  height: 3em;
+  width: auto;
+  display: none;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview img[src] {
+  display: initial;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion.aa-cursor {
+  background-color: #eee;
+}
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion em {
+  font-weight: bold;
+  font-style: normal;
+}
+
+</style>
+
+
+<!--/radix_placeholder_navigation_in_header-->
+  <!--radix_placeholder_distill-->
+
+<style type="text/css">
+
+body {
+  background-color: white;
+}
+
+.pandoc-table {
+  width: 100%;
+}
+
+.pandoc-table>caption {
+  margin-bottom: 10px;
+}
+
+.pandoc-table th:not([align]) {
+  text-align: left;
+}
+
+.pagedtable-footer {
+  font-size: 15px;
+}
+
+d-byline .byline {
+  grid-template-columns: 2fr 2fr;
+}
+
+d-byline .byline h3 {
+  margin-block-start: 1.5em;
+}
+
+d-byline .byline .authors-affiliations h3 {
+  margin-block-start: 0.5em;
+}
+
+.authors-affiliations .orcid-id {
+  width: 16px;
+  height:16px;
+  margin-left: 4px;
+  margin-right: 4px;
+  vertical-align: middle;
+  padding-bottom: 2px;
+}
+
+d-title .dt-tags {
+  margin-top: 1em;
+  grid-column: text;
+}
+
+.dt-tags .dt-tag {
+  text-decoration: none;
+  display: inline-block;
+  color: rgba(0,0,0,0.6);
+  padding: 0em 0.4em;
+  margin-right: 0.5em;
+  margin-bottom: 0.4em;
+  font-size: 70%;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+d-article table.gt_table td,
+d-article table.gt_table th {
+  border-bottom: none;
+  font-size: 100%;
+}
+
+.html-widget {
+  margin-bottom: 2.0em;
+}
+
+.l-screen-inset {
+  padding-right: 16px;
+}
+
+.l-screen .caption {
+  margin-left: 10px;
+}
+
+.shaded {
+  background: rgb(247, 247, 247);
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.shaded .html-widget {
+  margin-bottom: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.shaded .shaded-content {
+  background: white;
+}
+
+.text-output {
+  margin-top: 0;
+  line-height: 1.5em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+hr.section-separator {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 0px;
+}
+
+
+d-byline {
+  border-top: none;
+}
+
+d-article {
+  padding-top: 2.5rem;
+  padding-bottom: 30px;
+  border-top: none;
+}
+
+d-appendix {
+  padding-top: 30px;
+}
+
+d-article>p>img {
+  width: 100%;
+}
+
+d-article h2 {
+  margin: 1rem 0 1.5rem 0;
+}
+
+d-article h3 {
+  margin-top: 1.5rem;
+}
+
+d-article iframe {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.0em;
+  width: 100%;
+}
+
+/* Tweak code blocks */
+
+d-article div.sourceCode code,
+d-article pre code {
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+}
+
+d-article pre,
+d-article div.sourceCode,
+d-article div.sourceCode pre {
+  overflow: auto;
+}
+
+d-article div.sourceCode {
+  background-color: white;
+}
+
+d-article div.sourceCode pre {
+  padding-left: 10px;
+  font-size: 12px;
+  border-left: 2px solid rgba(0,0,0,0.1);
+}
+
+d-article pre {
+  font-size: 12px;
+  color: black;
+  background: none;
+  margin-top: 0;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+d-article pre a {
+  border-bottom: none;
+}
+
+d-article pre a:hover {
+  border-bottom: none;
+  text-decoration: underline;
+}
+
+d-article details {
+  grid-column: text;
+  margin-bottom: 0.8em;
+}
+
+@media(min-width: 768px) {
+
+d-article pre,
+d-article div.sourceCode,
+d-article div.sourceCode pre {
+  overflow: visible !important;
+}
+
+d-article div.sourceCode pre {
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* tweak for Pandoc numbered line within distill */
+d-article pre.numberSource code > span {
+    left: -2em;
+}
+
+d-article pre {
+  font-size: 14px;
+}
+
+}
+
+figure img.external {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* CSS for d-contents */
+
+.d-contents {
+  grid-column: text;
+  color: rgba(0,0,0,0.8);
+  font-size: 0.9em;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+  padding-bottom: 0.5em;
+  margin-bottom: 1em;
+  padding-left: 0.25em;
+  justify-self: start;
+}
+
+@media(min-width: 1000px) {
+  .d-contents.d-contents-float {
+    height: 0;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    justify-self: center;
+    padding-right: 3em;
+    padding-left: 2em;
+  }
+}
+
+.d-contents nav h3 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+.d-contents li {
+  list-style-type: none
+}
+
+.d-contents nav > ul {
+  padding-left: 0;
+}
+
+.d-contents ul {
+  padding-left: 1em
+}
+
+.d-contents nav ul li {
+  margin-top: 0.6em;
+  margin-bottom: 0.2em;
+}
+
+.d-contents nav a {
+  font-size: 13px;
+  border-bottom: none;
+  text-decoration: none
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.d-contents nav a:hover {
+  text-decoration: underline solid rgba(0, 0, 0, 0.6)
+}
+
+.d-contents nav > ul > li > a {
+  font-weight: 600;
+}
+
+.d-contents nav > ul > li > ul {
+  font-weight: inherit;
+}
+
+.d-contents nav > ul > li > ul > li {
+  margin-top: 0.2em;
+}
+
+
+.d-contents nav ul {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+.d-article-with-toc h2:nth-child(2) {
+  margin-top: 0;
+}
+
+
+/* Figure */
+
+.figure {
+  position: relative;
+  margin-bottom: 2.5em;
+  margin-top: 1.5em;
+}
+
+.figure .caption {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+  line-height: 1.5em;
+}
+
+.figure img.external {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.figure .caption a {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.figure .caption b,
+.figure .caption strong, {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 1.0);
+}
+
+/* Citations */
+
+d-article .citation {
+  color: inherit;
+  cursor: inherit;
+}
+
+div.hanging-indent{
+  margin-left: 1em; text-indent: -1em;
+}
+
+/* Citation hover box */
+
+.tippy-box[data-theme~=light-border] {
+  background-color: rgba(250, 250, 250, 0.95);
+}
+
+.tippy-content > p {
+  margin-bottom: 0;
+  padding: 2px;
+}
+
+
+/* Tweak 1000px media break to show more text */
+
+@media(min-width: 1000px) {
+  .base-grid,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-article,
+  d-appendix,
+  distill-appendix,
+  d-byline,
+  d-footnote-list,
+  d-citation-list,
+  distill-footer {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 80px [middle-start] 50px [text-start kicker-end] 65px 65px 65px 65px 65px 65px 65px 65px [text-end gutter-start] 65px [middle-end] 65px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+
+  .grid {
+    grid-column-gap: 16px;
+  }
+
+  d-article {
+    font-size: 1.06rem;
+    line-height: 1.7em;
+  }
+  figure .caption, .figure .caption, figure figcaption {
+    font-size: 13px;
+  }
+}
+
+@media(min-width: 1180px) {
+  .base-grid,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-article,
+  d-appendix,
+  distill-appendix,
+  d-byline,
+  d-footnote-list,
+  d-citation-list,
+  distill-footer {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] 60px 60px 60px 60px 60px 60px 60px 60px [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 32px;
+  }
+
+  .grid {
+    grid-column-gap: 32px;
+  }
+}
+
+
+/* Get the citation styles for the appendix (not auto-injected on render since
+   we do our own rendering of the citation appendix) */
+
+d-appendix .citation-appendix,
+.d-appendix .citation-appendix {
+  font-size: 11px;
+  line-height: 15px;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  padding-left: 18px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(0, 0, 0, 0.02);
+  padding: 10px 18px;
+  border-radius: 3px;
+  color: rgba(150, 150, 150, 1);
+  overflow: hidden;
+  margin-top: -12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Include appendix styles here so they can be overridden */
+
+d-appendix {
+  contain: layout style;
+  font-size: 0.8em;
+  line-height: 1.7em;
+  margin-top: 60px;
+  margin-bottom: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: rgba(0,0,0,0.5);
+  padding-top: 60px;
+  padding-bottom: 48px;
+}
+
+d-appendix h3 {
+  grid-column: page-start / text-start;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 1em;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.65);
+}
+
+d-appendix h3 + * {
+  margin-top: 1em;
+}
+
+d-appendix ol {
+  padding: 0 0 0 15px;
+}
+
+@media (min-width: 768px) {
+  d-appendix ol {
+    padding: 0 0 0 30px;
+    margin-left: -30px;
+  }
+}
+
+d-appendix li {
+  margin-bottom: 1em;
+}
+
+d-appendix a {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+d-appendix > * {
+  grid-column: text;
+}
+
+d-appendix > d-footnote-list,
+d-appendix > d-citation-list,
+d-appendix > distill-appendix {
+  grid-column: screen;
+}
+
+/* Include footnote styles here so they can be overridden */
+
+d-footnote-list {
+  contain: layout style;
+}
+
+d-footnote-list > * {
+  grid-column: text;
+}
+
+d-footnote-list a.footnote-backlink {
+  color: rgba(0,0,0,0.3);
+  padding-left: 0.5em;
+}
+
+
+
+/* Anchor.js */
+
+.anchorjs-link {
+  /*transition: all .25s linear; */
+  text-decoration: none;
+  border-bottom: none;
+}
+*:hover > .anchorjs-link {
+  margin-left: -1.125em !important;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Social footer */
+
+.social_footer {
+  margin-top: 30px;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.67);
+}
+
+.disqus-comments {
+  margin-right: 30px;
+}
+
+.disqus-comment-count {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+#disqus_thread {
+  margin-top: 30px;
+}
+
+.article-sharing a {
+  border-bottom: none;
+  margin-right: 8px;
+}
+
+.article-sharing a:hover {
+  border-bottom: none;
+}
+
+.sidebar-section.subscribe {
+  font-size: 12px;
+  line-height: 1.6em;
+}
+
+.subscribe p {
+  margin-bottom: 0.5em;
+}
+
+
+.article-footer .subscribe {
+  font-size: 15px;
+  margin-top: 45px;
+}
+
+
+.sidebar-section.custom {
+  font-size: 12px;
+  line-height: 1.6em;
+}
+
+.custom p {
+  margin-bottom: 0.5em;
+}
+
+/* Styles for listing layout (hide title) */
+.layout-listing d-title, .layout-listing .d-title {
+  display: none;
+}
+
+/* Styles for posts lists (not auto-injected) */
+
+
+.posts-with-sidebar {
+  padding-left: 45px;
+  padding-right: 45px;
+}
+
+.posts-list .description h2,
+.posts-list .description p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.posts-list .description h2 {
+  font-weight: 700;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.posts-list h2.post-tag {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding-bottom: 12px;
+}
+.posts-list {
+  margin-top: 60px;
+  margin-bottom: 24px;
+}
+
+.posts-list .post-preview {
+  text-decoration: none;
+  overflow: hidden;
+  display: block;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 24px 0;
+}
+
+.post-preview-last {
+  border-bottom: none !important;
+}
+
+.posts-list .posts-list-caption {
+  grid-column: screen;
+  font-weight: 400;
+}
+
+.posts-list .post-preview h2 {
+  margin: 0 0 6px 0;
+  line-height: 1.2em;
+  font-style: normal;
+  font-size: 24px;
+}
+
+.posts-list .post-preview p {
+  margin: 0 0 12px 0;
+  line-height: 1.4em;
+  font-size: 16px;
+}
+
+.posts-list .post-preview .thumbnail {
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  position: relative;
+  max-width: 500px;
+}
+.posts-list .post-preview img {
+  width: 100%;
+  display: block;
+}
+
+.posts-list .metadata {
+  font-size: 12px;
+  line-height: 1.4em;
+  margin-bottom: 18px;
+}
+
+.posts-list .metadata > * {
+  display: inline-block;
+}
+
+.posts-list .metadata .publishedDate {
+  margin-right: 2em;
+}
+
+.posts-list .metadata .dt-authors {
+  display: block;
+  margin-top: 0.3em;
+  margin-right: 2em;
+}
+
+.posts-list .dt-tags {
+  display: block;
+  line-height: 1em;
+}
+
+.posts-list .dt-tags .dt-tag {
+  display: inline-block;
+  color: rgba(0,0,0,0.6);
+  padding: 0.3em 0.4em;
+  margin-right: 0.2em;
+  margin-bottom: 0.4em;
+  font-size: 60%;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.posts-list img {
+  opacity: 1;
+}
+
+.posts-list img[data-src] {
+  opacity: 0;
+}
+
+.posts-more {
+  clear: both;
+}
+
+
+.posts-sidebar {
+  font-size: 16px;
+}
+
+.posts-sidebar h3 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.sidebar-section {
+  margin-bottom: 30px;
+}
+
+.categories ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.categories li {
+  color: rgba(0, 0, 0, 0.8);
+  margin-bottom: 0;
+}
+
+.categories li>a {
+  border-bottom: none;
+}
+
+.categories li>a:hover {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.categories .active {
+  font-weight: 600;
+}
+
+.categories .category-count {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+
+@media(min-width: 768px) {
+  .posts-list .post-preview h2 {
+    font-size: 26px;
+  }
+  .posts-list .post-preview .thumbnail {
+    float: right;
+    width: 30%;
+    margin-bottom: 0;
+  }
+  .posts-list .post-preview .description {
+    float: left;
+    width: 45%;
+  }
+  .posts-list .post-preview .metadata {
+    float: left;
+    width: 20%;
+    margin-top: 8px;
+  }
+  .posts-list .post-preview p {
+    margin: 0 0 12px 0;
+    line-height: 1.5em;
+    font-size: 16px;
+  }
+  .posts-with-sidebar .posts-list {
+    float: left;
+    width: 75%;
+  }
+  .posts-with-sidebar .posts-sidebar {
+    float: right;
+    width: 20%;
+    margin-top: 60px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+
+/* Improve display for browsers without grid (IE/Edge <= 15) */
+
+.downlevel {
+  line-height: 1.6em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+}
+
+.downlevel .d-title {
+  padding-top: 6rem;
+  padding-bottom: 1.5rem;
+}
+
+.downlevel .d-title h1 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin: 0 0 0.5rem;
+}
+
+.downlevel .d-title p {
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.55em;
+  margin-top: 0;
+}
+
+.downlevel .d-byline {
+  padding-top: 0.8em;
+  padding-bottom: 0.8em;
+  font-size: 0.8rem;
+  line-height: 1.8em;
+}
+
+.downlevel .section-separator {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.downlevel .d-article {
+  font-size: 1.06rem;
+  line-height: 1.7em;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+
+.downlevel .d-appendix {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
+  font-size: 0.8em;
+  line-height: 1.7em;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.5);
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+
+.downlevel .footnotes ol {
+  padding-left: 13px;
+}
+
+.downlevel .base-grid,
+.downlevel .distill-header,
+.downlevel .d-title,
+.downlevel .d-abstract,
+.downlevel .d-article,
+.downlevel .d-appendix,
+.downlevel .distill-appendix,
+.downlevel .d-byline,
+.downlevel .d-footnote-list,
+.downlevel .d-citation-list,
+.downlevel .distill-footer,
+.downlevel .appendix-bottom,
+.downlevel .posts-container {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media(min-width: 768px) {
+  .downlevel .base-grid,
+  .downlevel .distill-header,
+  .downlevel .d-title,
+  .downlevel .d-abstract,
+  .downlevel .d-article,
+  .downlevel .d-appendix,
+  .downlevel .distill-appendix,
+  .downlevel .d-byline,
+  .downlevel .d-footnote-list,
+  .downlevel .d-citation-list,
+  .downlevel .distill-footer,
+  .downlevel .appendix-bottom,
+  .downlevel .posts-container {
+  padding-left: 150px;
+  padding-right: 150px;
+  max-width: 900px;
+}
+}
+
+.downlevel pre code {
+  display: block;
+  border-left: 2px solid rgba(0, 0, 0, .1);
+  padding: 0 0 0 20px;
+  font-size: 14px;
+}
+
+.downlevel code, .downlevel pre {
+  color: black;
+  background: none;
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+.downlevel .posts-list .post-preview {
+  color: inherit;
+}
+
+
+
+</style>
+
+<script type="application/javascript">
+
+function is_downlevel_browser() {
+  if (bowser.isUnsupportedBrowser({ msie: "12", msedge: "16"},
+                                 window.navigator.userAgent)) {
+    return true;
+  } else {
+    return window.load_distill_framework === undefined;
+  }
+}
+
+// show body when load is complete
+function on_load_complete() {
+
+  // add anchors
+  if (window.anchors) {
+    window.anchors.options.placement = 'left';
+    window.anchors.add('d-article > h2, d-article > h3, d-article > h4, d-article > h5');
+  }
+
+
+  // set body to visible
+  document.body.style.visibility = 'visible';
+
+  // force redraw for leaflet widgets
+  if (window.HTMLWidgets) {
+    var maps = window.HTMLWidgets.findAll(".leaflet");
+    $.each(maps, function(i, el) {
+      var map = this.getMap();
+      map.invalidateSize();
+      map.eachLayer(function(layer) {
+        if (layer instanceof L.TileLayer)
+          layer.redraw();
+      });
+    });
+  }
+
+  // trigger 'shown' so htmlwidgets resize
+  $('d-article').trigger('shown');
+}
+
+function init_distill() {
+
+  init_common();
+
+  // create front matter
+  var front_matter = $('<d-front-matter></d-front-matter>');
+  $('#distill-front-matter').wrap(front_matter);
+
+  // create d-title
+  $('.d-title').changeElementType('d-title');
+
+  // separator
+  var separator = '<hr class="section-separator" style="clear: both"/>';
+  // prepend separator above appendix
+  $('.d-byline').before(separator);
+  $('.d-article').before(separator);
+
+  // create d-byline
+  var byline = $('<d-byline></d-byline>');
+  $('.d-byline').replaceWith(byline);
+
+  // create d-article
+  var article = $('<d-article></d-article>');
+  $('.d-article').wrap(article).children().unwrap();
+
+  // move posts container into article
+  $('.posts-container').appendTo($('d-article'));
+
+  // create d-appendix
+  $('.d-appendix').changeElementType('d-appendix');
+
+  // flag indicating that we have appendix items
+  var appendix = $('.appendix-bottom').children('h3').length > 0;
+
+  // replace footnotes with <d-footnote>
+  $('.footnote-ref').each(function(i, val) {
+    appendix = true;
+    var href = $(this).attr('href');
+    var id = href.replace('#', '');
+    var fn = $('#' + id);
+    var fn_p = $('#' + id + '>p');
+    fn_p.find('.footnote-back').remove();
+    var text = fn_p.html();
+    var dtfn = $('<d-footnote></d-footnote>');
+    dtfn.html(text);
+    $(this).replaceWith(dtfn);
+  });
+  // remove footnotes
+  $('.footnotes').remove();
+
+  // move refs into #references-listing
+  $('#references-listing').replaceWith($('#refs'));
+
+  $('h1.appendix, h2.appendix').each(function(i, val) {
+    $(this).changeElementType('h3');
+  });
+  $('h3.appendix').each(function(i, val) {
+    var id = $(this).attr('id');
+    $('.d-contents a[href="#' + id + '"]').parent().remove();
+    appendix = true;
+    $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('d-appendix'));
+  });
+
+  // show d-appendix if we have appendix content
+  $("d-appendix").css('display', appendix ? 'grid' : 'none');
+
+  // localize layout chunks to just output
+  $('.layout-chunk').each(function(i, val) {
+
+    // capture layout
+    var layout = $(this).attr('data-layout');
+
+    // apply layout to markdown level block elements
+    var elements = $(this).children().not('details, div.sourceCode, pre, script');
+    elements.each(function(i, el) {
+      var layout_div = $('<div class="' + layout + '"></div>');
+      if (layout_div.hasClass('shaded')) {
+        var shaded_content = $('<div class="shaded-content"></div>');
+        $(this).wrap(shaded_content);
+        $(this).parent().wrap(layout_div);
+      } else {
+        $(this).wrap(layout_div);
+      }
+    });
+
+
+    // unwrap the layout-chunk div
+    $(this).children().unwrap();
+  });
+
+  // remove code block used to force  highlighting css
+  $('.distill-force-highlighting-css').parent().remove();
+
+  // remove empty line numbers inserted by pandoc when using a
+  // custom syntax highlighting theme, except when numbering line
+  // in code chunk
+  $('pre:not(.numberLines) code.sourceCode a:empty').remove();
+
+  // load distill framework
+  load_distill_framework();
+
+  // wait for window.distillRunlevel == 4 to do post processing
+  function distill_post_process() {
+
+    if (!window.distillRunlevel || window.distillRunlevel < 4)
+      return;
+
+    // hide author/affiliations entirely if we have no authors
+    var front_matter = JSON.parse($("#distill-front-matter").html());
+    var have_authors = front_matter.authors && front_matter.authors.length > 0;
+    if (!have_authors)
+      $('d-byline').addClass('hidden');
+
+    // article with toc class
+    $('.d-contents').parent().addClass('d-article-with-toc');
+
+    // strip links that point to #
+    $('.authors-affiliations').find('a[href="#"]').removeAttr('href');
+
+    // add orcid ids
+    $('.authors-affiliations').find('.author').each(function(i, el) {
+      var orcid_id = front_matter.authors[i].orcidID;
+      var author_name = front_matter.authors[i].author
+      if (orcid_id) {
+        var a = $('<a></a>');
+        a.attr('href', 'https://orcid.org/' + orcid_id);
+        var img = $('<img></img>');
+        img.addClass('orcid-id');
+        img.attr('alt', author_name ? 'ORCID ID for ' + author_name : 'ORCID ID');
+        img.attr('src','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==');
+        a.append(img);
+        $(this).append(a);
+      }
+    });
+
+    // hide elements of author/affiliations grid that have no value
+    function hide_byline_column(caption) {
+      $('d-byline').find('h3:contains("' + caption + '")').parent().css('visibility', 'hidden');
+    }
+
+    // affiliations
+    var have_affiliations = false;
+    for (var i = 0; i<front_matter.authors.length; ++i) {
+      var author = front_matter.authors[i];
+      if (author.affiliation !== "&nbsp;") {
+        have_affiliations = true;
+        break;
+      }
+    }
+    if (!have_affiliations)
+      $('d-byline').find('h3:contains("Affiliations")').css('visibility', 'hidden');
+
+    // published date
+    if (!front_matter.publishedDate)
+      hide_byline_column("Published");
+
+    // document object identifier
+    var doi = $('d-byline').find('h3:contains("DOI")');
+    var doi_p = doi.next().empty();
+    if (!front_matter.doi) {
+      // if we have a citation and valid citationText then link to that
+      if ($('#citation').length > 0 && front_matter.citationText) {
+        doi.html('Citation');
+        $('<a href="#citation"></a>')
+          .text(front_matter.citationText)
+          .appendTo(doi_p);
+      } else {
+        hide_byline_column("DOI");
+      }
+    } else {
+      $('<a></a>')
+         .attr('href', "https://doi.org/" + front_matter.doi)
+         .html(front_matter.doi)
+         .appendTo(doi_p);
+    }
+
+     // change plural form of authors/affiliations
+    if (front_matter.authors.length === 1) {
+      var grid = $('.authors-affiliations');
+      grid.children('h3:contains("Authors")').text('Author');
+      grid.children('h3:contains("Affiliations")').text('Affiliation');
+    }
+
+    // remove d-appendix and d-footnote-list local styles
+    $('d-appendix > style:first-child').remove();
+    $('d-footnote-list > style:first-child').remove();
+
+    // move appendix-bottom entries to the bottom
+    $('.appendix-bottom').appendTo('d-appendix').children().unwrap();
+    $('.appendix-bottom').remove();
+
+    // hoverable references
+    $('span.citation[data-cites]').each(function() {
+      const citeChild = $(this).children()[0]
+      // Do not process if @xyz has been used without escaping and without bibliography activated
+      // https://github.com/rstudio/distill/issues/466
+      if (citeChild === undefined) return true
+
+      if (citeChild.nodeName == "D-FOOTNOTE") {
+        var fn = citeChild
+        $(this).html(fn.shadowRoot.querySelector("sup"))
+        $(this).id = fn.id
+        fn.remove()
+      }
+      var refs = $(this).attr('data-cites').split(" ");
+      var refHtml = refs.map(function(ref) {
+        // Could use CSS.escape too here, we insure backward compatibility in navigator
+        return "<p>" + $('div[id="ref-' + ref + '"]').html() + "</p>";
+      }).join("\n");
+      window.tippy(this, {
+        allowHTML: true,
+        content: refHtml,
+        maxWidth: 500,
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start'
+      });
+    });
+
+    // fix footnotes in tables (#411)
+    // replacing broken distill.pub feature
+    $('table d-footnote').each(function() {
+      // we replace internal showAtNode methode which is triggered when hovering a footnote
+      this.hoverBox.showAtNode = function(node) {
+        // ported from https://github.com/distillpub/template/pull/105/files
+        calcOffset = function(elem) {
+            let x = elem.offsetLeft;
+            let y = elem.offsetTop;
+            // Traverse upwards until an `absolute` element is found or `elem`
+            // becomes null.
+            while (elem = elem.offsetParent && elem.style.position != 'absolute') {
+                x += elem.offsetLeft;
+                y += elem.offsetTop;
+            }
+
+            return { left: x, top: y };
+        }
+        // https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetTop
+        const bbox = node.getBoundingClientRect();
+        const offset = calcOffset(node);
+        this.show([offset.left + bbox.width, offset.top + bbox.height]);
+      }
+    })
+
+    // clear polling timer
+    clearInterval(tid);
+
+    // show body now that everything is ready
+    on_load_complete();
+  }
+
+  var tid = setInterval(distill_post_process, 50);
+  distill_post_process();
+
+}
+
+function init_downlevel() {
+
+  init_common();
+
+   // insert hr after d-title
+  $('.d-title').after($('<hr class="section-separator"/>'));
+
+  // check if we have authors
+  var front_matter = JSON.parse($("#distill-front-matter").html());
+  var have_authors = front_matter.authors && front_matter.authors.length > 0;
+
+  // manage byline/border
+  if (!have_authors)
+    $('.d-byline').remove();
+  $('.d-byline').after($('<hr class="section-separator"/>'));
+  $('.d-byline a').remove();
+
+  // remove toc
+  $('.d-contents').remove();
+
+  // move appendix elements
+  $('h1.appendix, h2.appendix').each(function(i, val) {
+    $(this).changeElementType('h3');
+  });
+  $('h3.appendix').each(function(i, val) {
+    $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('.d-appendix'));
+  });
+
+
+  // inject headers into references and footnotes
+  var refs_header = $('<h3></h3>');
+  refs_header.text('References');
+  $('#refs').prepend(refs_header);
+
+  var footnotes_header = $('<h3></h3');
+  footnotes_header.text('Footnotes');
+  $('.footnotes').children('hr').first().replaceWith(footnotes_header);
+
+  // move appendix-bottom entries to the bottom
+  $('.appendix-bottom').appendTo('.d-appendix').children().unwrap();
+  $('.appendix-bottom').remove();
+
+  // remove appendix if it's empty
+  if ($('.d-appendix').children().length === 0)
+    $('.d-appendix').remove();
+
+  // prepend separator above appendix
+  $('.d-appendix').before($('<hr class="section-separator" style="clear: both"/>'));
+
+  // trim code
+  $('pre>code').each(function(i, val) {
+    $(this).html($.trim($(this).html()));
+  });
+
+  // move posts-container right before article
+  $('.posts-container').insertBefore($('.d-article'));
+
+  $('body').addClass('downlevel');
+
+  on_load_complete();
+}
+
+
+function init_common() {
+
+  // jquery plugin to change element types
+  (function($) {
+    $.fn.changeElementType = function(newType) {
+      var attrs = {};
+
+      $.each(this[0].attributes, function(idx, attr) {
+        attrs[attr.nodeName] = attr.nodeValue;
+      });
+
+      this.replaceWith(function() {
+        return $("<" + newType + "/>", attrs).append($(this).contents());
+      });
+    };
+  })(jQuery);
+
+  // prevent underline for linked images
+  $('a > img').parent().css({'border-bottom' : 'none'});
+
+  // mark non-body figures created by knitr chunks as 100% width
+  $('.layout-chunk').each(function(i, val) {
+    var figures = $(this).find('img, .html-widget');
+    // ignore leaflet img layers (#106)
+    figures = figures.filter(':not(img[class*="leaflet"])')
+    if ($(this).attr('data-layout') !== "l-body") {
+      figures.css('width', '100%');
+    } else {
+      figures.css('max-width', '100%');
+      figures.filter("[width]").each(function(i, val) {
+        var fig = $(this);
+        fig.css('width', fig.attr('width') + 'px');
+      });
+
+    }
+  });
+
+  // auto-append index.html to post-preview links in file: protocol
+  // and in rstudio ide preview
+  $('.post-preview').each(function(i, val) {
+    if (window.location.protocol === "file:")
+      $(this).attr('href', $(this).attr('href') + "index.html");
+  });
+
+  // get rid of index.html references in header
+  if (window.location.protocol !== "file:") {
+    $('.distill-site-header a[href]').each(function(i,val) {
+      $(this).attr('href', $(this).attr('href').replace(/^index[.]html/, "./"));
+    });
+  }
+
+  // add class to pandoc style tables
+  $('tr.header').parent('thead').parent('table').addClass('pandoc-table');
+  $('.kable-table').children('table').addClass('pandoc-table');
+
+  // add figcaption style to table captions
+  $('caption').parent('table').addClass("figcaption");
+
+  // initialize posts list
+  if (window.init_posts_list)
+    window.init_posts_list();
+
+  // implmement disqus comment link
+  $('.disqus-comment-count').click(function() {
+    window.headroom_prevent_pin = true;
+    $('#disqus_thread').toggleClass('hidden');
+    if (!$('#disqus_thread').hasClass('hidden')) {
+      var offset = $(this).offset();
+      $(window).resize();
+      $('html, body').animate({
+        scrollTop: offset.top - 35
+      });
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (is_downlevel_browser())
+    init_downlevel();
+  else
+    window.addEventListener('WebComponentsReady', init_distill);
+});
+
+</script>
+
+<!--/radix_placeholder_distill-->
+  <script src="../../site_libs/header-attrs/header-attrs.js"></script>
+  <script src="../../site_libs/jquery/jquery-3.6.0.min.js"></script>
+  <script src="../../site_libs/popper/popper.min.js"></script>
+  <link href="../../site_libs/tippy/tippy.css" rel="stylesheet" />
+  <link href="../../site_libs/tippy/tippy-light-border.css" rel="stylesheet" />
+  <script src="../../site_libs/tippy/tippy.umd.min.js"></script>
+  <script src="../../site_libs/anchor/anchor.min.js"></script>
+  <script src="../../site_libs/bowser/bowser.min.js"></script>
+  <script src="../../site_libs/webcomponents/webcomponents.js"></script>
+  <script src="../../site_libs/distill/template.v2.js"></script>
+  <!--radix_placeholder_site_in_header-->
+<!--/radix_placeholder_site_in_header-->
+
+
+</head>
+
+<body>
+
+<!--radix_placeholder_front_matter-->
+
+<script id="distill-front-matter" type="text/json">
+{"title":"From trees to rules: understanding RuleFit in R","description":"How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels.","authors":[{"author":"Jasper Lok","authorURL":"https://jasperlok.netlify.app/","affiliation":"&nbsp;","affiliationURL":"#","orcidID":""}],"publishedDate":"2026-11-01T00:00:00.000+08:00","citationText":"Lok, 2026"}
+</script>
+
+<!--/radix_placeholder_front_matter-->
+<!--radix_placeholder_navigation_before_body-->
+<header class="header header--fixed" role="banner">
+<nav class="distill-site-nav distill-site-header">
+<div class="nav-left">
+<a href="../../index.html" class="title">When Actuarial Science Collides with Data Science</a>
+<input id="distill-search" class="nav-search hidden" type="text" placeholder="Search..."/>
+</div>
+<div class="nav-right">
+<a href="../../index.html">Home</a>
+<a href="../../about.html">About</a>
+<a href="../../past_proj.html">Past Projects &amp; Talks</a>
+<a href="../../blog_disclaimer.html">Blog Disclaimer</a>
+<a href="javascript:void(0);" class="nav-toggle">&#9776;</a>
+</div>
+</nav>
+</header>
+<!--/radix_placeholder_navigation_before_body-->
+<!--radix_placeholder_site_before_body-->
+<!--/radix_placeholder_site_before_body-->
+
+<div class="d-title">
+<h1>From trees to rules: understanding RuleFit in R</h1>
+
+<!--radix_placeholder_categories-->
+<div class="dt-tags">
+  <a href="../../index.html#category:Machine_Learning" class="dt-tag">Machine Learning</a>
+  <a href="../../index.html#category:Supervised_Learning" class="dt-tag">Supervised Learning</a>
+</div>
+<!--/radix_placeholder_categories-->
+<p><p>How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels.</p></p>
+</div>
+
+<div class="d-byline">
+  Jasper Lok <a href="https://jasperlok.netlify.app/" class="uri">https://jasperlok.netlify.app/</a> 
+  
+<br/>2026-11-01
+</div>
+
+<div class="d-article">
+<div class="d-contents d-contents-float">
+<nav class="l-text toc figcaption" id="TOC">
+<h3>Contents</h3>
+<ul>
+<li><a href="#why-combine-rules-with-regression" id="toc-why-combine-rules-with-regression">Why combine rules with regression?</a></li>
+<li><a href="#how-does-rulefit-work" id="toc-how-does-rulefit-work">How does RuleFit work?</a>
+<ul>
+<li><a href="#step-1-generate-candidate-rules" id="toc-step-1-generate-candidate-rules">Step 1: Generate candidate rules</a></li>
+<li><a href="#step-2-add-linear-terms" id="toc-step-2-add-linear-terms">Step 2: Add linear terms</a></li>
+<li><a href="#step-3-shrink-and-select-the-terms" id="toc-step-3-shrink-and-select-the-terms">Step 3: Shrink and select the terms</a></li>
+<li><a href="#step-4-add-the-contributions" id="toc-step-4-add-the-contributions">Step 4: Add the contributions</a></li>
+</ul></li>
+<li><a href="#when-is-rulefit-useful" id="toc-when-is-rulefit-useful">When is RuleFit useful?</a></li>
+<li><a href="#considerations-before-fitting-the-model" id="toc-considerations-before-fitting-the-model">Considerations before fitting the model</a>
+<ul>
+<li><a href="#validate-the-whole-learning-process" id="toc-validate-the-whole-learning-process">Validate the whole learning process</a></li>
+<li><a href="#control-both-rule-generation-and-sparsity" id="toc-control-both-rule-generation-and-sparsity">Control both rule generation and sparsity</a></li>
+<li><a href="#handle-missing-values-and-categorical-predictors-deliberately" id="toc-handle-missing-values-and-categorical-predictors-deliberately">Handle missing values and categorical predictors deliberately</a></li>
+<li><a href="#check-support-and-stability" id="toc-check-support-and-stability">Check support and stability</a></li>
+<li><a href="#match-validation-to-the-intended-use" id="toc-match-validation-to-the-intended-use">Match validation to the intended use</a></li>
+</ul></li>
+<li><a href="#demonstration" id="toc-demonstration">Demonstration</a>
+<ul>
+<li><a href="#which-r-package-will-we-use" id="toc-which-r-package-will-we-use">Which R package will we use?</a></li>
+<li><a href="#setup" id="toc-setup">Setup</a></li>
+<li><a href="#import-and-check-the-data" id="toc-import-and-check-the-data">Import and check the data</a></li>
+<li><a href="#train-test-split" id="toc-train-test-split">Train-test split</a></li>
+<li><a href="#method-1-use-the-xrf-package-directly" id="toc-method-1-use-the-xrf-package-directly">Method 1: Use the <code>xrf</code> package directly</a>
+<ul>
+<li><a href="#specify-and-fit-the-model" id="toc-specify-and-fit-the-model">Specify and fit the model</a></li>
+<li><a href="#why-does-the-rule-column-contain-na" id="toc-why-does-the-rule-column-contain-na">Why does the rule column contain <code>NA</code>?</a></li>
+<li><a href="#assess-the-complete-procedure-within-training-data" id="toc-assess-the-complete-procedure-within-training-data">Assess the complete procedure within training data</a></li>
+</ul></li>
+<li><a href="#method-2-use-tidymodels" id="toc-method-2-use-tidymodels">Method 2: Use tidymodels</a>
+<ul>
+<li><a href="#define-the-recipe" id="toc-define-the-recipe">Define the recipe</a></li>
+<li><a href="#specify-the-model-and-workflow" id="toc-specify-the-model-and-workflow">Specify the model and workflow</a></li>
+<li><a href="#tune-using-only-the-training-folds" id="toc-tune-using-only-the-training-folds">Tune using only the training folds</a></li>
+</ul></li>
+<li><a href="#evaluate-the-frozen-models-on-the-test-set" id="toc-evaluate-the-frozen-models-on-the-test-set">Evaluate the frozen models on the test set</a></li>
+<li><a href="#record-the-software-environment" id="toc-record-the-software-environment">Record the software environment</a></li>
+</ul></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+</ul>
+</nav>
+</div>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/marissa-grootes--CtAY9dnZb8-unsplash.jpg" width="100%" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@marissacristina?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Marissa Grootes</a> on <a href="https://unsplash.com/photos/brown-scissor-beside-clip-and-white-printer-paper-on-white-surface--CtAY9dnZb8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></p>
+<h1 id="why-combine-rules-with-regression">Why combine rules with regression?</h1>
+<p>When choosing a prediction model, we often face a trade-off:</p>
+<ul>
+<li><strong>Linear regression</strong> is easy to describe, but its simplest form uses the same slope throughout a predictor’s range.</li>
+<li><strong>A decision tree</strong> can discover thresholds and interactions, but its structure may change substantially when the training data change.</li>
+<li><strong>An ensemble of trees</strong> can improve prediction, but explaining hundreds of trees is difficult.</li>
+</ul>
+<p>RuleFit offers another approach: use trees to discover candidate rules, then use a sparse regression model to combine them with the original predictors. Our question in this post is:</p>
+<blockquote>
+<p>Can we capture nonlinear relationships while keeping the final prediction understandable as a sum of individual contributions?</p>
+</blockquote>
+<p>We will work through three questions:</p>
+<ol type="1">
+<li>How does RuleFit turn trees into a prediction equation?</li>
+<li>What are its strengths, limitations, and practical considerations?</li>
+<li>How do we fit it using <code>xrf</code> directly and through tidymodels?</li>
+</ol>
+<p>The examples use regression so that contributions are expressed in the outcome’s units.</p>
+<h1 id="how-does-rulefit-work">How does RuleFit work?</h1>
+<p>Friedman and Popescu introduced predictive rule ensembles in which simple conditions are combined through regularized regression. Trees supply candidate rules; the final prediction comes from their fitted coefficients rather than the original tree predictions. See the <a href="https://doi.org/10.1214/07-AOAS148">original RuleFit paper</a> <span class="citation" data-cites="Friedman2008">(<a href="#ref-Friedman2008" role="doc-biblioref">Friedman and Popescu 2008</a>)</span>.</p>
+<h2 id="step-1-generate-candidate-rules">Step 1: Generate candidate rules</h2>
+<p>First, fit a tree ensemble using the training data. Each path through a tree describes a set of conditions.</p>
+<p>For example, a path might ask whether:</p>
+<ul>
+<li>Sepal length exceeds 5.5 cm; <strong>and</strong></li>
+<li>Petal width exceeds 1.0 cm.</li>
+</ul>
+<p>We turn these conditions into a new column containing either zero or one:</p>
+<p><span class="math display">\[
+r_1(\mathbf{x}) = I(\text{sepal length} &gt; 5.5
+\;\text{and}\; \text{petal width} &gt; 1.0).
+\]</span></p>
+<p>Here, <span class="math inline">\(I(\cdot)\)</span> equals one when both conditions are satisfied and zero otherwise. These thresholds are <strong>invented for explanation</strong>, not estimated results.</p>
+<ul>
+<li><strong>Both conditions are met:</strong> the rule takes the value one.</li>
+<li><strong>Either condition is not met:</strong> the rule takes the value zero.</li>
+</ul>
+<p>Combining conditions lets the model describe a relationship that depends on two predictors together.</p>
+<h2 id="step-2-add-linear-terms">Step 2: Add linear terms</h2>
+<p>Using only threshold rules can be inefficient when a relationship is approximately linear. RuleFit therefore also allows linear predictor terms:</p>
+<p><span class="math display">\[
+f(\mathbf{x}) = \beta_0 + \sum_{j=1}^{p}\beta_j l_j(x_j)
+                         + \sum_{k=1}^{K}\alpha_k r_k(\mathbf{x}).
+\]</span></p>
+<p>Read this equation as three parts:</p>
+<ul>
+<li><strong>Intercept, <span class="math inline">\(\beta_0\)</span>:</strong> the starting value.</li>
+<li><strong>Linear terms, <span class="math inline">\(\beta_j l_j(x_j)\)</span>:</strong> contributions from numeric predictors.</li>
+<li><strong>Rule terms, <span class="math inline">\(\alpha_k r_k(\mathbf{x})\)</span>:</strong> contributions from conditions that are satisfied.</li>
+</ul>
+<p>The <span class="math inline">\(l_j\)</span> terms may include preprocessing. The original method clips extreme values and rescales its linear terms, whereas <code>xrf</code> documents combining raw features with rule features. Our examples therefore illustrate the <code>xrf</code> implementation rather than reproduce the original software exactly.</p>
+<h2 id="step-3-shrink-and-select-the-terms">Step 3: Shrink and select the terms</h2>
+<p>Next, fit a lasso regression to the combined linear and rule features. Lasso balances two goals: keeping prediction errors small and shrinking coefficients, potentially to zero.</p>
+<p>For a squared-error model, this balance can be written as</p>
+<p><span class="math display">\[
+\underset{\beta_0,\boldsymbol\beta,\boldsymbol\alpha}{\operatorname{minimise}}
+\quad \frac{1}{2n}\sum_{i=1}^{n}\{y_i-f(\mathbf{x}_i)\}^2
++ \lambda\left(\sum_{j=1}^{p}|\beta_j|+\sum_{k=1}^{K}|\alpha_k|\right).
+\]</span></p>
+<p>The equation has two main components:</p>
+<ul>
+<li><strong>Prediction error:</strong> the first term measures how far predictions are from observed outcomes.</li>
+<li><strong>Penalty:</strong> the second term discourages large coefficients. The parameter <span class="math inline">\(\lambda\)</span> controls its strength.</li>
+</ul>
+<p>A larger <span class="math inline">\(\lambda\)</span> generally means more shrinkage and fewer active terms. The intercept is not penalized. Predictor scaling matters because the penalty acts on coefficients; the exact conventions depend on the implementation.</p>
+<p>This separates two jobs: the trees propose useful features, while the regularized model decides which contributions to retain. More trees create more candidates; they do not necessarily produce more nonzero terms in the final model.</p>
+<h2 id="step-4-add-the-contributions">Step 4: Add the contributions</h2>
+<p>Consider this deliberately hypothetical fitted equation:</p>
+<p><span class="math display">\[
+\widehat{\text{petal length}}
+= 1.0 + 0.4\,\text{sepal length} + 0.8r_1 - 0.3r_2,
+\]</span></p>
+<p>Here, <span class="math inline">\(r_2 = I(\text{sepal width}&gt;3.2)\)</span>. Consider a flower with sepal length 6.0, sepal width 3.0, and petal width 1.2:</p>
+<ul>
+<li>The intercept contributes <strong>1.0</strong>.</li>
+<li>Sepal length contributes <strong><span class="math inline">\(0.4\times6.0=2.4\)</span></strong>.</li>
+<li>Rule <span class="math inline">\(r_1\)</span> is active, so it contributes <strong>0.8</strong>.</li>
+<li>Rule <span class="math inline">\(r_2\)</span> is inactive, so it contributes <strong>0</strong>.</li>
+</ul>
+<p>The predicted petal length is therefore <strong><span class="math inline">\(1.0+2.4+0.8=4.2\)</span> cm</strong>.</p>
+<p>Two interpretation points matter:</p>
+<ul>
+<li><strong>Rules can overlap.</strong> Several rules may contribute to one prediction; the first matching rule does not determine the answer.</li>
+<li><strong>Contributions are not causal effects.</strong> The coefficient 0.8 adds 0.8 cm when that rule is active. Changing a measurement can activate several rules, so its overall effect on the prediction may differ.</li>
+</ul>
+<p>For binary classification with a logistic final model, the sum instead describes log-odds; applying the inverse-logit gives a probability. A rule coefficient is then not a probability change, and the outcome coding determines which event that probability represents.</p>
+<h1 id="when-is-rulefit-useful">When is RuleFit useful?</h1>
+<p>RuleFit is worth considering for tabular prediction problems where thresholds and interactions are plausible, and where explaining model contributions matters. Its usefulness depends on the complexity of the fitted ensemble and its performance on new data.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Strength</th>
+<th style="text-align: left;">Practical limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Discovers thresholds and interactions without specifying every combination beforehand.</td>
+<td style="text-align: left;">It can only select from the rules generated; useful patterns may be absent from the candidate set.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combines linear trends with local threshold contributions.</td>
+<td style="text-align: left;">Predictions can jump at rule boundaries, and linear terms can extrapolate implausibly.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shrinks many coefficients to zero.</td>
+<td style="text-align: left;">A sparse model can still contain too many overlapping rules to explain comfortably.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Makes individual contributions inspectable.</td>
+<td style="text-align: left;">Correlated terms can substitute for one another, making a particular explanation unstable.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Supports regression and classification formulations.</td>
+<td style="text-align: left;">Accuracy is task-dependent; neither interpretability nor superiority over other models is guaranteed.</td>
+</tr>
+</tbody>
+</table>
+<p>Choose comparison models that reflect your priorities:</p>
+<ul>
+<li><strong>Simplicity:</strong> a linear model may be preferable if it performs similarly.</li>
+<li><strong>Predictive accuracy:</strong> compare RuleFit with a suitable boosted-tree model.</li>
+<li><strong>A short sequence of decisions:</strong> consider a small tree or decision list.</li>
+</ul>
+<h1 id="considerations-before-fitting-the-model">Considerations before fitting the model</h1>
+<h2 id="validate-the-whole-learning-process">Validate the whole learning process</h2>
+<p><strong>Rules must be learned inside each training fold.</strong> Generating them once on the full dataset leaks outcome information into the validation process.</p>
+<p>For each resample:</p>
+<ol type="1">
+<li>Use the <strong>analysis portion</strong> to learn preprocessing, fit trees, extract rules, and fit the final regression.</li>
+<li>Apply that fitted pipeline to the <strong>assessment portion</strong>, which was held out.</li>
+<li>Calculate prediction errors on the assessment portion.</li>
+</ol>
+<p>The final regression’s internal cross-validation chooses a penalty for an already constructed feature matrix. It does <strong>not</strong> independently assess the full RuleFit pipeline.</p>
+<p>Keep a test set untouched until modelling choices are fixed. If there is no separate test set, use nested resampling to assess a procedure that also includes hyperparameter tuning.</p>
+<h2 id="control-both-rule-generation-and-sparsity">Control both rule generation and sparsity</h2>
+<p>Two controls serve different purposes:</p>
+<ul>
+<li><strong>Tree depth</strong> limits how many conditions a path can contain. Shallow trees encourage shorter rules.</li>
+<li><strong>The regression penalty</strong> controls how strongly coefficients are shrunk and which terms remain active.</li>
+</ul>
+<p>Repeated splits on one variable do not necessarily represent an interaction between different variables.</p>
+<p>Tune the penalty alongside selected tree parameters. When comparing fits, check:</p>
+<ul>
+<li>Prediction error on held-out observations.</li>
+<li>The number of nonzero rules.</li>
+<li>The number of conditions in each rule.</li>
+<li>How many observations satisfy each rule.</li>
+</ul>
+<p>A tiny improvement in error may not justify dozens of extra conditions. Learning rate, number of trees, and sampling settings also interact, so our small tuning grid is only a starting point.</p>
+<p>Generating and storing many rule features can also be expensive. Deeper trees and more boosting iterations can increase memory use and resampling time, even if the final selected model is small.</p>
+<h2 id="handle-missing-values-and-categorical-predictors-deliberately">Handle missing values and categorical predictors deliberately</h2>
+<p>This <code>xrf</code> workflow needs a complete predictor matrix. XGBoost’s handling of missing values does not automatically carry through to the final regression.</p>
+<p>Plan preprocessing before fitting:</p>
+<ul>
+<li><strong>Missing numeric values:</strong> estimate imputation values from the analysis fold, then apply them to the assessment fold.</li>
+<li><strong>Categorical values:</strong> decide how to handle missing and previously unseen levels before creating dummy variables.</li>
+<li><strong>Categories with many levels:</strong> watch for a large increase in columns and candidate rules.</li>
+<li><strong>Identifiers:</strong> exclude them unless they have a justified predictive role.</li>
+</ul>
+<p>The example below uses numeric predictors to keep attention on the modelling steps.</p>
+<h2 id="check-support-and-stability">Check support and stability</h2>
+<p>A rule’s <strong>support</strong> is the fraction of observations satisfying it. A rule active for only two training observations offers little evidence about its behaviour in a wider population.</p>
+<p>Check three things:</p>
+<ul>
+<li><strong>Coverage:</strong> does the rule apply to enough observations in training and validation data?</li>
+<li><strong>Predictive stability:</strong> do refitted models make similar predictions?</li>
+<li><strong>Explanation stability:</strong> do the same important rules recur across resamples?</li>
+</ul>
+<p>Similar predictions can come from different sets of rules. Also, coefficient size alone is not a universal importance measure: rules differ in frequency, and linear predictors differ in units.</p>
+<h2 id="match-validation-to-the-intended-use">Match validation to the intended use</h2>
+<p>Make the validation design match the application:</p>
+<ul>
+<li><strong>Independent observations:</strong> random row splits may be appropriate.</li>
+<li><strong>Repeated observations or clustered data:</strong> split by person or site when required.</li>
+<li><strong>Forecasting:</strong> use time-based splits that respect the order of observations.</li>
+<li><strong>Predictor availability:</strong> include only information available at prediction time.</li>
+</ul>
+<p>For classification, also check:</p>
+<ul>
+<li>Which outcome level is treated as the event.</li>
+<li>Whether one class is much more common than the other.</li>
+<li>Whether predicted probabilities agree with observed frequencies (<strong>calibration</strong>).</li>
+<li>What false positives and false negatives mean at the chosen threshold.</li>
+</ul>
+<p>A high discrimination score does not settle these questions. RuleFit coefficients also do not provide ordinary post-selection significance tests or causal conclusions.</p>
+<h1 id="demonstration">Demonstration</h1>
+<h2 id="which-r-package-will-we-use">Which R package will we use?</h2>
+<p>Two established R options are:</p>
+<ul>
+<li><strong><code>pre</code>:</strong> an implementation explained in a dedicated <a href="https://www.jstatsoft.org/article/view/v092i12">methodological article</a> <span class="citation" data-cites="Fokkema2020">(<a href="#ref-Fokkema2020" role="doc-biblioref">Fokkema 2020</a>)</span>.</li>
+<li><strong><code>xrf</code>:</strong> the engine we will use both directly and through tidymodels.</li>
+</ul>
+<p><code>xrf</code> uses XGBoost to generate rules and <code>glmnet</code> to fit the combined features. See the <a href="https://cran.r-project.org/web/packages/xrf/refman/xrf.html">xrf manual</a> <span class="citation" data-cites="xrfManual">(<a href="#ref-xrfManual" role="doc-biblioref">Holub 2025</a>)</span>.</p>
+<p>tidymodels organizes preprocessing, fitting, resampling, and tuning around that engine. Both demonstrations therefore use the same underlying approach.</p>
+<p>Our workflow will be:</p>
+<ol type="1">
+<li>Prepare the data and create a shared train-test split.</li>
+<li>Fit and cross-validate <code>xrf</code> directly.</li>
+<li>Tune an <code>xrf</code> model through tidymodels.</li>
+<li>Evaluate the finalized models and a linear-regression baseline on the test set.</li>
+</ol>
+<h2 id="setup">Setup</h2>
+<p>Install these packages once if needed. Installation is deliberately separate from the analysis.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/utils/install.packages.html'>install.packages</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='st'>"xrf"</span>, <span class='st'>"tidymodels"</span>, <span class='st'>"rules"</span>, <span class='st'>"distill"</span>, <span class='st'>"rmarkdown"</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>First, load the packages used in both demonstrations.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='kw'><a href='https://rdrr.io/r/base/library.html'>library</a></span><span class='op'>(</span><span class='va'><a href='https://tidymodels.tidymodels.org'>tidymodels</a></span><span class='op'>)</span></span>
+<span><span class='kw'><a href='https://rdrr.io/r/base/library.html'>library</a></span><span class='op'>(</span><span class='va'><a href='https://github.com/tidymodels/rules'>rules</a></span><span class='op'>)</span></span>
+<span><span class='kw'><a href='https://rdrr.io/r/base/library.html'>library</a></span><span class='op'>(</span><span class='va'><a href='https://github.com/holub008/xrf'>xrf</a></span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>The engine documentation has changed across package releases. Use mutually compatible releases and record the session information when running the examples; a seed alone does not fix differences between package versions.</p>
+<h2 id="import-and-check-the-data">Import and check the data</h2>
+<p>We will use R’s built-in <code>iris</code> dataset. It contains 150 flowers, with measurements in centimetres and 50 observations from each of three species. See the <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html">R dataset documentation</a> <span class="citation" data-cites="IrisData">(<a href="#ref-IrisData" role="doc-biblioref">R Core Team 2026</a>)</span>.</p>
+<p>Our illustrative prediction question is:</p>
+<blockquote>
+<p>How well can we predict petal length from sepal length, sepal width, and petal width?</p>
+</blockquote>
+<p>We omit species deliberately to focus on numeric measurements. Assume all three predictors are available at prediction time. This small, familiar dataset is useful for illustrating code, but it is not a persuasive benchmark for choosing an algorithm.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>df</span> <span class='op'>&lt;-</span> <span class='fu'>datasets</span><span class='fu'>::</span><span class='va'><a href='https://rdrr.io/r/datasets/iris.html'>iris</a></span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>tibble</span><span class='fu'>::</span><span class='fu'><a href='https://tibble.tidyverse.org/reference/as_tibble.html'>as_tibble</a></span><span class='op'>(</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>dplyr</span><span class='fu'>::</span><span class='fu'><a href='https://dplyr.tidyverse.org/reference/transmute.html'>transmute</a></span><span class='op'>(</span></span>
+<span>    petal_length <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/double.html'>as.double</a></span><span class='op'>(</span><span class='va'>Petal.Length</span><span class='op'>)</span>,</span>
+<span>    sepal_length <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/double.html'>as.double</a></span><span class='op'>(</span><span class='va'>Sepal.Length</span><span class='op'>)</span>,</span>
+<span>    sepal_width <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/double.html'>as.double</a></span><span class='op'>(</span><span class='va'>Sepal.Width</span><span class='op'>)</span>,</span>
+<span>    petal_width <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/double.html'>as.double</a></span><span class='op'>(</span><span class='va'>Petal.Width</span><span class='op'>)</span></span>
+<span>  <span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/stopifnot.html'>stopifnot</a></span><span class='op'>(</span><span class='op'>!</span><span class='fu'><a href='https://rdrr.io/r/base/NA.html'>anyNA</a></span><span class='op'>(</span><span class='va'>df</span><span class='op'>)</span>, <span class='fu'><a href='https://rdrr.io/r/base/all.html'>all</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/base/lapply.html'>vapply</a></span><span class='op'>(</span><span class='va'>df</span>, <span class='va'>is.numeric</span>, <span class='fu'><a href='https://rdrr.io/r/base/logical.html'>logical</a></span><span class='op'>(</span><span class='fl'>1</span><span class='op'>)</span><span class='op'>)</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='fu'>dplyr</span><span class='fu'>::</span><span class='fu'><a href='https://pillar.r-lib.org/reference/glimpse.html'>glimpse</a></span><span class='op'>(</span><span class='va'>df</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>Rows: 150
+Columns: 4
+$ petal_length &lt;dbl&gt; 1.4, 1.4, 1.3, 1.5, 1.4, 1.7, 1.4, 1.5, 1.4, 1.…
+$ sepal_length &lt;dbl&gt; 5.1, 4.9, 4.7, 4.6, 5.0, 5.4, 4.6, 5.0, 4.4, 4.…
+$ sepal_width  &lt;dbl&gt; 3.5, 3.0, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.…
+$ petal_width  &lt;dbl&gt; 0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.3, 0.2, 0.2, 0.…</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/base/summary.html'>summary</a></span><span class='op'>(</span><span class='va'>df</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>  petal_length    sepal_length    sepal_width     petal_width   
+ Min.   :1.000   Min.   :4.300   Min.   :2.000   Min.   :0.100  
+ 1st Qu.:1.600   1st Qu.:5.100   1st Qu.:2.800   1st Qu.:0.300  
+ Median :4.350   Median :5.800   Median :3.000   Median :1.300  
+ Mean   :3.758   Mean   :5.843   Mean   :3.057   Mean   :1.199  
+ 3rd Qu.:5.100   3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:1.800  
+ Max.   :6.900   Max.   :7.900   Max.   :4.400   Max.   :2.500  </code></pre>
+</div>
+<h2 id="train-test-split">Train-test split</h2>
+<p>Use one split for both interfaces. All tuning will use the training set. The test set is reserved for the end.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2026</span><span class='op'>)</span></span>
+<span><span class='va'>df_split</span> <span class='op'>&lt;-</span> <span class='fu'>initial_split</span><span class='op'>(</span><span class='va'>df</span>, prop <span class='op'>=</span> <span class='fl'>0.8</span>, strata <span class='op'>=</span> <span class='va'>petal_length</span><span class='op'>)</span></span>
+<span><span class='va'>df_train</span> <span class='op'>&lt;-</span> <span class='fu'>training</span><span class='op'>(</span><span class='va'>df_split</span><span class='op'>)</span></span>
+<span><span class='va'>df_test</span> <span class='op'>&lt;-</span> <span class='fu'>testing</span><span class='op'>(</span><span class='va'>df_split</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2027</span><span class='op'>)</span></span>
+<span><span class='va'>df_folds</span> <span class='op'>&lt;-</span> <span class='fu'>vfold_cv</span><span class='op'>(</span><span class='va'>df_train</span>, v <span class='op'>=</span> <span class='fl'>5</span>, strata <span class='op'>=</span> <span class='va'>petal_length</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>With such a small dataset, individual folds and test-set estimates will be noisy. The split illustrates a validation structure, not evidence that the sample is sufficient for reliable deployment.</p>
+<h2 id="method-1-use-the-xrf-package-directly">Method 1: Use the <code>xrf</code> package directly</h2>
+<h3 id="specify-and-fit-the-model">Specify and fit the model</h3>
+<p>We will fix the tree settings for this first example. The main choices are:</p>
+<ul>
+<li><strong><code>family = "gaussian"</code>:</strong> fit a continuous outcome.</li>
+<li><strong><code>nrounds = 50</code> and <code>max_depth = 2</code>:</strong> generate candidates using 50 boosting rounds with shallow trees.</li>
+<li><strong>Lasso penalty:</strong> <code>xrf</code> supplies <code>alpha = 1</code> internally, so we do not repeat it in <code>glm_control</code>.</li>
+<li><strong><code>lambda.1se</code>:</strong> choose the largest penalty whose internal cross-validation error is within one standard error of the minimum.</li>
+</ul>
+<p>Use the same penalty-selection rule when extracting coefficients and making predictions.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>fit_direct</span> <span class='op'>&lt;-</span> <span class='kw'>function</span><span class='op'>(</span><span class='va'>dat</span><span class='op'>)</span> <span class='op'>{</span></span>
+<span>  <span class='fu'>xrf</span><span class='fu'>::</span><span class='fu'><a href='https://rdrr.io/pkg/xrf/man/xrf.html'>xrf</a></span><span class='op'>(</span></span>
+<span>    <span class='va'>petal_length</span> <span class='op'>~</span> <span class='va'>.</span>,</span>
+<span>    data <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/as.data.frame.html'>as.data.frame</a></span><span class='op'>(</span><span class='va'>dat</span><span class='op'>)</span>,</span>
+<span>    family <span class='op'>=</span> <span class='st'>"gaussian"</span>,</span>
+<span>    xgb_control <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/list.html'>list</a></span><span class='op'>(</span></span>
+<span>      nrounds <span class='op'>=</span> <span class='fl'>50</span>,</span>
+<span>      max_depth <span class='op'>=</span> <span class='fl'>2</span>,</span>
+<span>      eta <span class='op'>=</span> <span class='fl'>0.1</span>,</span>
+<span>      subsample <span class='op'>=</span> <span class='fl'>0.8</span>,</span>
+<span>      colsample_bynode <span class='op'>=</span> <span class='fl'>1</span>,</span>
+<span>      nthread <span class='op'>=</span> <span class='fl'>1</span></span>
+<span>    <span class='op'>)</span>,</span>
+<span>    glm_control <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/list.html'>list</a></span><span class='op'>(</span></span>
+<span>      type.measure <span class='op'>=</span> <span class='st'>"mse"</span>,</span>
+<span>      nfolds <span class='op'>=</span> <span class='fl'>5</span></span>
+<span>    <span class='op'>)</span></span>
+<span>  <span class='op'>)</span></span>
+<span><span class='op'>}</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2028</span><span class='op'>)</span></span>
+<span><span class='va'>direct_fit</span> <span class='op'>&lt;-</span> <span class='fu'>fit_direct</span><span class='op'>(</span><span class='va'>df_train</span><span class='op'>)</span></span>
+<span><span class='va'>direct_terms</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/coef.html'>coef</a></span><span class='op'>(</span><span class='va'>direct_fit</span>, lambda <span class='op'>=</span> <span class='st'>"lambda.1se"</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/utils/head.html'>head</a></span><span class='op'>(</span><span class='va'>direct_terms</span>, <span class='fl'>10</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>   coefficient_lambda.1se        term
+1             -1.05747611        r0_1
+2             -0.33251625       r46_3
+3             -0.15138601       r35_4
+4             -0.07501312       r23_3
+5             -0.07481117       r40_5
+6             -0.03611167       r48_6
+7             -0.01224378       r38_3
+8              0.00000000 sepal_width
+9              0.00000000        r0_3
+10             0.00000000        r0_4
+                                   rule
+1                         petal_width&lt;1
+2     petal_width&lt;1.1 &amp; petal_width&lt;1.4
+3    petal_width&lt;1.8 &amp; sepal_width&gt;=2.9
+4    petal_width&lt;1.5 &amp; sepal_length&lt;6.0
+5    petal_width&lt;1.5 &amp; sepal_width&gt;=2.7
+6  sepal_length&gt;=5.3 &amp; sepal_width&gt;=3.9
+7    petal_width&lt;2.1 &amp; sepal_length&lt;7.2
+8                                  &lt;NA&gt;
+9    petal_width&gt;=1.0 &amp; petal_width&lt;1.6
+10  petal_width&gt;=1.0 &amp; petal_width&gt;=1.6</code></pre>
+</div>
+<p>When reading the coefficients:</p>
+<ul>
+<li>Identify the terms with nonzero coefficients.</li>
+<li>Read all conditions within each selected rule.</li>
+<li>Check which rules can be active together.</li>
+</ul>
+<p>A positive rule coefficient adds to the prediction when its condition holds. Other active rules may offset that contribution.</p>
+<h3 id="why-does-the-rule-column-contain-na">Why does the rule column contain <code>NA</code>?</h3>
+<p>The coefficient table contains both original linear terms and tree-derived rules. The <a href="https://rdrr.io/cran/xrf/src/R/xrf.R">source of <code>coef.xrf()</code></a> attaches condition text by matching each term to a rule identifier. Original predictors and the intercept have no matching rule, so their <code>rule</code> entry is <code>NA</code>.</p>
+<ul>
+<li><strong>A term such as <code>sepal_width</code> with <code>rule = NA</code>:</strong> this is a linear term, with no threshold condition. It does not indicate missing predictor data.</li>
+<li><strong>The intercept with <code>rule = NA</code>:</strong> this is the starting value of the prediction, with no condition attached.</li>
+<li><strong>A zero coefficient:</strong> the term contributes nothing at the selected penalty, regardless of whether its rule description is present.</li>
+</ul>
+<p>In the output you obtained, <code>sepal_width</code> has a displayed coefficient of zero. Its separate linear contribution has therefore been shrunk to zero at <code>lambda.1se</code>. Sepal width can still affect predictions through retained rules containing <code>sepal_width</code>; this does not establish that the variable is unimportant.</p>
+<p>For a clearer display, label the term types while preserving the original coefficient table:</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>direct_terms_display</span> <span class='op'>&lt;-</span> <span class='va'>direct_terms</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>mutate</span><span class='op'>(</span></span>
+<span>    term_type <span class='op'>=</span> <span class='fu'>case_when</span><span class='op'>(</span></span>
+<span>      <span class='va'>term</span> <span class='op'>==</span> <span class='st'>"(Intercept)"</span> <span class='op'>~</span> <span class='st'>"Intercept"</span>,</span>
+<span>      <span class='fu'><a href='https://rdrr.io/r/base/NA.html'>is.na</a></span><span class='op'>(</span><span class='va'>rule</span><span class='op'>)</span> <span class='op'>~</span> <span class='st'>"Linear term"</span>,</span>
+<span>      <span class='cn'>TRUE</span> <span class='op'>~</span> <span class='st'>"Rule"</span></span>
+<span>    <span class='op'>)</span>,</span>
+<span>    description <span class='op'>=</span> <span class='fu'>case_when</span><span class='op'>(</span></span>
+<span>      <span class='va'>term_type</span> <span class='op'>==</span> <span class='st'>"Intercept"</span> <span class='op'>~</span> <span class='st'>"Constant contribution"</span>,</span>
+<span>      <span class='va'>term_type</span> <span class='op'>==</span> <span class='st'>"Linear term"</span> <span class='op'>~</span> <span class='fu'><a href='https://rdrr.io/r/base/paste.html'>paste</a></span><span class='op'>(</span><span class='st'>"Linear contribution from"</span>, <span class='va'>term</span><span class='op'>)</span>,</span>
+<span>      <span class='cn'>TRUE</span> <span class='op'>~</span> <span class='va'>rule</span></span>
+<span>    <span class='op'>)</span></span>
+<span>  <span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/utils/head.html'>head</a></span><span class='op'>(</span><span class='va'>direct_terms_display</span>, <span class='fl'>10</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>   coefficient_lambda.1se        term
+1             -1.05747611        r0_1
+2             -0.33251625       r46_3
+3             -0.15138601       r35_4
+4             -0.07501312       r23_3
+5             -0.07481117       r40_5
+6             -0.03611167       r48_6
+7             -0.01224378       r38_3
+8              0.00000000 sepal_width
+9              0.00000000        r0_3
+10             0.00000000        r0_4
+                                   rule   term_type
+1                         petal_width&lt;1        Rule
+2     petal_width&lt;1.1 &amp; petal_width&lt;1.4        Rule
+3    petal_width&lt;1.8 &amp; sepal_width&gt;=2.9        Rule
+4    petal_width&lt;1.5 &amp; sepal_length&lt;6.0        Rule
+5    petal_width&lt;1.5 &amp; sepal_width&gt;=2.7        Rule
+6  sepal_length&gt;=5.3 &amp; sepal_width&gt;=3.9        Rule
+7    petal_width&lt;2.1 &amp; sepal_length&lt;7.2        Rule
+8                                  &lt;NA&gt; Linear term
+9    petal_width&gt;=1.0 &amp; petal_width&lt;1.6        Rule
+10  petal_width&gt;=1.0 &amp; petal_width&gt;=1.6        Rule
+                            description
+1                         petal_width&lt;1
+2     petal_width&lt;1.1 &amp; petal_width&lt;1.4
+3    petal_width&lt;1.8 &amp; sepal_width&gt;=2.9
+4    petal_width&lt;1.5 &amp; sepal_length&lt;6.0
+5    petal_width&lt;1.5 &amp; sepal_width&gt;=2.7
+6  sepal_length&gt;=5.3 &amp; sepal_width&gt;=3.9
+7    petal_width&lt;2.1 &amp; sepal_length&lt;7.2
+8  Linear contribution from sepal_width
+9    petal_width&gt;=1.0 &amp; petal_width&lt;1.6
+10  petal_width&gt;=1.0 &amp; petal_width&gt;=1.6</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='co'># Show all active terms, including positive coefficients beyond the first rows.</span></span>
+<span><span class='va'>direct_terms_display</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'><a href='https://rdrr.io/r/stats/filter.html'>filter</a></span><span class='op'>(</span><span class='va'>coefficient_lambda.1se</span> <span class='op'>!=</span> <span class='fl'>0</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>   coefficient_lambda.1se         term
+1           -1.0574761084         r0_1
+2           -0.3325162455        r46_3
+3           -0.1513860118        r35_4
+4           -0.0750131192        r23_3
+5           -0.0748111675        r40_5
+6           -0.0361116694        r48_6
+7           -0.0122437774        r38_3
+8            0.0001974182         r2_4
+9            0.0077758024        r41_5
+10           0.0381917101        r44_5
+11           0.0406587873        r21_6
+12           0.1458738019        r11_6
+13           0.2697731825        r46_6
+14           0.2990593746 sepal_length
+15           0.3177533259        r38_5
+16           0.7611404690  petal_width
+17           1.5630850561  (Intercept)
+                                   rule   term_type
+1                         petal_width&lt;1        Rule
+2     petal_width&lt;1.1 &amp; petal_width&lt;1.4        Rule
+3    petal_width&lt;1.8 &amp; sepal_width&gt;=2.9        Rule
+4    petal_width&lt;1.5 &amp; sepal_length&lt;6.0        Rule
+5    petal_width&lt;1.5 &amp; sepal_width&gt;=2.7        Rule
+6  sepal_length&gt;=5.3 &amp; sepal_width&gt;=3.9        Rule
+7    petal_width&lt;2.1 &amp; sepal_length&lt;7.2        Rule
+8   petal_width&gt;=1.0 &amp; petal_width&gt;=1.4        Rule
+9   sepal_length&gt;=6.0 &amp; sepal_width&lt;2.7        Rule
+10  petal_width&lt;2.3 &amp; sepal_length&gt;=7.2        Rule
+11 petal_width&gt;=1.6 &amp; sepal_length&gt;=6.3        Rule
+12 petal_width&gt;=1.2 &amp; sepal_length&gt;=7.1        Rule
+13 petal_width&gt;=1.4 &amp; sepal_length&gt;=5.3        Rule
+14                                 &lt;NA&gt; Linear term
+15  petal_width&lt;2.4 &amp; sepal_length&gt;=7.2        Rule
+16                                 &lt;NA&gt; Linear term
+17                                 &lt;NA&gt;   Intercept
+                             description
+1                          petal_width&lt;1
+2      petal_width&lt;1.1 &amp; petal_width&lt;1.4
+3     petal_width&lt;1.8 &amp; sepal_width&gt;=2.9
+4     petal_width&lt;1.5 &amp; sepal_length&lt;6.0
+5     petal_width&lt;1.5 &amp; sepal_width&gt;=2.7
+6   sepal_length&gt;=5.3 &amp; sepal_width&gt;=3.9
+7     petal_width&lt;2.1 &amp; sepal_length&lt;7.2
+8    petal_width&gt;=1.0 &amp; petal_width&gt;=1.4
+9    sepal_length&gt;=6.0 &amp; sepal_width&lt;2.7
+10   petal_width&lt;2.3 &amp; sepal_length&gt;=7.2
+11  petal_width&gt;=1.6 &amp; sepal_length&gt;=6.3
+12  petal_width&gt;=1.2 &amp; sepal_length&gt;=7.1
+13  petal_width&gt;=1.4 &amp; sepal_length&gt;=5.3
+14 Linear contribution from sepal_length
+15   petal_width&lt;2.4 &amp; sepal_length&gt;=7.2
+16  Linear contribution from petal_width
+17                 Constant contribution</code></pre>
+</div>
+<p><code>head()</code> only shows the first rows. <code>coef.xrf()</code> sorts by signed coefficient, so these are not necessarily the most important terms. The filtered table shows nonzero terms, but coefficient magnitude alone is still not a comparable importance measure across different feature types.</p>
+<h3 id="assess-the-complete-procedure-within-training-data">Assess the complete procedure within training data</h3>
+<p>The following loop rebuilds the entire model in each analysis fold. It evaluates the pre-specified procedure, including its internal penalty selection. It does not reuse the rules from <code>direct_fit</code>.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2029</span><span class='op'>)</span></span>
+<span><span class='va'>direct_cv</span> <span class='op'>&lt;-</span> <span class='fu'>purrr</span><span class='fu'>::</span><span class='fu'><a href='https://purrr.tidyverse.org/reference/map_dfr.html'>map2_dfr</a></span><span class='op'>(</span></span>
+<span>  <span class='va'>df_folds</span><span class='op'>$</span><span class='va'>splits</span>, <span class='va'>df_folds</span><span class='op'>$</span><span class='va'>id</span>,</span>
+<span>  <span class='kw'>function</span><span class='op'>(</span><span class='va'>split</span>, <span class='va'>fold_id</span><span class='op'>)</span> <span class='op'>{</span></span>
+<span>    <span class='va'>fold_fit</span> <span class='op'>&lt;-</span> <span class='fu'>fit_direct</span><span class='op'>(</span><span class='fu'>analysis</span><span class='op'>(</span><span class='va'>split</span><span class='op'>)</span><span class='op'>)</span></span>
+<span>    <span class='va'>fold_data</span> <span class='op'>&lt;-</span> <span class='fu'>assessment</span><span class='op'>(</span><span class='va'>split</span><span class='op'>)</span></span>
+<span>    <span class='va'>fold_pred</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/base/numeric.html'>as.numeric</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/stats/predict.html'>predict</a></span><span class='op'>(</span></span>
+<span>      <span class='va'>fold_fit</span>,</span>
+<span>      newdata <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/as.data.frame.html'>as.data.frame</a></span><span class='op'>(</span><span class='va'>fold_data</span><span class='op'>)</span>,</span>
+<span>      lambda <span class='op'>=</span> <span class='st'>"lambda.1se"</span>,</span>
+<span>      type <span class='op'>=</span> <span class='st'>"response"</span></span>
+<span>    <span class='op'>)</span><span class='op'>)</span></span>
+<span>    <span class='fu'>tibble</span><span class='fu'>::</span><span class='fu'><a href='https://tibble.tidyverse.org/reference/tibble.html'>tibble</a></span><span class='op'>(</span></span>
+<span>      id <span class='op'>=</span> <span class='va'>fold_id</span>,</span>
+<span>      rmse <span class='op'>=</span> <span class='fu'>yardstick</span><span class='fu'>::</span><span class='fu'><a href='https://yardstick.tidymodels.org/reference/rmse.html'>rmse_vec</a></span><span class='op'>(</span><span class='va'>fold_data</span><span class='op'>$</span><span class='va'>petal_length</span>, <span class='va'>fold_pred</span><span class='op'>)</span>,</span>
+<span>      mae <span class='op'>=</span> <span class='fu'>yardstick</span><span class='fu'>::</span><span class='fu'><a href='https://yardstick.tidymodels.org/reference/mae.html'>mae_vec</a></span><span class='op'>(</span><span class='va'>fold_data</span><span class='op'>$</span><span class='va'>petal_length</span>, <span class='va'>fold_pred</span><span class='op'>)</span></span>
+<span>    <span class='op'>)</span></span>
+<span>  <span class='op'>}</span></span>
+<span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>direct_cv</span></span></code></pre>
+</div>
+<pre><code># A tibble: 5 × 3
+  id     rmse   mae
+  &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Fold1 0.252 0.202
+2 Fold2 0.389 0.271
+3 Fold3 0.313 0.250
+4 Fold4 0.349 0.275
+5 Fold5 0.302 0.231</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>direct_cv</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>summarise</span><span class='op'>(</span>mean_rmse <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/mean.html'>mean</a></span><span class='op'>(</span><span class='va'>rmse</span><span class='op'>)</span>, mean_mae <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/mean.html'>mean</a></span><span class='op'>(</span><span class='va'>mae</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code># A tibble: 1 × 2
+  mean_rmse mean_mae
+      &lt;dbl&gt;    &lt;dbl&gt;
+1     0.321    0.246</code></pre>
+</div>
+<p>The two error measures answer slightly different questions:</p>
+<ul>
+<li><strong>RMSE:</strong> gives relatively more weight to large errors.</li>
+<li><strong>MAE:</strong> reports the average absolute error.</li>
+</ul>
+<p>Both are measured in centimetres here, and lower values are better. These fold averages describe this resampling scheme; no numerical conclusions can be drawn until the code is run.</p>
+<h2 id="method-2-use-tidymodels">Method 2: Use tidymodels</h2>
+<h3 id="define-the-recipe">Define the recipe</h3>
+<p>A recipe describes how to prepare the predictors. Ours has two steps:</p>
+<ol type="1">
+<li>Fill missing numeric values with their training medians.</li>
+<li>Remove predictors that have no variation in the training data.</li>
+</ol>
+<p>The example data are complete, so imputation is included to show where it belongs. Both steps are estimated separately inside each resample.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>rulefit_recipe</span> <span class='op'>&lt;-</span> <span class='fu'>recipe</span><span class='op'>(</span><span class='va'>petal_length</span> <span class='op'>~</span> <span class='va'>.</span>, data <span class='op'>=</span> <span class='va'>df_train</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>step_impute_median</span><span class='op'>(</span><span class='fu'>all_numeric_predictors</span><span class='op'>(</span><span class='op'>)</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>step_zv</span><span class='op'>(</span><span class='fu'>all_predictors</span><span class='op'>(</span><span class='op'>)</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<h3 id="specify-the-model-and-workflow">Specify the model and workflow</h3>
+<p>We will tune tree depth and the final regression penalty. Hold the remaining settings fixed to keep the example small.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>rulefit_spec</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://parsnip.tidymodels.org/reference/rule_fit.html'>rule_fit</a></span><span class='op'>(</span></span>
+<span>  trees <span class='op'>=</span> <span class='fl'>50</span>,</span>
+<span>  tree_depth <span class='op'>=</span> <span class='fu'><a href='https://hardhat.tidymodels.org/reference/tune.html'>tune</a></span><span class='op'>(</span><span class='op'>)</span>,</span>
+<span>  learn_rate <span class='op'>=</span> <span class='fl'>0.1</span>,</span>
+<span>  sample_size <span class='op'>=</span> <span class='fl'>0.8</span>,</span>
+<span>  mtry <span class='op'>=</span> <span class='fl'>1</span>,</span>
+<span>  penalty <span class='op'>=</span> <span class='fu'><a href='https://hardhat.tidymodels.org/reference/tune.html'>tune</a></span><span class='op'>(</span><span class='op'>)</span></span>
+<span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'><a href='https://parsnip.tidymodels.org/reference/set_engine.html'>set_engine</a></span><span class='op'>(</span><span class='st'>"xrf"</span>, counts <span class='op'>=</span> <span class='cn'>FALSE</span>, nthread <span class='op'>=</span> <span class='fl'>1</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'><a href='https://parsnip.tidymodels.org/reference/set_args.html'>set_mode</a></span><span class='op'>(</span><span class='st'>"regression"</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>rulefit_wf</span> <span class='op'>&lt;-</span> <span class='fu'>workflow</span><span class='op'>(</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>add_recipe</span><span class='op'>(</span><span class='va'>rulefit_recipe</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>add_model</span><span class='op'>(</span><span class='va'>rulefit_spec</span><span class='op'>)</span></span></code></pre>
+</div>
+</div>
+<p>With <code>counts = FALSE</code>, <code>mtry = 1</code> means all predictors, expressed as a proportion. It does not mean one predictor. The <a href="https://parsnip.tidymodels.org/reference/details_rule_fit_xrf.html">engine documentation</a> also describes differences between the direct interface and the wrapper <span class="citation" data-cites="RuleFitEngine">(<a href="#ref-RuleFitEngine" role="doc-biblioref"><span class="nocase">tidymodels authors</span> 2026</a>)</span>.</p>
+<h3 id="tune-using-only-the-training-folds">Tune using only the training folds</h3>
+<p>Supply penalty values on their actual scale. The grid below contains 12 combinations, not a claim about universally appropriate settings.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>rulefit_grid</span> <span class='op'>&lt;-</span> <span class='fu'>tidyr</span><span class='fu'>::</span><span class='fu'><a href='https://tidyr.tidyverse.org/reference/expand.html'>crossing</a></span><span class='op'>(</span></span>
+<span>  tree_depth <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='fl'>1L</span>, <span class='fl'>2L</span>, <span class='fl'>3L</span><span class='op'>)</span>,</span>
+<span>  penalty <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='op'>(</span><span class='fl'>0.001</span>, <span class='fl'>0.01</span>, <span class='fl'>0.1</span>, <span class='fl'>1</span><span class='op'>)</span></span>
+<span><span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2030</span><span class='op'>)</span></span>
+<span><span class='va'>rulefit_tune</span> <span class='op'>&lt;-</span> <span class='fu'>tune_grid</span><span class='op'>(</span></span>
+<span>  <span class='va'>rulefit_wf</span>,</span>
+<span>  resamples <span class='op'>=</span> <span class='va'>df_folds</span>,</span>
+<span>  grid <span class='op'>=</span> <span class='va'>rulefit_grid</span>,</span>
+<span>  metrics <span class='op'>=</span> <span class='fu'>metric_set</span><span class='op'>(</span><span class='va'>rmse</span>, <span class='va'>mae</span><span class='op'>)</span>,</span>
+<span>  control <span class='op'>=</span> <span class='fu'>control_grid</span><span class='op'>(</span>save_pred <span class='op'>=</span> <span class='cn'>TRUE</span><span class='op'>)</span></span>
+<span><span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'>show_notes</span><span class='op'>(</span><span class='va'>rulefit_tune</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>unique notes:
+──────────────────────────────────────────────────────────────────────
+Passed invalid argument &#39;info&#39; - entries on it should be passed as direct arguments. This warning will become an error in a future version., Parameter &#39;watchlist&#39; has been renamed to &#39;evals&#39;. This warning will become an error in a future version., Argument &#39;objective&#39; is only for custom objectives. For built-in objectives, pass the objective under &#39;params&#39;. This warning will become an error in a future version.</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'>collect_metrics</span><span class='op'>(</span><span class='va'>rulefit_tune</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code># A tibble: 24 × 8
+   tree_depth penalty .metric .estimator  mean     n std_err .config  
+        &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;    
+ 1          1   0.001 mae     standard   0.216     5  0.0209 Preproce…
+ 2          1   0.001 rmse    standard   0.281     5  0.0278 Preproce…
+ 3          1   0.01  mae     standard   0.217     5  0.0204 Preproce…
+ 4          1   0.01  rmse    standard   0.280     5  0.0275 Preproce…
+ 5          1   0.1   mae     standard   0.239     5  0.0136 Preproce…
+ 6          1   0.1   rmse    standard   0.307     5  0.0198 Preproce…
+ 7          1   1     mae     standard   0.980     5  0.0549 Preproce…
+ 8          1   1     rmse    standard   1.10      5  0.0520 Preproce…
+ 9          2   0.001 mae     standard   0.232     5  0.0159 Preproce…
+10          2   0.001 rmse    standard   0.304     5  0.0230 Preproce…
+# ℹ 14 more rows</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='fu'><a href='https://ggplot2.tidyverse.org/reference/autoplot.html'>autoplot</a></span><span class='op'>(</span><span class='va'>rulefit_tune</span><span class='op'>)</span></span></code></pre>
+</div>
+<p><img src="rulefit_files/figure-html5/tune-1.png" width="100%" /></p>
+</div>
+<p>Before selecting a model:</p>
+<ul>
+<li><strong>Read the fitting notes.</strong> Resolve failed fits before interpreting summaries based on only successful folds.</li>
+<li><strong>Inspect the tuning results.</strong> If the best configuration is at a grid boundary, consider extending the search using training data.</li>
+</ul>
+<p>For this demonstration, select the lowest mean cross-validated RMSE. In an applied analysis, one might pre-specify a rule that accepts a small loss in predictive accuracy for a shorter explanation. Tree depth alone does not measure the final number of active rules.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>best_params</span> <span class='op'>&lt;-</span> <span class='fu'>select_best</span><span class='op'>(</span><span class='va'>rulefit_tune</span>, metric <span class='op'>=</span> <span class='st'>"rmse"</span><span class='op'>)</span></span>
+<span><span class='va'>best_params</span></span></code></pre>
+</div>
+<pre><code># A tibble: 1 × 3
+  tree_depth penalty .config              
+       &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;                
+1          1    0.01 Preprocessor1_Model02</code></pre>
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>final_wf</span> <span class='op'>&lt;-</span> <span class='fu'>finalize_workflow</span><span class='op'>(</span><span class='va'>rulefit_wf</span>, <span class='va'>best_params</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/base/Random.html'>set.seed</a></span><span class='op'>(</span><span class='fl'>2031</span><span class='op'>)</span></span>
+<span><span class='va'>tidy_fit</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://generics.r-lib.org/reference/fit.html'>fit</a></span><span class='op'>(</span><span class='va'>final_wf</span>, data <span class='op'>=</span> <span class='va'>df_train</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>tidy_engine</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://hardhat.tidymodels.org/reference/hardhat-extract.html'>extract_fit_engine</a></span><span class='op'>(</span><span class='va'>tidy_fit</span><span class='op'>)</span></span>
+<span><span class='fu'><a href='https://rdrr.io/r/stats/coef.html'>coef</a></span><span class='op'>(</span><span class='va'>tidy_engine</span>, lambda <span class='op'>=</span> <span class='va'>best_params</span><span class='op'>$</span><span class='va'>penalty</span><span class='op'>[[</span><span class='fl'>1</span><span class='op'>]</span><span class='op'>]</span><span class='op'>)</span></span></code></pre>
+</div>
+<pre><code>   coefficient_0.01         term              rule
+1     -1.312142e+00         r0_1     petal_width&lt;1
+2     -4.278806e-01        r32_1  sepal_length&lt;7.2
+3     -3.377749e-01         r6_1   petal_width&lt;1.4
+4     -2.235978e-01        r20_1  sepal_length&lt;7.1
+5     -1.814040e-01  sepal_width              &lt;NA&gt;
+6     -1.547404e-01        r26_1  sepal_length&lt;5.5
+7     -1.545741e-01        r25_1   petal_width&lt;2.1
+8     -1.130450e-01        r13_1  sepal_length&lt;5.9
+9     -1.021137e-01         r1_1   petal_width&lt;1.2
+10    -8.921171e-02        r14_1   petal_width&lt;1.8
+11    -4.718275e-02        r11_1   petal_width&lt;1.6
+12    -1.500738e-02        r42_1  sepal_length&lt;7.3
+13    -1.412895e-02        r16_1  sepal_length&lt;5.7
+14    -1.356235e-02        r18_1  sepal_length&lt;6.1
+15    -9.118403e-03        r10_1   petal_width&lt;1.5
+16    -8.017450e-13        r49_2  petal_width&gt;=2.2
+17     0.000000e+00        r14_2  petal_width&gt;=1.8
+18     0.000000e+00        r20_2 sepal_length&gt;=7.1
+19     0.000000e+00        r21_1  sepal_length&lt;6.4
+20     0.000000e+00        r21_2 sepal_length&gt;=6.4
+21     0.000000e+00        r25_2  petal_width&gt;=2.1
+22     0.000000e+00        r32_2 sepal_length&gt;=7.2
+23     0.000000e+00        r39_1  sepal_length&lt;6.8
+24     0.000000e+00        r39_2 sepal_length&gt;=6.8
+25     0.000000e+00        r40_1   petal_width&lt;1.9
+26     0.000000e+00        r40_2  petal_width&gt;=1.9
+27     0.000000e+00        r42_2 sepal_length&gt;=7.3
+28     0.000000e+00        r47_1   petal_width&lt;0.4
+29     0.000000e+00        r47_2  petal_width&gt;=0.4
+30     6.424556e-17         r1_2  petal_width&gt;=1.2
+31     1.376027e-15        r10_2  petal_width&gt;=1.5
+32     2.737356e-15        r13_2 sepal_length&gt;=5.9
+33     3.049869e-15        r26_2 sepal_length&gt;=5.5
+34     3.206763e-15        r16_2 sepal_length&gt;=5.7
+35     3.221691e-15         r6_2  petal_width&gt;=1.4
+36     5.220632e-15         r0_2    petal_width&gt;=1
+37     5.449071e-04        r11_2  petal_width&gt;=1.6
+38     4.517280e-03        r18_2 sepal_length&gt;=6.1
+39     8.403199e-02        r49_1   petal_width&lt;2.2
+40     2.361021e-01 sepal_length              &lt;NA&gt;
+41     6.898933e-01  petal_width              &lt;NA&gt;
+42     3.669799e+00  (Intercept)              &lt;NA&gt;</code></pre>
+</div>
+<p>Pass the selected penalty explicitly when extracting coefficients. Otherwise, an engine method’s default penalty might describe a different point along the regularization path from the one used by the workflow.</p>
+<h2 id="evaluate-the-frozen-models-on-the-test-set">Evaluate the frozen models on the test set</h2>
+<p>Only after fixing the direct procedure and the tidymodels configuration should we use <code>df_test</code>. Include ordinary linear regression as a simple reference model using the same predictors and training rows.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>linear_fit</span> <span class='op'>&lt;-</span> <span class='fu'><a href='https://rdrr.io/r/stats/lm.html'>lm</a></span><span class='op'>(</span><span class='va'>petal_length</span> <span class='op'>~</span> <span class='va'>.</span>, data <span class='op'>=</span> <span class='va'>df_train</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>test_predictions</span> <span class='op'>&lt;-</span> <span class='fu'>tibble</span><span class='fu'>::</span><span class='fu'><a href='https://tibble.tidyverse.org/reference/tibble.html'>tibble</a></span><span class='op'>(</span></span>
+<span>  truth <span class='op'>=</span> <span class='va'>df_test</span><span class='op'>$</span><span class='va'>petal_length</span>,</span>
+<span>  direct_xrf <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/numeric.html'>as.numeric</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/stats/predict.html'>predict</a></span><span class='op'>(</span></span>
+<span>    <span class='va'>direct_fit</span>,</span>
+<span>    newdata <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/as.data.frame.html'>as.data.frame</a></span><span class='op'>(</span><span class='va'>df_test</span><span class='op'>)</span>,</span>
+<span>    lambda <span class='op'>=</span> <span class='st'>"lambda.1se"</span>,</span>
+<span>    type <span class='op'>=</span> <span class='st'>"response"</span></span>
+<span>  <span class='op'>)</span><span class='op'>)</span>,</span>
+<span>  tidymodels_xrf <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/stats/predict.html'>predict</a></span><span class='op'>(</span><span class='va'>tidy_fit</span>, new_data <span class='op'>=</span> <span class='va'>df_test</span><span class='op'>)</span><span class='op'>$</span><span class='va'>.pred</span>,</span>
+<span>  linear_regression <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/numeric.html'>as.numeric</a></span><span class='op'>(</span><span class='fu'><a href='https://rdrr.io/r/stats/predict.html'>predict</a></span><span class='op'>(</span><span class='va'>linear_fit</span>, newdata <span class='op'>=</span> <span class='va'>df_test</span><span class='op'>)</span><span class='op'>)</span></span>
+<span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>regression_metrics</span> <span class='op'>&lt;-</span> <span class='fu'>metric_set</span><span class='op'>(</span><span class='va'>rmse</span>, <span class='va'>mae</span><span class='op'>)</span></span>
+<span><span class='va'>test_metrics</span> <span class='op'>&lt;-</span> <span class='va'>test_predictions</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>tidyr</span><span class='fu'>::</span><span class='fu'><a href='https://tidyr.tidyverse.org/reference/pivot_longer.html'>pivot_longer</a></span><span class='op'>(</span><span class='op'>-</span><span class='va'>truth</span>, names_to <span class='op'>=</span> <span class='st'>"model"</span>, values_to <span class='op'>=</span> <span class='st'>".pred"</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>group_by</span><span class='op'>(</span><span class='va'>model</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>regression_metrics</span><span class='op'>(</span>truth <span class='op'>=</span> <span class='va'>truth</span>, estimate <span class='op'>=</span> <span class='va'>.pred</span><span class='op'>)</span></span>
+<span></span>
+<span><span class='va'>test_metrics</span></span></code></pre>
+</div>
+<pre><code># A tibble: 6 × 4
+  model             .metric .estimator .estimate
+  &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+1 direct_xrf        rmse    standard       0.272
+2 linear_regression rmse    standard       0.366
+3 tidymodels_xrf    rmse    standard       0.267
+4 direct_xrf        mae     standard       0.221
+5 linear_regression mae     standard       0.260
+6 tidymodels_xrf    mae     standard       0.204</code></pre>
+</div>
+<p>Keep two points in mind when reading the test results:</p>
+<ul>
+<li><strong>The workflows may produce different predictions.</strong> They use different penalty-selection procedures, and the wrapper has its own fitting details. This demonstrates two workflows rather than a controlled comparison of algorithms.</li>
+<li><strong>The test set must stay independent.</strong> If you use its results to revise the tuning grid, it is no longer an independent evaluation of the revised model.</li>
+</ul>
+<p>Plot the residuals as well as examining aggregate errors.</p>
+<div class="layout-chunk" data-layout="l-body">
+<div class="sourceCode">
+<pre class="sourceCode r"><code class="sourceCode r"><span><span class='va'>test_predictions</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>tidyr</span><span class='fu'>::</span><span class='fu'><a href='https://tidyr.tidyverse.org/reference/pivot_longer.html'>pivot_longer</a></span><span class='op'>(</span><span class='op'>-</span><span class='va'>truth</span>, names_to <span class='op'>=</span> <span class='st'>"model"</span>, values_to <span class='op'>=</span> <span class='st'>".pred"</span><span class='op'>)</span> <span class='op'>|&gt;</span></span>
+<span>  <span class='fu'>ggplot</span><span class='op'>(</span><span class='fu'>aes</span><span class='op'>(</span>x <span class='op'>=</span> <span class='va'>.pred</span>, y <span class='op'>=</span> <span class='va'>truth</span> <span class='op'>-</span> <span class='va'>.pred</span><span class='op'>)</span><span class='op'>)</span> <span class='op'>+</span></span>
+<span>  <span class='fu'>geom_hline</span><span class='op'>(</span>yintercept <span class='op'>=</span> <span class='fl'>0</span>, linetype <span class='op'>=</span> <span class='st'>"dashed"</span>, colour <span class='op'>=</span> <span class='st'>"grey50"</span><span class='op'>)</span> <span class='op'>+</span></span>
+<span>  <span class='fu'>geom_point</span><span class='op'>(</span>alpha <span class='op'>=</span> <span class='fl'>0.7</span><span class='op'>)</span> <span class='op'>+</span></span>
+<span>  <span class='fu'>facet_wrap</span><span class='op'>(</span><span class='op'>~</span> <span class='va'>model</span><span class='op'>)</span> <span class='op'>+</span></span>
+<span>  <span class='fu'>labs</span><span class='op'>(</span></span>
+<span>    x <span class='op'>=</span> <span class='st'>"Predicted petal length (cm)"</span>,</span>
+<span>    y <span class='op'>=</span> <span class='st'>"Observed minus predicted petal length (cm)"</span></span>
+<span>  <span class='op'>)</span> <span class='op'>+</span></span>
+<span>  <span class='fu'>theme_minimal</span><span class='op'>(</span><span class='op'>)</span></span></code></pre>
+</div>
+<p><img src="rulefit_files/figure-html5/residuals-1.png" width="100%" /></p>
+</div>
+<p>Look for these patterns:</p>
+<ul>
+<li><strong>A curve:</strong> the model may systematically overpredict or underpredict in parts of the range.</li>
+<li><strong>A widening spread:</strong> prediction errors may grow as predicted values increase.</li>
+</ul>
+<p>The test set is small, so interpret apparent patterns cautiously. Neither this plot nor a single error estimate establishes explanation stability.</p>
+<h2 id="record-the-software-environment">Record the software environment</h2>
+<p>Save this output with the results when running the analysis. It helps distinguish changes caused by modelling decisions from changes caused by package updates.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>RuleFit uses trees to discover candidate conditions and regularized regression to combine their contributions with linear terms. The resulting equation can be easier to inspect than a large tree ensemble, particularly when only a modest number of short rules remain active.</p>
+<p>Before relying on a fitted model, ask:</p>
+<ul>
+<li><strong>Is it accurate?</strong> Validate the complete pipeline and compare it with a simpler baseline.</li>
+<li><strong>Is it understandable?</strong> Inspect the number, length, and overlap of selected rules.</li>
+<li><strong>Is it stable?</strong> Check rarely activated rules and whether explanations change across refits.</li>
+</ul>
+<p>Clear-looking conditions are not, by themselves, evidence of a reliable explanation.</p>
+<p>The examples show these modelling steps with <code>xrf</code> and tidymodels. They have not been executed. When running them later, examine the fitting notes, selected terms, and validation results before drawing conclusions. Treat this small dataset as a teaching example.</p>
+<p>Thanks for reading the post until the end.</p>
+<p>Feel free to contact me through <a href="mailto:jasper.jh.lok@gmail.com">email</a> or <a href="https://www.linkedin.com/in/jasper-l-13426232/">LinkedIn</a> if you have any suggestions on future topics to share.</p>
+<p>Refer to this link for the <a href="https://jasperlok.netlify.app/blog_disclaimer.html">blog disclaimer</a>.</p>
+<p>Till next time, happy learning!</p>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/eskay-lim-PK6NDtsYy00-unsplash.jpg" width="100%" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@eskaylim?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">eskay lim</a> on <a href="https://unsplash.com/photos/green-ruler-on-white-surface-PK6NDtsYy00?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r distill-force-highlighting-css"><code class="sourceCode r"></code></pre></div>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Fokkema2020" class="csl-entry" role="listitem">
+Fokkema, Marjolein. 2020. <span>“Fitting Prediction Rule Ensembles with <span>R</span> Package <span class="nocase">pre</span>.”</span> <em>Journal of Statistical Software</em> 92 (12): 1–30. <a href="https://doi.org/10.18637/jss.v092.i12">https://doi.org/10.18637/jss.v092.i12</a>.
+</div>
+<div id="ref-Friedman2008" class="csl-entry" role="listitem">
+Friedman, Jerome H., and Bogdan E. Popescu. 2008. <span>“Predictive Learning via Rule Ensembles.”</span> <em>The Annals of Applied Statistics</em> 2 (3): 916–54. <a href="https://doi.org/10.1214/07-AOAS148">https://doi.org/10.1214/07-AOAS148</a>.
+</div>
+<div id="ref-xrfManual" class="csl-entry" role="listitem">
+Holub, Karl. 2025. <em><span class="nocase">xrf</span>: eXtreme RuleFit</em>. <a href="https://cran.r-project.org/web/packages/xrf/refman/xrf.html">https://cran.r-project.org/web/packages/xrf/refman/xrf.html</a>.
+</div>
+<div id="ref-IrisData" class="csl-entry" role="listitem">
+R Core Team. 2026. <em>Edgar Anderson’s Iris Data</em>. <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html">https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html</a>.
+</div>
+<div id="ref-RuleFitEngine" class="csl-entry" role="listitem">
+<span class="nocase">tidymodels authors</span>. 2026. <em><span>RuleFit</span> Models via <span class="nocase">xrf</span></em>. <a href="https://parsnip.tidymodels.org/reference/details_rule_fit_xrf.html">https://parsnip.tidymodels.org/reference/details_rule_fit_xrf.html</a>.
+</div>
+</div>
+<!--radix_placeholder_article_footer-->
+<!--/radix_placeholder_article_footer-->
+</div>
+
+<div class="d-appendix">
+</div>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+<!--radix_placeholder_site_after_body-->
+<!--/radix_placeholder_site_after_body-->
+<!--radix_placeholder_appendices-->
+<div class="appendix-bottom">
+  <h3 id="references">References</h3>
+  <div id="references-listing"></div>
+</div>
+<!--/radix_placeholder_appendices-->
+<!--radix_placeholder_navigation_after_body-->
+<!--/radix_placeholder_navigation_after_body-->
+
+</body>
+
+</html>

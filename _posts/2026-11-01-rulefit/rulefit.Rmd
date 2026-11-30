@@ -1,0 +1,632 @@
+---
+title: "From trees to rules: understanding RuleFit in R"
+description: |
+  How RuleFit combines tree-based rules with sparse regression, when it is useful, and how to build it with xrf and tidymodels.
+author:
+  - name: Jasper Lok
+    url: https://jasperlok.netlify.app/
+date: 2026-11-01
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 4
+    self_contained: false
+bibliography: ["ref.bib"]
+biblio-style: "apa"
+link-citations: true
+categories:
+  - Machine Learning
+  - Supervised Learning
+---
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+  fig.retina = 3,
+  echo = TRUE,
+  eval = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  out.width = "100%",
+  fig.width = 8,
+  fig.height = 5
+)
+options(width = 95)
+```
+
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/marissa-grootes--CtAY9dnZb8-unsplash.jpg")
+
+```
+
+Photo by <a href="https://unsplash.com/@marissacristina?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Marissa Grootes</a> on <a href="https://unsplash.com/photos/brown-scissor-beside-clip-and-white-printer-paper-on-white-surface--CtAY9dnZb8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+
+# Why combine rules with regression?
+
+When choosing a prediction model, we often face a trade-off:
+
+- **Linear regression** is easy to describe, but its simplest form uses the same slope throughout a predictor's range.
+- **A decision tree** can discover thresholds and interactions, but its structure may change substantially when the training data change.
+- **An ensemble of trees** can improve prediction, but explaining hundreds of trees is difficult.
+
+RuleFit offers another approach: use trees to discover candidate rules, then use a sparse regression model to combine them with the original predictors. Our question in this post is:
+
+> Can we capture nonlinear relationships while keeping the final prediction understandable as a sum of individual contributions?
+
+We will work through three questions:
+
+1. How does RuleFit turn trees into a prediction equation?
+2. What are its strengths, limitations, and practical considerations?
+3. How do we fit it using `xrf` directly and through tidymodels?
+
+The examples use regression so that contributions are expressed in the outcome's units.
+
+
+# How does RuleFit work?
+
+Friedman and Popescu introduced predictive rule ensembles in which simple conditions are combined through regularized regression. Trees supply candidate rules; the final prediction comes from their fitted coefficients rather than the original tree predictions. See the [original RuleFit paper](https://doi.org/10.1214/07-AOAS148) [@Friedman2008].
+
+## Step 1: Generate candidate rules
+
+First, fit a tree ensemble using the training data. Each path through a tree describes a set of conditions.
+
+For example, a path might ask whether:
+
+- Sepal length exceeds 5.5 cm; **and**
+- Petal width exceeds 1.0 cm.
+
+We turn these conditions into a new column containing either zero or one:
+
+\[
+r_1(\mathbf{x}) = I(\text{sepal length} > 5.5
+\;\text{and}\; \text{petal width} > 1.0).
+\]
+
+Here, $I(\cdot)$ equals one when both conditions are satisfied and zero otherwise. These thresholds are **invented for explanation**, not estimated results.
+
+- **Both conditions are met:** the rule takes the value one.
+- **Either condition is not met:** the rule takes the value zero.
+
+Combining conditions lets the model describe a relationship that depends on two predictors together.
+
+## Step 2: Add linear terms
+
+Using only threshold rules can be inefficient when a relationship is approximately linear. RuleFit therefore also allows linear predictor terms:
+
+\[
+f(\mathbf{x}) = \beta_0 + \sum_{j=1}^{p}\beta_j l_j(x_j)
+                         + \sum_{k=1}^{K}\alpha_k r_k(\mathbf{x}).
+\]
+
+Read this equation as three parts:
+
+- **Intercept, $\beta_0$:** the starting value.
+- **Linear terms, $\beta_j l_j(x_j)$:** contributions from numeric predictors.
+- **Rule terms, $\alpha_k r_k(\mathbf{x})$:** contributions from conditions that are satisfied.
+
+The $l_j$ terms may include preprocessing. The original method clips extreme values and rescales its linear terms, whereas `xrf` documents combining raw features with rule features. Our examples therefore illustrate the `xrf` implementation rather than reproduce the original software exactly.
+
+## Step 3: Shrink and select the terms
+
+Next, fit a lasso regression to the combined linear and rule features. Lasso balances two goals: keeping prediction errors small and shrinking coefficients, potentially to zero.
+
+For a squared-error model, this balance can be written as
+
+\[
+\underset{\beta_0,\boldsymbol\beta,\boldsymbol\alpha}{\operatorname{minimise}}
+\quad \frac{1}{2n}\sum_{i=1}^{n}\{y_i-f(\mathbf{x}_i)\}^2
++ \lambda\left(\sum_{j=1}^{p}|\beta_j|+\sum_{k=1}^{K}|\alpha_k|\right).
+\]
+
+The equation has two main components:
+
+- **Prediction error:** the first term measures how far predictions are from observed outcomes.
+- **Penalty:** the second term discourages large coefficients. The parameter $\lambda$ controls its strength.
+
+A larger $\lambda$ generally means more shrinkage and fewer active terms. The intercept is not penalized. Predictor scaling matters because the penalty acts on coefficients; the exact conventions depend on the implementation.
+
+This separates two jobs: the trees propose useful features, while the regularized model decides which contributions to retain. More trees create more candidates; they do not necessarily produce more nonzero terms in the final model.
+
+## Step 4: Add the contributions
+
+Consider this deliberately hypothetical fitted equation:
+
+\[
+\widehat{\text{petal length}}
+= 1.0 + 0.4\,\text{sepal length} + 0.8r_1 - 0.3r_2,
+\]
+
+Here, $r_2 = I(\text{sepal width}>3.2)$. Consider a flower with sepal length 6.0, sepal width 3.0, and petal width 1.2:
+
+- The intercept contributes **1.0**.
+- Sepal length contributes **$0.4\times6.0=2.4$**.
+- Rule $r_1$ is active, so it contributes **0.8**.
+- Rule $r_2$ is inactive, so it contributes **0**.
+
+The predicted petal length is therefore **$1.0+2.4+0.8=4.2$ cm**.
+
+Two interpretation points matter:
+
+- **Rules can overlap.** Several rules may contribute to one prediction; the first matching rule does not determine the answer.
+- **Contributions are not causal effects.** The coefficient 0.8 adds 0.8 cm when that rule is active. Changing a measurement can activate several rules, so its overall effect on the prediction may differ.
+
+For binary classification with a logistic final model, the sum instead describes log-odds; applying the inverse-logit gives a probability. A rule coefficient is then not a probability change, and the outcome coding determines which event that probability represents.
+
+# When is RuleFit useful?
+
+RuleFit is worth considering for tabular prediction problems where thresholds and interactions are plausible, and where explaining model contributions matters. Its usefulness depends on the complexity of the fitted ensemble and its performance on new data.
+
+| Strength | Practical limitation |
+|:--|:--|
+| Discovers thresholds and interactions without specifying every combination beforehand. | It can only select from the rules generated; useful patterns may be absent from the candidate set. |
+| Combines linear trends with local threshold contributions. | Predictions can jump at rule boundaries, and linear terms can extrapolate implausibly. |
+| Shrinks many coefficients to zero. | A sparse model can still contain too many overlapping rules to explain comfortably. |
+| Makes individual contributions inspectable. | Correlated terms can substitute for one another, making a particular explanation unstable. |
+| Supports regression and classification formulations. | Accuracy is task-dependent; neither interpretability nor superiority over other models is guaranteed. |
+
+Choose comparison models that reflect your priorities:
+
+- **Simplicity:** a linear model may be preferable if it performs similarly.
+- **Predictive accuracy:** compare RuleFit with a suitable boosted-tree model.
+- **A short sequence of decisions:** consider a small tree or decision list.
+
+# Considerations before fitting the model
+
+## Validate the whole learning process
+
+**Rules must be learned inside each training fold.** Generating them once on the full dataset leaks outcome information into the validation process.
+
+For each resample:
+
+1. Use the **analysis portion** to learn preprocessing, fit trees, extract rules, and fit the final regression.
+2. Apply that fitted pipeline to the **assessment portion**, which was held out.
+3. Calculate prediction errors on the assessment portion.
+
+The final regression's internal cross-validation chooses a penalty for an already constructed feature matrix. It does **not** independently assess the full RuleFit pipeline.
+
+Keep a test set untouched until modelling choices are fixed. If there is no separate test set, use nested resampling to assess a procedure that also includes hyperparameter tuning.
+
+## Control both rule generation and sparsity
+
+Two controls serve different purposes:
+
+- **Tree depth** limits how many conditions a path can contain. Shallow trees encourage shorter rules.
+- **The regression penalty** controls how strongly coefficients are shrunk and which terms remain active.
+
+Repeated splits on one variable do not necessarily represent an interaction between different variables.
+
+Tune the penalty alongside selected tree parameters. When comparing fits, check:
+
+- Prediction error on held-out observations.
+- The number of nonzero rules.
+- The number of conditions in each rule.
+- How many observations satisfy each rule.
+
+A tiny improvement in error may not justify dozens of extra conditions. Learning rate, number of trees, and sampling settings also interact, so our small tuning grid is only a starting point.
+
+Generating and storing many rule features can also be expensive. Deeper trees and more boosting iterations can increase memory use and resampling time, even if the final selected model is small.
+
+## Handle missing values and categorical predictors deliberately
+
+This `xrf` workflow needs a complete predictor matrix. XGBoost's handling of missing values does not automatically carry through to the final regression.
+
+Plan preprocessing before fitting:
+
+- **Missing numeric values:** estimate imputation values from the analysis fold, then apply them to the assessment fold.
+- **Categorical values:** decide how to handle missing and previously unseen levels before creating dummy variables.
+- **Categories with many levels:** watch for a large increase in columns and candidate rules.
+- **Identifiers:** exclude them unless they have a justified predictive role.
+
+The example below uses numeric predictors to keep attention on the modelling steps.
+
+## Check support and stability
+
+A rule's **support** is the fraction of observations satisfying it. A rule active for only two training observations offers little evidence about its behaviour in a wider population.
+
+Check three things:
+
+- **Coverage:** does the rule apply to enough observations in training and validation data?
+- **Predictive stability:** do refitted models make similar predictions?
+- **Explanation stability:** do the same important rules recur across resamples?
+
+Similar predictions can come from different sets of rules. Also, coefficient size alone is not a universal importance measure: rules differ in frequency, and linear predictors differ in units.
+
+## Match validation to the intended use
+
+Make the validation design match the application:
+
+- **Independent observations:** random row splits may be appropriate.
+- **Repeated observations or clustered data:** split by person or site when required.
+- **Forecasting:** use time-based splits that respect the order of observations.
+- **Predictor availability:** include only information available at prediction time.
+
+For classification, also check:
+
+- Which outcome level is treated as the event.
+- Whether one class is much more common than the other.
+- Whether predicted probabilities agree with observed frequencies (**calibration**).
+- What false positives and false negatives mean at the chosen threshold.
+
+A high discrimination score does not settle these questions. RuleFit coefficients also do not provide ordinary post-selection significance tests or causal conclusions.
+
+# Demonstration
+
+## Which R package will we use?
+
+Two established R options are:
+
+- **`pre`:** an implementation explained in a dedicated [methodological article](https://www.jstatsoft.org/article/view/v092i12) [@Fokkema2020].
+- **`xrf`:** the engine we will use both directly and through tidymodels.
+
+`xrf` uses XGBoost to generate rules and `glmnet` to fit the combined features. See the [xrf manual](https://cran.r-project.org/web/packages/xrf/refman/xrf.html) [@xrfManual].
+
+tidymodels organizes preprocessing, fitting, resampling, and tuning around that engine. Both demonstrations therefore use the same underlying approach.
+
+Our workflow will be:
+
+1. Prepare the data and create a shared train-test split.
+2. Fit and cross-validate `xrf` directly.
+3. Tune an `xrf` model through tidymodels.
+4. Evaluate the finalized models and a linear-regression baseline on the test set.
+
+## Setup
+
+Install these packages once if needed. Installation is deliberately separate from the analysis.
+
+```{r install, eval=FALSE}
+install.packages(c("xrf", "tidymodels", "rules", "distill", "rmarkdown"))
+```
+
+First, load the packages used in both demonstrations.
+
+```{r packages}
+library(tidymodels)
+library(rules)
+library(xrf)
+```
+
+The engine documentation has changed across package releases. Use mutually compatible releases and record the session information when running the examples; a seed alone does not fix differences between package versions.
+
+## Import and check the data
+
+We will use R's built-in `iris` dataset. It contains 150 flowers, with measurements in centimetres and 50 observations from each of three species. See the [R dataset documentation](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html) [@IrisData].
+
+Our illustrative prediction question is:
+
+> How well can we predict petal length from sepal length, sepal width, and petal width?
+
+We omit species deliberately to focus on numeric measurements. Assume all three predictors are available at prediction time. This small, familiar dataset is useful for illustrating code, but it is not a persuasive benchmark for choosing an algorithm.
+
+```{r data}
+df <- datasets::iris |>
+  tibble::as_tibble() |>
+  dplyr::transmute(
+    petal_length = as.double(Petal.Length),
+    sepal_length = as.double(Sepal.Length),
+    sepal_width = as.double(Sepal.Width),
+    petal_width = as.double(Petal.Width)
+  )
+
+stopifnot(!anyNA(df), all(vapply(df, is.numeric, logical(1))))
+dplyr::glimpse(df)
+summary(df)
+```
+
+## Train-test split
+
+Use one split for both interfaces. All tuning will use the training set. The test set is reserved for the end.
+
+```{r split}
+set.seed(2026)
+df_split <- initial_split(df, prop = 0.8, strata = petal_length)
+df_train <- training(df_split)
+df_test <- testing(df_split)
+
+set.seed(2027)
+df_folds <- vfold_cv(df_train, v = 5, strata = petal_length)
+```
+
+With such a small dataset, individual folds and test-set estimates will be noisy. The split illustrates a validation structure, not evidence that the sample is sufficient for reliable deployment.
+
+## Method 1: Use the `xrf` package directly
+
+### Specify and fit the model
+
+We will fix the tree settings for this first example. The main choices are:
+
+- **`family = "gaussian"`:** fit a continuous outcome.
+- **`nrounds = 50` and `max_depth = 2`:** generate candidates using 50 boosting rounds with shallow trees.
+- **Lasso penalty:** `xrf` supplies `alpha = 1` internally, so we do not repeat it in `glm_control`.
+- **`lambda.1se`:** choose the largest penalty whose internal cross-validation error is within one standard error of the minimum.
+
+Use the same penalty-selection rule when extracting coefficients and making predictions.
+
+```{r direct-specification}
+fit_direct <- function(dat) {
+  xrf::xrf(
+    petal_length ~ .,
+    data = as.data.frame(dat),
+    family = "gaussian",
+    xgb_control = list(
+      nrounds = 50,
+      max_depth = 2,
+      eta = 0.1,
+      subsample = 0.8,
+      colsample_bynode = 1,
+      nthread = 1
+    ),
+    glm_control = list(
+      type.measure = "mse",
+      nfolds = 5
+    )
+  )
+}
+
+set.seed(2028)
+direct_fit <- fit_direct(df_train)
+direct_terms <- coef(direct_fit, lambda = "lambda.1se")
+head(direct_terms, 10)
+
+```
+
+When reading the coefficients:
+
+- Identify the terms with nonzero coefficients.
+- Read all conditions within each selected rule.
+- Check which rules can be active together.
+
+A positive rule coefficient adds to the prediction when its condition holds. Other active rules may offset that contribution.
+
+### Why does the rule column contain `NA`?
+
+The coefficient table contains both original linear terms and tree-derived rules. The [source of `coef.xrf()`](https://rdrr.io/cran/xrf/src/R/xrf.R) attaches condition text by matching each term to a rule identifier. Original predictors and the intercept have no matching rule, so their `rule` entry is `NA`.
+
+- **A term such as `sepal_width` with `rule = NA`:** this is a linear term, with no threshold condition. It does not indicate missing predictor data.
+- **The intercept with `rule = NA`:** this is the starting value of the prediction, with no condition attached.
+- **A zero coefficient:** the term contributes nothing at the selected penalty, regardless of whether its rule description is present.
+
+In the output you obtained, `sepal_width` has a displayed coefficient of zero. Its separate linear contribution has therefore been shrunk to zero at `lambda.1se`. Sepal width can still affect predictions through retained rules containing `sepal_width`; this does not establish that the variable is unimportant.
+
+For a clearer display, label the term types while preserving the original coefficient table:
+
+```{r direct-terms-display}
+direct_terms_display <- direct_terms |>
+  mutate(
+    term_type = case_when(
+      term == "(Intercept)" ~ "Intercept",
+      is.na(rule) ~ "Linear term",
+      TRUE ~ "Rule"
+    ),
+    description = case_when(
+      term_type == "Intercept" ~ "Constant contribution",
+      term_type == "Linear term" ~ paste("Linear contribution from", term),
+      TRUE ~ rule
+    )
+  )
+
+head(direct_terms_display, 10)
+
+# Show all active terms, including positive coefficients beyond the first rows.
+direct_terms_display |>
+  filter(coefficient_lambda.1se != 0)
+```
+
+`head()` only shows the first rows. `coef.xrf()` sorts by signed coefficient, so these are not necessarily the most important terms. The filtered table shows nonzero terms, but coefficient magnitude alone is still not a comparable importance measure across different feature types.
+
+### Assess the complete procedure within training data
+
+The following loop rebuilds the entire model in each analysis fold. It evaluates the pre-specified procedure, including its internal penalty selection. It does not reuse the rules from `direct_fit`.
+
+```{r direct-resampling}
+set.seed(2029)
+direct_cv <- purrr::map2_dfr(
+  df_folds$splits, df_folds$id,
+  function(split, fold_id) {
+    fold_fit <- fit_direct(analysis(split))
+    fold_data <- assessment(split)
+    fold_pred <- as.numeric(predict(
+      fold_fit,
+      newdata = as.data.frame(fold_data),
+      lambda = "lambda.1se",
+      type = "response"
+    ))
+    tibble::tibble(
+      id = fold_id,
+      rmse = yardstick::rmse_vec(fold_data$petal_length, fold_pred),
+      mae = yardstick::mae_vec(fold_data$petal_length, fold_pred)
+    )
+  }
+)
+
+direct_cv
+direct_cv |>
+  summarise(mean_rmse = mean(rmse), mean_mae = mean(mae))
+```
+
+The two error measures answer slightly different questions:
+
+- **RMSE:** gives relatively more weight to large errors.
+- **MAE:** reports the average absolute error.
+
+Both are measured in centimetres here, and lower values are better. These fold averages describe this resampling scheme; no numerical conclusions can be drawn until the code is run.
+
+## Method 2: Use tidymodels
+
+### Define the recipe
+
+A recipe describes how to prepare the predictors. Ours has two steps:
+
+1. Fill missing numeric values with their training medians.
+2. Remove predictors that have no variation in the training data.
+
+The example data are complete, so imputation is included to show where it belongs. Both steps are estimated separately inside each resample.
+
+```{r recipe}
+rulefit_recipe <- recipe(petal_length ~ ., data = df_train) |>
+  step_impute_median(all_numeric_predictors()) |>
+  step_zv(all_predictors())
+```
+
+### Specify the model and workflow
+
+We will tune tree depth and the final regression penalty. Hold the remaining settings fixed to keep the example small.
+
+```{r workflow}
+rulefit_spec <- rule_fit(
+  trees = 50,
+  tree_depth = tune(),
+  learn_rate = 0.1,
+  sample_size = 0.8,
+  mtry = 1,
+  penalty = tune()
+) |>
+  set_engine("xrf", counts = FALSE, nthread = 1) |>
+  set_mode("regression")
+
+rulefit_wf <- workflow() |>
+  add_recipe(rulefit_recipe) |>
+  add_model(rulefit_spec)
+```
+
+With `counts = FALSE`, `mtry = 1` means all predictors, expressed as a proportion. It does not mean one predictor. The [engine documentation](https://parsnip.tidymodels.org/reference/details_rule_fit_xrf.html) also describes differences between the direct interface and the wrapper [@RuleFitEngine].
+
+### Tune using only the training folds
+
+Supply penalty values on their actual scale. The grid below contains 12 combinations, not a claim about universally appropriate settings.
+
+```{r tune}
+rulefit_grid <- tidyr::crossing(
+  tree_depth = c(1L, 2L, 3L),
+  penalty = c(0.001, 0.01, 0.1, 1)
+)
+
+set.seed(2030)
+rulefit_tune <- tune_grid(
+  rulefit_wf,
+  resamples = df_folds,
+  grid = rulefit_grid,
+  metrics = metric_set(rmse, mae),
+  control = control_grid(save_pred = TRUE)
+)
+
+show_notes(rulefit_tune)
+collect_metrics(rulefit_tune)
+autoplot(rulefit_tune)
+```
+
+Before selecting a model:
+
+- **Read the fitting notes.** Resolve failed fits before interpreting summaries based on only successful folds.
+- **Inspect the tuning results.** If the best configuration is at a grid boundary, consider extending the search using training data.
+
+For this demonstration, select the lowest mean cross-validated RMSE. In an applied analysis, one might pre-specify a rule that accepts a small loss in predictive accuracy for a shorter explanation. Tree depth alone does not measure the final number of active rules.
+
+```{r finalize}
+best_params <- select_best(rulefit_tune, metric = "rmse")
+best_params
+
+final_wf <- finalize_workflow(rulefit_wf, best_params)
+
+set.seed(2031)
+tidy_fit <- fit(final_wf, data = df_train)
+
+tidy_engine <- extract_fit_engine(tidy_fit)
+coef(tidy_engine, lambda = best_params$penalty[[1]])
+```
+
+Pass the selected penalty explicitly when extracting coefficients. Otherwise, an engine method's default penalty might describe a different point along the regularization path from the one used by the workflow.
+
+## Evaluate the frozen models on the test set
+
+Only after fixing the direct procedure and the tidymodels configuration should we use `df_test`. Include ordinary linear regression as a simple reference model using the same predictors and training rows.
+
+```{r test-predictions}
+linear_fit <- lm(petal_length ~ ., data = df_train)
+
+test_predictions <- tibble::tibble(
+  truth = df_test$petal_length,
+  direct_xrf = as.numeric(predict(
+    direct_fit,
+    newdata = as.data.frame(df_test),
+    lambda = "lambda.1se",
+    type = "response"
+  )),
+  tidymodels_xrf = predict(tidy_fit, new_data = df_test)$.pred,
+  linear_regression = as.numeric(predict(linear_fit, newdata = df_test))
+)
+
+regression_metrics <- metric_set(rmse, mae)
+test_metrics <- test_predictions |>
+  tidyr::pivot_longer(-truth, names_to = "model", values_to = ".pred") |>
+  group_by(model) |>
+  regression_metrics(truth = truth, estimate = .pred)
+
+test_metrics
+```
+
+Keep two points in mind when reading the test results:
+
+- **The workflows may produce different predictions.** They use different penalty-selection procedures, and the wrapper has its own fitting details. This demonstrates two workflows rather than a controlled comparison of algorithms.
+- **The test set must stay independent.** If you use its results to revise the tuning grid, it is no longer an independent evaluation of the revised model.
+
+Plot the residuals as well as examining aggregate errors.
+
+```{r residuals}
+test_predictions |>
+  tidyr::pivot_longer(-truth, names_to = "model", values_to = ".pred") |>
+  ggplot(aes(x = .pred, y = truth - .pred)) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_point(alpha = 0.7) +
+  facet_wrap(~ model) +
+  labs(
+    x = "Predicted petal length (cm)",
+    y = "Observed minus predicted petal length (cm)"
+  ) +
+  theme_minimal()
+```
+
+Look for these patterns:
+
+- **A curve:** the model may systematically overpredict or underpredict in parts of the range.
+- **A widening spread:** prediction errors may grow as predicted values increase.
+
+The test set is small, so interpret apparent patterns cautiously. Neither this plot nor a single error estimate establishes explanation stability.
+
+## Record the software environment
+
+```{r session-info, include = FALSE}
+sessionInfo()
+```
+
+Save this output with the results when running the analysis. It helps distinguish changes caused by modelling decisions from changes caused by package updates.
+
+# Conclusion
+
+RuleFit uses trees to discover candidate conditions and regularized regression to combine their contributions with linear terms. The resulting equation can be easier to inspect than a large tree ensemble, particularly when only a modest number of short rules remain active.
+
+Before relying on a fitted model, ask:
+
+- **Is it accurate?** Validate the complete pipeline and compare it with a simpler baseline.
+- **Is it understandable?** Inspect the number, length, and overlap of selected rules.
+- **Is it stable?** Check rarely activated rules and whether explanations change across refits.
+
+Clear-looking conditions are not, by themselves, evidence of a reliable explanation.
+
+The examples show these modelling steps with `xrf` and tidymodels. They have not been executed. When running them later, examine the fitting notes, selected terms, and validation results before drawing conclusions. Treat this small dataset as a teaching example.
+
+Thanks for reading the post until the end.
+
+Feel free to contact me through [email](mailto:jasper.jh.lok@gmail.com) or [LinkedIn](https://www.linkedin.com/in/jasper-l-13426232/) if you have any suggestions on future topics to share.
+
+Refer to this link for the [blog disclaimer](https://jasperlok.netlify.app/blog_disclaimer.html).
+
+Till next time, happy learning!
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/eskay-lim-PK6NDtsYy00-unsplash.jpg")
+
+```
+
+
+Photo by <a href="https://unsplash.com/@eskaylim?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">eskay lim</a> on <a href="https://unsplash.com/photos/green-ruler-on-white-surface-PK6NDtsYy00?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
