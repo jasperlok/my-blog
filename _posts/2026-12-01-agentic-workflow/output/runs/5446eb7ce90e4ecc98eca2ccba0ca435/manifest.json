@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "run_id": "5446eb7ce90e4ecc98eca2ccba0ca435",
+  "status": "FAILED",
+  "stage": "utilisation",
+  "started_at": "2026-10-04T09:24:08.223961+00:00",
+  "offline": false,
+  "run_folder": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\5446eb7ce90e4ecc98eca2ccba0ca435",
+  "approved_report": null,
+  "draft_report": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\5446eb7ce90e4ecc98eca2ccba0ca435\\draft_commentary.md",
+  "errors": [
+    {
+      "stage": "utilisation",
+      "type": "ValueError",
+      "message": "Use qualitative prose; Python renders every numerical statement"
+    }
+  ],
+  "stage_log": [
+    {
+      "stage": "preflight",
+      "at": "2026-10-04T09:24:08.223961+00:00"
+    },
+    {
+      "stage": "extract",
+      "at": "2026-10-04T09:24:16.463757+00:00"
+    },
+    {
+      "stage": "analyse",
+      "at": "2026-10-04T09:24:16.641727+00:00"
+    },
+    {
+      "stage": "render",
+      "at": "2026-10-04T09:24:16.959191+00:00"
+    },
+    {
+      "stage": "utilisation",
+      "at": "2026-10-04T09:24:18.534235+00:00"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "notebook_sha256": {
+      "00_setup.ipynb": "f8bb771a7e4ee360faaee4f1479fb0a60bfde979f03c64051a3d8a1af23f9218",
+      "01_data_extraction.ipynb": "d1294d7f2d78d7f9069e5948e5f5cf748b107e2470ca1c9dcff65819d10e1a75",
+      "02_validation_analysis.ipynb": "285150756226cfab3c6ada49cbfcc08eab6638cd2c46d22dd05c96ef3b90f1b7",
+      "03_worker_harness.ipynb": "db3824082a851576345474aa089058f15f2acd8a50ffa5dad96524f23fd7d30d",
+      "04_external_research.ipynb": "eedabe7108b5aec8104660647b9ba4538bae8c4c14613aa2d019f7382f924184",
+      "04a_medishield_utilisation.ipynb": "34ea77e5d86b76baf26497469115762687f934244a23ea2ef6631007851d048b",
+      "05_evaluator.ipynb": "8aa9a00972545535b19e2f53a1e4564ef99f47cfb2bc0c2e9671a8590a7c81cc"
+    }
+  },
+  "source_manifest": {
+    "signature": "dfd87923561292295bc46028c099e2a58d84e820562a83752eeed6e29f8b32f8",
+    "sources": {
+      "1_Raw Data\\2023_AIA.xlsx": "b5f665d878ab1214d491a5d92e0870d444ef80d7e256df18f24bbaa28fea1c19",
+      "1_Raw Data\\2023_GE.xlsx": "c6a48a735888323cd12ad77fecb43afba32ac558f739064fe219e0882eece9f7",
+      "1_Raw Data\\2023_HSBC.xlsx": "97e7035b223f7afee028193cdfd02d7fafb426706500348ec496f3a283bf1c3b",
+      "1_Raw Data\\2023_Income.xlsx": "21ad4dfdf9fb9decd2fb376eceafdb65464de926176ecdadf00e2a051ce60c7d",
+      "1_Raw Data\\2023_PACS.xlsx": "79e02906d9d4eb76c3696154b38624a0b28ee49a6ec3312c546ccf492b256ad8",
+      "1_Raw Data\\2023_RHI.xlsx": "3758dd2bf425c509590bdb30126e51c8d87e2e48cff4bdb37949154cbb10d469",
+      "1_Raw Data\\2023_Singlife.xlsx": "bbbf3e718f93e838a013d4901fbc022b1df452a8c00734e9792427ae63019af8",
+      "1_Raw Data\\2024_AIA.xlsx": "bf4b076ec847d606bc1122fe1ebf5c35da1e2185e2750412ebb90f879a199887",
+      "1_Raw Data\\2024_GE.xlsx": "16e5fd09bb39b601b251c763bd1998e2faa696e9affa272ff62564d70ff96abb",
+      "1_Raw Data\\2024_HSBC.xlsx": "08498a329ccfaaaabf78f05c76e6774198d9c0a978f23e53336100974e29f3fc",
+      "1_Raw Data\\2024_Income.xlsx": "6c625f165a9ee8e21c62e9898cc755f22af6d466413f1ae9dcb6ce4bb83e637c",
+      "1_Raw Data\\2024_PACS.xlsx": "ece9a3c6f9d0a71e8a3c5799cdc6496e251d46500a901307a053d5b5253d56e3",
+      "1_Raw Data\\2024_RHI.xlsx": "85143fb294976dcdd9bd34983f2fbf411aa801842be8bf8f4e261196ab25a13d",
+      "1_Raw Data\\2024_Singlife.xlsx": "66b6c4f3abc4da131167e886285d8ab21e4c44afb0a4a140ee765e34152cdfb3",
+      "1_Raw Data\\2025_AIA.xlsx": "130b4c73d3166ab0cfabc9d6712748329d04dae7c7d5902d0497d5f031b54629",
+      "1_Raw Data\\2025_GE.xlsx": "3348e69aab4ae1c872aee27462469363687db38fc8fdc05d27fcbad322eb48bc",
+      "1_Raw Data\\2025_HSBC.xlsx": "820ee8cab505880655908f2f4d1057a847a56b72cdc3fec6192a1212ada22249",
+      "1_Raw Data\\2025_Income.xlsx": "49eab3a2bc71c7d3ed07681448ad9d74075f198d142eae9e479407e67b6e4e22",
+      "1_Raw Data\\2025_PACS.xlsx": "1f0767e7b1c871508dc768ae5f0f489096122ee1f404e711b6ba43415887940b",
+      "1_Raw Data\\2025_RHI.xlsx": "b3fbf99c3d1d086f8fbc1cf79a736fecaf037473e155687f7befbd17f17f0770",
+      "1_Raw Data\\2025_Singlife.xlsx": "b3f83cadd675fc1bfff6889ac9aaf3f7a0a7f4e45fe08b62583d99e2419d155c"
+    },
+    "extractor_sha256": "68dae10e8b6b2572f7dd459c70208c415dfa575b724bcca3bb653398e3752c7d",
+    "consolidated_sha256": "2967832b12c37092e8f8cee7b533b7efb51a8b2653a3ff65e7b52c9ba6521f8f",
+    "created_at": "2026-09-19T09:14:53.219747+00:00",
+    "mode": "verified_unchanged_sources"
+  },
+  "charts": {
+    "claim_experience": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\5446eb7ce90e4ecc98eca2ccba0ca435\\claim_experience_snapshot.png",
+    "pnl_items": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\5446eb7ce90e4ecc98eca2ccba0ca435\\pnl_items_snapshot.png",
+    "financial_metrics": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\5446eb7ce90e4ecc98eca2ccba0ca435\\financial_metrics_snapshot.png"
+  },
+  "completed_at": "2026-10-04T09:27:39.767837+00:00"
+}

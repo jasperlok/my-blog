@@ -1,0 +1,26 @@
+{
+  "status": "QWEN_DRAFT_EDITED_BY_CODEX",
+  "original_response_audit": "medishield_utilisation_rejected_draft_audit.json",
+  "editor": "Codex",
+  "changes": [
+    "Replaced numeric prose with deterministic evidence statements",
+    "Removed unsupported insured-lives explanation",
+    "Replaced untested correlation claim with comparability and causal limitations",
+    "Added public-hospital scope and Woodlands reporting caveat"
+  ],
+  "validated_response": {
+    "paragraphs": [
+      "Day surgeries and specialist outpatient attendances both increased in each year, while MediShield Life claim counts grew substantially faster. These trends show rising public-sector activity, but the measures cover different populations and events, so the growth rates cannot be treated as directly comparable measures of insurance utilisation.",
+      "The larger rise in claim counts cannot be explained by these activity series alone. They do not identify covered claims, unique patients, claim eligibility or the causes of lower average claim severity. The data therefore provide utilisation context rather than evidence that day surgery or outpatient activity caused the observed MediShield Life claims pattern."
+    ],
+    "evidence_ids": [
+      "U1_2023_2024",
+      "U1_2024_2025",
+      "U2_2023_2024",
+      "U2_2024_2025",
+      "M_claim_count_2023_2024",
+      "M_claim_count_2024_2025"
+    ]
+  },
+  "live_regeneration_status": "BLOCKED_OLLAMA_CONNECTION_REFUSED"
+}

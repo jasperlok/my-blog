@@ -1,0 +1,361 @@
+Company,Year,Standard Metric,Metric Type,Standardised Amount,Formula Status
+AIA,2023,gross_premiums,financial,837.9543689999999,NO_FORMULA
+AIA,2023,reinsurance_business_ceded,financial,0.0851669999999999,NO_FORMULA
+AIA,2023,net_premiums_written,financial,837.869202,NO_FORMULA
+AIA,2023,change_in_premium_liabilities,financial,32.985231,NO_FORMULA
+AIA,2023,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+AIA,2023,premiums_earned,financial,804.883971,NO_FORMULA
+AIA,2023,gross_claims_settled,financial,660.894821,NO_FORMULA
+AIA,2023,reinsurance_recoveries,financial,0.061728,NO_FORMULA
+AIA,2023,net_claims_settled,financial,660.833093,NO_FORMULA
+AIA,2023,change_in_claim_liabilities,financial,-7.497635,NO_FORMULA
+AIA,2023,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+AIA,2023,net_claims_incurred,financial,653.335458,NO_FORMULA
+AIA,2023,management_expenses,financial,45.407927,NO_FORMULA
+AIA,2023,commission_expenses,financial,55.71326,NO_FORMULA
+AIA,2023,reinsurance_commission_income,financial,0.0,NO_FORMULA
+AIA,2023,net_commission_expenses_income,financial,55.71326,NO_FORMULA
+AIA,2023,other_distribution_expenses_income,financial,37.760276,NO_FORMULA
+AIA,2023,total_distribution_expenses_income,financial,93.473536,NO_FORMULA
+AIA,2023,underwriting_gain_loss,financial,12.66705,NO_FORMULA
+AIA,2023,net_investment_income_loss,financial,1.020192,NO_FORMULA
+AIA,2023,operating_results,financial,13.687242,NO_FORMULA
+AIA,2023,policies_in_force,count,800825.0,NO_FORMULA
+AIA,2023,lives_covered,count,799062.0,NO_FORMULA
+AIA,2023,claims_registered,count,124611.0,NO_FORMULA
+AIA,2024,gross_premiums,financial,918.579567,NO_FORMULA
+AIA,2024,reinsurance_business_ceded,financial,0.2561219999999999,NO_FORMULA
+AIA,2024,net_premiums_written,financial,918.323445,NO_FORMULA
+AIA,2024,change_in_premium_liabilities,financial,45.082192,NO_FORMULA
+AIA,2024,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+AIA,2024,premiums_earned,financial,873.2412529999999,NO_FORMULA
+AIA,2024,gross_claims_settled,financial,731.849507,NO_FORMULA
+AIA,2024,reinsurance_recoveries,financial,0.001676,NO_FORMULA
+AIA,2024,net_claims_settled,financial,731.8478309999999,NO_FORMULA
+AIA,2024,change_in_claim_liabilities,financial,-17.830324,NO_FORMULA
+AIA,2024,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+AIA,2024,net_claims_incurred,financial,714.017507,NO_FORMULA
+AIA,2024,management_expenses,financial,49.196944,NO_FORMULA
+AIA,2024,commission_expenses,financial,61.638682,NO_FORMULA
+AIA,2024,reinsurance_commission_income,financial,0.0,NO_FORMULA
+AIA,2024,net_commission_expenses_income,financial,61.638682,NO_FORMULA
+AIA,2024,other_distribution_expenses_income,financial,41.215157,NO_FORMULA
+AIA,2024,total_distribution_expenses_income,financial,102.853839,NO_FORMULA
+AIA,2024,underwriting_gain_loss,financial,7.172962999999999,NO_FORMULA
+AIA,2024,net_investment_income_loss,financial,1.842419,NO_FORMULA
+AIA,2024,operating_results,financial,9.015382,NO_FORMULA
+AIA,2024,policies_in_force,count,818799.0,NO_FORMULA
+AIA,2024,lives_covered,count,817143.0,NO_FORMULA
+AIA,2024,claims_registered,count,134928.0,NO_FORMULA
+AIA,2025,gross_premiums,financial,1032.279643,NO_FORMULA
+AIA,2025,reinsurance_business_ceded,financial,0.158573,NO_FORMULA
+AIA,2025,net_premiums_written,financial,1032.12107,NO_FORMULA
+AIA,2025,change_in_premium_liabilities,financial,70.78916199999999,NO_FORMULA
+AIA,2025,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+AIA,2025,premiums_earned,financial,961.331908,NO_FORMULA
+AIA,2025,gross_claims_settled,financial,803.0154289999999,NO_FORMULA
+AIA,2025,reinsurance_recoveries,financial,0.100592,NO_FORMULA
+AIA,2025,net_claims_settled,financial,802.9148369999999,NO_FORMULA
+AIA,2025,change_in_claim_liabilities,financial,10.166746,NO_FORMULA
+AIA,2025,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+AIA,2025,net_claims_incurred,financial,813.0815829999999,NO_FORMULA
+AIA,2025,management_expenses,financial,53.729391,NO_FORMULA
+AIA,2025,commission_expenses,financial,66.84974799999999,NO_FORMULA
+AIA,2025,reinsurance_commission_income,financial,0.0,NO_FORMULA
+AIA,2025,net_commission_expenses_income,financial,66.84974799999999,NO_FORMULA
+AIA,2025,other_distribution_expenses_income,financial,41.11987,NO_FORMULA
+AIA,2025,total_distribution_expenses_income,financial,107.969618,NO_FORMULA
+AIA,2025,underwriting_gain_loss,financial,-13.448684,NO_FORMULA
+AIA,2025,net_investment_income_loss,financial,2.969096,NO_FORMULA
+AIA,2025,operating_results,financial,-10.479588,NO_FORMULA
+AIA,2025,policies_in_force,count,839083.0,NO_FORMULA
+AIA,2025,lives_covered,count,837560.0,NO_FORMULA
+AIA,2025,claims_registered,count,145503.0,NO_FORMULA
+Income,2023,gross_premiums,financial,548.086463,NO_FORMULA
+Income,2023,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Income,2023,net_premiums_written,financial,548.086463,NO_FORMULA
+Income,2023,change_in_premium_liabilities,financial,21.953452,NO_FORMULA
+Income,2023,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Income,2023,premiums_earned,financial,526.133011,NO_FORMULA
+Income,2023,gross_claims_settled,financial,444.065505,NO_FORMULA
+Income,2023,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Income,2023,net_claims_settled,financial,444.065505,NO_FORMULA
+Income,2023,change_in_claim_liabilities,financial,-12.522237,NO_FORMULA
+Income,2023,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Income,2023,net_claims_incurred,financial,431.543268,NO_FORMULA
+Income,2023,management_expenses,financial,44.874943,NO_FORMULA
+Income,2023,commission_expenses,financial,25.832886,NO_FORMULA
+Income,2023,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Income,2023,net_commission_expenses_income,financial,25.832886,NO_FORMULA
+Income,2023,other_distribution_expenses_income,financial,7.785525,NO_FORMULA
+Income,2023,total_distribution_expenses_income,financial,33.618411,NO_FORMULA
+Income,2023,underwriting_gain_loss,financial,16.096389,NO_FORMULA
+Income,2023,net_investment_income_loss,financial,34.470053,NO_FORMULA
+Income,2023,operating_results,financial,50.566442,NO_FORMULA
+Income,2023,policies_in_force,count,720491.0,NO_FORMULA
+Income,2023,lives_covered,count,720491.0,NO_FORMULA
+Income,2023,claims_registered,count,319597.0,NO_FORMULA
+Income,2024,gross_premiums,financial,621.891743,NO_FORMULA
+Income,2024,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Income,2024,net_premiums_written,financial,621.891743,NO_FORMULA
+Income,2024,change_in_premium_liabilities,financial,62.57978,NO_FORMULA
+Income,2024,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Income,2024,premiums_earned,financial,559.311963,NO_FORMULA
+Income,2024,gross_claims_settled,financial,512.644398,NO_FORMULA
+Income,2024,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Income,2024,net_claims_settled,financial,512.644398,NO_FORMULA
+Income,2024,change_in_claim_liabilities,financial,12.296733,NO_FORMULA
+Income,2024,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Income,2024,net_claims_incurred,financial,524.9411309999999,NO_FORMULA
+Income,2024,management_expenses,financial,46.38144,NO_FORMULA
+Income,2024,commission_expenses,financial,29.320818,NO_FORMULA
+Income,2024,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Income,2024,net_commission_expenses_income,financial,29.320818,NO_FORMULA
+Income,2024,other_distribution_expenses_income,financial,8.132489,NO_FORMULA
+Income,2024,total_distribution_expenses_income,financial,37.453307,NO_FORMULA
+Income,2024,underwriting_gain_loss,financial,-49.463915,NO_FORMULA
+Income,2024,net_investment_income_loss,financial,43.397036,NO_FORMULA
+Income,2024,operating_results,financial,-6.066879,NO_FORMULA
+Income,2024,policies_in_force,count,715565.0,NO_FORMULA
+Income,2024,lives_covered,count,715565.0,NO_FORMULA
+Income,2024,claims_registered,count,369171.0,NO_FORMULA
+Income,2025,gross_premiums,financial,740.599078,NO_FORMULA
+Income,2025,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Income,2025,net_premiums_written,financial,740.599078,NO_FORMULA
+Income,2025,change_in_premium_liabilities,financial,48.680463,NO_FORMULA
+Income,2025,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Income,2025,premiums_earned,financial,691.9186149999999,NO_FORMULA
+Income,2025,gross_claims_settled,financial,569.844165,NO_FORMULA
+Income,2025,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Income,2025,net_claims_settled,financial,569.844165,NO_FORMULA
+Income,2025,change_in_claim_liabilities,financial,5.577935999999999,NO_FORMULA
+Income,2025,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Income,2025,net_claims_incurred,financial,575.422101,NO_FORMULA
+Income,2025,management_expenses,financial,53.56518,NO_FORMULA
+Income,2025,commission_expenses,financial,35.156518,NO_FORMULA
+Income,2025,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Income,2025,net_commission_expenses_income,financial,35.156518,NO_FORMULA
+Income,2025,other_distribution_expenses_income,financial,8.949916,NO_FORMULA
+Income,2025,total_distribution_expenses_income,financial,44.106434,NO_FORMULA
+Income,2025,underwriting_gain_loss,financial,18.8249,NO_FORMULA
+Income,2025,net_investment_income_loss,financial,83.170346,NO_FORMULA
+Income,2025,operating_results,financial,101.995246,NO_FORMULA
+Income,2025,policies_in_force,count,709501.0,NO_FORMULA
+Income,2025,lives_covered,count,709501.0,NO_FORMULA
+Income,2025,claims_registered,count,475534.0,NO_FORMULA
+Prudential,2023,gross_premiums,financial,622.232816,NO_FORMULA
+Prudential,2023,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Prudential,2023,net_premiums_written,financial,622.232816,NO_FORMULA
+Prudential,2023,change_in_premium_liabilities,financial,15.624615,NO_FORMULA
+Prudential,2023,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Prudential,2023,premiums_earned,financial,606.608201,NO_FORMULA
+Prudential,2023,gross_claims_settled,financial,462.90466,NO_FORMULA
+Prudential,2023,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Prudential,2023,net_claims_settled,financial,462.90466,NO_FORMULA
+Prudential,2023,change_in_claim_liabilities,financial,19.835756,NO_FORMULA
+Prudential,2023,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Prudential,2023,net_claims_incurred,financial,482.740416,NO_FORMULA
+Prudential,2023,management_expenses,financial,31.610704,NO_FORMULA
+Prudential,2023,commission_expenses,financial,62.184721,NO_FORMULA
+Prudential,2023,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Prudential,2023,net_commission_expenses_income,financial,62.184721,NO_FORMULA
+Prudential,2023,other_distribution_expenses_income,financial,18.681694,NO_FORMULA
+Prudential,2023,total_distribution_expenses_income,financial,80.86641499999999,NO_FORMULA
+Prudential,2023,underwriting_gain_loss,financial,11.390666,NO_FORMULA
+Prudential,2023,net_investment_income_loss,financial,3.885771,NO_FORMULA
+Prudential,2023,operating_results,financial,15.276437,NO_FORMULA
+Prudential,2023,policies_in_force,count,1169990.0,NO_FORMULA
+Prudential,2023,lives_covered,count,1169990.0,NO_FORMULA
+Prudential,2023,claims_registered,count,391068.0,NO_FORMULA
+Prudential,2024,gross_premiums,financial,733.48479,NO_FORMULA
+Prudential,2024,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Prudential,2024,net_premiums_written,financial,733.48479,NO_FORMULA
+Prudential,2024,change_in_premium_liabilities,financial,38.63057,NO_FORMULA
+Prudential,2024,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Prudential,2024,premiums_earned,financial,694.8542199999999,NO_FORMULA
+Prudential,2024,gross_claims_settled,financial,534.996977,NO_FORMULA
+Prudential,2024,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Prudential,2024,net_claims_settled,financial,534.996977,NO_FORMULA
+Prudential,2024,change_in_claim_liabilities,financial,14.226905,NO_FORMULA
+Prudential,2024,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Prudential,2024,net_claims_incurred,financial,549.223882,NO_FORMULA
+Prudential,2024,management_expenses,financial,30.940624,NO_FORMULA
+Prudential,2024,commission_expenses,financial,70.810981,NO_FORMULA
+Prudential,2024,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Prudential,2024,net_commission_expenses_income,financial,70.810981,NO_FORMULA
+Prudential,2024,other_distribution_expenses_income,financial,18.581048,NO_FORMULA
+Prudential,2024,total_distribution_expenses_income,financial,89.392029,NO_FORMULA
+Prudential,2024,underwriting_gain_loss,financial,25.297685,NO_FORMULA
+Prudential,2024,net_investment_income_loss,financial,6.559864999999999,NO_FORMULA
+Prudential,2024,operating_results,financial,31.85755,NO_FORMULA
+Prudential,2024,policies_in_force,count,1209135.0,NO_FORMULA
+Prudential,2024,lives_covered,count,1209135.0,NO_FORMULA
+Prudential,2024,claims_registered,count,478415.0,NO_FORMULA
+Prudential,2025,gross_premiums,financial,866.160982,NO_FORMULA
+Prudential,2025,reinsurance_business_ceded,financial,0.0,NO_FORMULA
+Prudential,2025,net_premiums_written,financial,866.160982,NO_FORMULA
+Prudential,2025,change_in_premium_liabilities,financial,97.637512,NO_FORMULA
+Prudential,2025,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Prudential,2025,premiums_earned,financial,768.52347,NO_FORMULA
+Prudential,2025,gross_claims_settled,financial,591.891476,NO_FORMULA
+Prudential,2025,reinsurance_recoveries,financial,0.0,NO_FORMULA
+Prudential,2025,net_claims_settled,financial,591.891476,NO_FORMULA
+Prudential,2025,change_in_claim_liabilities,financial,4.736911999999999,NO_FORMULA
+Prudential,2025,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Prudential,2025,net_claims_incurred,financial,596.628388,NO_FORMULA
+Prudential,2025,management_expenses,financial,40.709566,NO_FORMULA
+Prudential,2025,commission_expenses,financial,79.788521,NO_FORMULA
+Prudential,2025,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Prudential,2025,net_commission_expenses_income,financial,79.788521,NO_FORMULA
+Prudential,2025,other_distribution_expenses_income,financial,29.449473,NO_FORMULA
+Prudential,2025,total_distribution_expenses_income,financial,109.237994,NO_FORMULA
+Prudential,2025,underwriting_gain_loss,financial,21.947522,NO_FORMULA
+Prudential,2025,net_investment_income_loss,financial,25.590538,NO_FORMULA
+Prudential,2025,operating_results,financial,47.53806,NO_FORMULA
+Prudential,2025,policies_in_force,count,1234726.0,NO_FORMULA
+Prudential,2025,lives_covered,count,1234726.0,NO_FORMULA
+Prudential,2025,claims_registered,count,549071.0,NO_FORMULA
+Singlife,2023,gross_premiums,financial,217.386758,NO_FORMULA
+Singlife,2023,reinsurance_business_ceded,financial,2.568463,NO_FORMULA
+Singlife,2023,net_premiums_written,financial,214.818295,NO_FORMULA
+Singlife,2023,change_in_premium_liabilities,financial,13.161423,NO_FORMULA
+Singlife,2023,change_in_reinsurers_share_premium_liabilities,financial,-1.5259429999999998,NO_FORMULA
+Singlife,2023,premiums_earned,financial,203.182815,NO_FORMULA
+Singlife,2023,gross_claims_settled,financial,162.096982,NO_FORMULA
+Singlife,2023,reinsurance_recoveries,financial,0.0299089999999999,NO_FORMULA
+Singlife,2023,net_claims_settled,financial,162.067073,NO_FORMULA
+Singlife,2023,change_in_claim_liabilities,financial,7.827903999999999,NO_FORMULA
+Singlife,2023,change_in_reinsurers_share_claim_liabilities,financial,-0.545213,NO_FORMULA
+Singlife,2023,net_claims_incurred,financial,169.349764,NO_FORMULA
+Singlife,2023,management_expenses,financial,35.27092,NO_FORMULA
+Singlife,2023,commission_expenses,financial,24.776098,NO_FORMULA
+Singlife,2023,reinsurance_commission_income,financial,0.0,NO_FORMULA
+Singlife,2023,net_commission_expenses_income,financial,24.776098,NO_FORMULA
+Singlife,2023,other_distribution_expenses_income,financial,0.0,NO_FORMULA
+Singlife,2023,total_distribution_expenses_income,financial,24.776098,NO_FORMULA
+Singlife,2023,underwriting_gain_loss,financial,-26.213967,NO_FORMULA
+Singlife,2023,net_investment_income_loss,financial,4.113449999999999,NO_FORMULA
+Singlife,2023,operating_results,financial,-22.100517,NO_FORMULA
+Singlife,2023,policies_in_force,count,428201.0,NO_FORMULA
+Singlife,2023,lives_covered,count,266656.0,NO_FORMULA
+Singlife,2023,claims_registered,count,71039.0,NO_FORMULA
+Singlife,2024,gross_premiums,financial,243.427144,NO_FORMULA
+Singlife,2024,reinsurance_business_ceded,financial,1.950818,NO_FORMULA
+Singlife,2024,net_premiums_written,financial,241.476326,NO_FORMULA
+Singlife,2024,change_in_premium_liabilities,financial,24.735796,NO_FORMULA
+Singlife,2024,change_in_reinsurers_share_premium_liabilities,financial,-0.225163,NO_FORMULA
+Singlife,2024,premiums_earned,financial,216.965693,NO_FORMULA
+Singlife,2024,gross_claims_settled,financial,187.96594,NO_FORMULA
+Singlife,2024,reinsurance_recoveries,financial,0.132168,NO_FORMULA
+Singlife,2024,net_claims_settled,financial,187.833772,NO_FORMULA
+Singlife,2024,change_in_claim_liabilities,financial,33.241274,NO_FORMULA
+Singlife,2024,change_in_reinsurers_share_claim_liabilities,financial,-4.346045,NO_FORMULA
+Singlife,2024,net_claims_incurred,financial,216.729001,NO_FORMULA
+Singlife,2024,management_expenses,financial,30.540728,NO_FORMULA
+Singlife,2024,commission_expenses,financial,29.60455,NO_FORMULA
+Singlife,2024,reinsurance_commission_income,financial,0.240147,NO_FORMULA
+Singlife,2024,net_commission_expenses_income,financial,29.364403,NO_FORMULA
+Singlife,2024,other_distribution_expenses_income,financial,0.0,NO_FORMULA
+Singlife,2024,total_distribution_expenses_income,financial,29.364403,NO_FORMULA
+Singlife,2024,underwriting_gain_loss,financial,-59.668439,NO_FORMULA
+Singlife,2024,net_investment_income_loss,financial,3.423727,NO_FORMULA
+Singlife,2024,operating_results,financial,-56.244712,NO_FORMULA
+Singlife,2024,policies_in_force,count,454608.0,NO_FORMULA
+Singlife,2024,lives_covered,count,287769.0,NO_FORMULA
+Singlife,2024,claims_registered,count,88024.0,NO_FORMULA
+Singlife,2025,gross_premiums,financial,311.496748,NO_FORMULA
+Singlife,2025,reinsurance_business_ceded,financial,4.159827,NO_FORMULA
+Singlife,2025,net_premiums_written,financial,307.336921,NO_FORMULA
+Singlife,2025,change_in_premium_liabilities,financial,39.296827,NO_FORMULA
+Singlife,2025,change_in_reinsurers_share_premium_liabilities,financial,0.279894,NO_FORMULA
+Singlife,2025,premiums_earned,financial,267.7602,NO_FORMULA
+Singlife,2025,gross_claims_settled,financial,188.34537,NO_FORMULA
+Singlife,2025,reinsurance_recoveries,financial,0.8247789999999999,NO_FORMULA
+Singlife,2025,net_claims_settled,financial,187.520591,NO_FORMULA
+Singlife,2025,change_in_claim_liabilities,financial,22.217938,NO_FORMULA
+Singlife,2025,change_in_reinsurers_share_claim_liabilities,financial,-5.495448,NO_FORMULA
+Singlife,2025,net_claims_incurred,financial,204.243081,NO_FORMULA
+Singlife,2025,management_expenses,financial,33.628689,NO_FORMULA
+Singlife,2025,commission_expenses,financial,45.06232,NO_FORMULA
+Singlife,2025,reinsurance_commission_income,financial,0.049691,NO_FORMULA
+Singlife,2025,net_commission_expenses_income,financial,45.012629,NO_FORMULA
+Singlife,2025,other_distribution_expenses_income,financial,0.0,NO_FORMULA
+Singlife,2025,total_distribution_expenses_income,financial,45.012629,NO_FORMULA
+Singlife,2025,underwriting_gain_loss,financial,-15.124199,NO_FORMULA
+Singlife,2025,net_investment_income_loss,financial,2.04971,NO_FORMULA
+Singlife,2025,operating_results,financial,-13.074489,NO_FORMULA
+Singlife,2025,policies_in_force,count,470553.0,NO_FORMULA
+Singlife,2025,lives_covered,count,298456.0,NO_FORMULA
+Singlife,2025,claims_registered,count,110347.0,NO_FORMULA
+Great Eastern,2023,gross_premiums,financial,522.479068,NO_FORMULA
+Great Eastern,2023,reinsurance_business_ceded,financial,1.168674,NO_FORMULA
+Great Eastern,2023,net_premiums_written,financial,521.310394,NO_FORMULA
+Great Eastern,2023,change_in_premium_liabilities,financial,73.477719,NO_FORMULA
+Great Eastern,2023,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2023,premiums_earned,financial,447.832675,NO_FORMULA
+Great Eastern,2023,gross_claims_settled,financial,385.200126,NO_FORMULA
+Great Eastern,2023,reinsurance_recoveries,financial,1.830452,NO_FORMULA
+Great Eastern,2023,net_claims_settled,financial,383.369674,NO_FORMULA
+Great Eastern,2023,change_in_claim_liabilities,financial,6.157615,NO_FORMULA
+Great Eastern,2023,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2023,net_claims_incurred,financial,389.527289,NO_FORMULA
+Great Eastern,2023,management_expenses,financial,33.975644,NO_FORMULA
+Great Eastern,2023,commission_expenses,financial,67.173851,NO_FORMULA
+Great Eastern,2023,reinsurance_commission_income,financial,0.235874,NO_FORMULA
+Great Eastern,2023,net_commission_expenses_income,financial,66.937977,NO_FORMULA
+Great Eastern,2023,other_distribution_expenses_income,financial,2.264067,NO_FORMULA
+Great Eastern,2023,total_distribution_expenses_income,financial,69.202044,NO_FORMULA
+Great Eastern,2023,underwriting_gain_loss,financial,-44.872302,NO_FORMULA
+Great Eastern,2023,net_investment_income_loss,financial,17.467858,NO_FORMULA
+Great Eastern,2023,operating_results,financial,-27.404444,NO_FORMULA
+Great Eastern,2023,policies_in_force,count,907946.0,NO_FORMULA
+Great Eastern,2023,lives_covered,count,909871.0,NO_FORMULA
+Great Eastern,2023,claims_registered,count,204446.0,NO_FORMULA
+Great Eastern,2024,gross_premiums,financial,590.8019419999999,NO_FORMULA
+Great Eastern,2024,reinsurance_business_ceded,financial,1.10042,NO_FORMULA
+Great Eastern,2024,net_premiums_written,financial,589.701522,NO_FORMULA
+Great Eastern,2024,change_in_premium_liabilities,financial,22.137082,NO_FORMULA
+Great Eastern,2024,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2024,premiums_earned,financial,567.56444,NO_FORMULA
+Great Eastern,2024,gross_claims_settled,financial,436.557325,NO_FORMULA
+Great Eastern,2024,reinsurance_recoveries,financial,2.148914,NO_FORMULA
+Great Eastern,2024,net_claims_settled,financial,434.408411,NO_FORMULA
+Great Eastern,2024,change_in_claim_liabilities,financial,7.571863,NO_FORMULA
+Great Eastern,2024,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2024,net_claims_incurred,financial,441.980274,NO_FORMULA
+Great Eastern,2024,management_expenses,financial,48.980456,NO_FORMULA
+Great Eastern,2024,commission_expenses,financial,70.695993,NO_FORMULA
+Great Eastern,2024,reinsurance_commission_income,financial,0.2241119999999999,NO_FORMULA
+Great Eastern,2024,net_commission_expenses_income,financial,70.471881,NO_FORMULA
+Great Eastern,2024,other_distribution_expenses_income,financial,1.319292,NO_FORMULA
+Great Eastern,2024,total_distribution_expenses_income,financial,71.791173,NO_FORMULA
+Great Eastern,2024,underwriting_gain_loss,financial,4.812537,NO_FORMULA
+Great Eastern,2024,net_investment_income_loss,financial,22.543028,NO_FORMULA
+Great Eastern,2024,operating_results,financial,27.355565,NO_FORMULA
+Great Eastern,2024,policies_in_force,count,917998.0,NO_FORMULA
+Great Eastern,2024,lives_covered,count,919817.0,NO_FORMULA
+Great Eastern,2024,claims_registered,count,246875.0,NO_FORMULA
+Great Eastern,2025,gross_premiums,financial,657.2455689999999,NO_FORMULA
+Great Eastern,2025,reinsurance_business_ceded,financial,1.040384,NO_FORMULA
+Great Eastern,2025,net_premiums_written,financial,656.2051849999999,NO_FORMULA
+Great Eastern,2025,change_in_premium_liabilities,financial,65.20508699999999,NO_FORMULA
+Great Eastern,2025,change_in_reinsurers_share_premium_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2025,premiums_earned,financial,591.000098,NO_FORMULA
+Great Eastern,2025,gross_claims_settled,financial,439.214553,NO_FORMULA
+Great Eastern,2025,reinsurance_recoveries,financial,2.024116,NO_FORMULA
+Great Eastern,2025,net_claims_settled,financial,437.190437,NO_FORMULA
+Great Eastern,2025,change_in_claim_liabilities,financial,9.831698,NO_FORMULA
+Great Eastern,2025,change_in_reinsurers_share_claim_liabilities,financial,0.0,NO_FORMULA
+Great Eastern,2025,net_claims_incurred,financial,447.022135,NO_FORMULA
+Great Eastern,2025,management_expenses,financial,55.707607,NO_FORMULA
+Great Eastern,2025,commission_expenses,financial,79.16465699999999,NO_FORMULA
+Great Eastern,2025,reinsurance_commission_income,financial,0.205429,NO_FORMULA
+Great Eastern,2025,net_commission_expenses_income,financial,78.959228,NO_FORMULA
+Great Eastern,2025,other_distribution_expenses_income,financial,0.913022,NO_FORMULA
+Great Eastern,2025,total_distribution_expenses_income,financial,79.87225,NO_FORMULA
+Great Eastern,2025,underwriting_gain_loss,financial,8.398106,NO_FORMULA
+Great Eastern,2025,net_investment_income_loss,financial,23.566313,NO_FORMULA
+Great Eastern,2025,operating_results,financial,31.964419,NO_FORMULA
+Great Eastern,2025,policies_in_force,count,922690.0,NO_FORMULA
+Great Eastern,2025,lives_covered,count,924382.0,NO_FORMULA
+Great Eastern,2025,claims_registered,count,296537.0,NO_FORMULA

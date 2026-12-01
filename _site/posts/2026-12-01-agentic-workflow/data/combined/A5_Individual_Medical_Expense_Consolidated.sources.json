@@ -1,0 +1,30 @@
+{
+  "signature": "4d098f689773fa7a668e5f69bdd0b2e9bf8a72c1ec4b14abe3a864c49c83ed56",
+  "sources": {
+    "data\\raw\\2023_AIA.xlsx": "b5f665d878ab1214d491a5d92e0870d444ef80d7e256df18f24bbaa28fea1c19",
+    "data\\raw\\2023_GE.xlsx": "c6a48a735888323cd12ad77fecb43afba32ac558f739064fe219e0882eece9f7",
+    "data\\raw\\2023_HSBC.xlsx": "97e7035b223f7afee028193cdfd02d7fafb426706500348ec496f3a283bf1c3b",
+    "data\\raw\\2023_Income.xlsx": "21ad4dfdf9fb9decd2fb376eceafdb65464de926176ecdadf00e2a051ce60c7d",
+    "data\\raw\\2023_PACS.xlsx": "79e02906d9d4eb76c3696154b38624a0b28ee49a6ec3312c546ccf492b256ad8",
+    "data\\raw\\2023_RHI.xlsx": "3758dd2bf425c509590bdb30126e51c8d87e2e48cff4bdb37949154cbb10d469",
+    "data\\raw\\2023_Singlife.xlsx": "bbbf3e718f93e838a013d4901fbc022b1df452a8c00734e9792427ae63019af8",
+    "data\\raw\\2024_AIA.xlsx": "bf4b076ec847d606bc1122fe1ebf5c35da1e2185e2750412ebb90f879a199887",
+    "data\\raw\\2024_GE.xlsx": "16e5fd09bb39b601b251c763bd1998e2faa696e9affa272ff62564d70ff96abb",
+    "data\\raw\\2024_HSBC.xlsx": "08498a329ccfaaaabf78f05c76e6774198d9c0a978f23e53336100974e29f3fc",
+    "data\\raw\\2024_Income.xlsx": "6c625f165a9ee8e21c62e9898cc755f22af6d466413f1ae9dcb6ce4bb83e637c",
+    "data\\raw\\2024_PACS.xlsx": "ece9a3c6f9d0a71e8a3c5799cdc6496e251d46500a901307a053d5b5253d56e3",
+    "data\\raw\\2024_RHI.xlsx": "85143fb294976dcdd9bd34983f2fbf411aa801842be8bf8f4e261196ab25a13d",
+    "data\\raw\\2024_Singlife.xlsx": "66b6c4f3abc4da131167e886285d8ab21e4c44afb0a4a140ee765e34152cdfb3",
+    "data\\raw\\2025_AIA.xlsx": "130b4c73d3166ab0cfabc9d6712748329d04dae7c7d5902d0497d5f031b54629",
+    "data\\raw\\2025_GE.xlsx": "3348e69aab4ae1c872aee27462469363687db38fc8fdc05d27fcbad322eb48bc",
+    "data\\raw\\2025_HSBC.xlsx": "820ee8cab505880655908f2f4d1057a847a56b72cdc3fec6192a1212ada22249",
+    "data\\raw\\2025_Income.xlsx": "49eab3a2bc71c7d3ed07681448ad9d74075f198d142eae9e479407e67b6e4e22",
+    "data\\raw\\2025_PACS.xlsx": "1f0767e7b1c871508dc768ae5f0f489096122ee1f404e711b6ba43415887940b",
+    "data\\raw\\2025_RHI.xlsx": "b3fbf99c3d1d086f8fbc1cf79a736fecaf037473e155687f7befbd17f17f0770",
+    "data\\raw\\2025_Singlife.xlsx": "b3f83cadd675fc1bfff6889ac9aaf3f7a0a7f4e45fe08b62583d99e2419d155c"
+  },
+  "extractor_sha256": "447969a7a77630f6bc1108e98030a0910fdc7d1081294dc747b5688ee8b88208",
+  "consolidated_sha256": "588ea938f1577018dc65473338e629b346050fe4fea670f1411a10511601c69e",
+  "created_at": "2026-12-01T02:26:17.424700+00:00",
+  "mode": "rebuilt_from_raw"
+}

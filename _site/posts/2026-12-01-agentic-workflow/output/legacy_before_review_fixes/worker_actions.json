@@ -1,0 +1,100 @@
+[
+  {
+    "action_type": "tool_call",
+    "tool_name": "identify_large_movements",
+    "arguments": {
+      "threshold": 0.2
+    },
+    "reason": "Find material movements.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "rank_companies",
+    "arguments": {
+      "metric": "loss_ratio",
+      "year": 2025
+    },
+    "reason": "Assess claims burden.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "rank_companies",
+    "arguments": {
+      "metric": "combined_ratio",
+      "year": 2025
+    },
+    "reason": "Assess combined ratio.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "rank_companies",
+    "arguments": {
+      "metric": "underwriting_margin",
+      "year": 2025
+    },
+    "reason": "Assess underwriting profitability.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "compare_companies",
+    "arguments": {
+      "metric": "premiums_earned",
+      "year": 2025
+    },
+    "reason": "Assess latest-year scale.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "get_three_year_summary",
+    "arguments": {
+      "company": "Income"
+    },
+    "reason": "Build trend evidence for Income.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "get_three_year_summary",
+    "arguments": {
+      "company": "Great Eastern"
+    },
+    "reason": "Build trend evidence for Great Eastern.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "get_three_year_summary",
+    "arguments": {
+      "company": "Prudential"
+    },
+    "reason": "Build trend evidence for Prudential.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "get_three_year_summary",
+    "arguments": {
+      "company": "Singlife"
+    },
+    "reason": "Build trend evidence for Singlife.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "tool_call",
+    "tool_name": "get_three_year_summary",
+    "arguments": {
+      "company": "AIA"
+    },
+    "reason": "Build trend evidence for AIA.",
+    "status": "EXECUTED"
+  },
+  {
+    "action_type": "finish",
+    "reason": "Enough deterministic evidence collected."
+  }
+]

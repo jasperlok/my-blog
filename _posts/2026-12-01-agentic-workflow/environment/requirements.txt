@@ -1,0 +1,11 @@
+# Core versions used by the successful offline run (Python 3.11.9).
+numpy==2.2.6
+pandas==3.0.3
+openpyxl==3.1.5
+matplotlib==3.10.9
+# Live research dependencies; not installed in the tested offline interpreter.
+-r requirements-research.txt
+# Notebook environment; not required by the CLI runner.
+ipykernel>=6,<8
+nbformat>=5.10,<6
+jupyterlab>=4,<5

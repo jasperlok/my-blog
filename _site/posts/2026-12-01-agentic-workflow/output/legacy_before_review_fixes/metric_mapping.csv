@@ -1,0 +1,25 @@
+Original Metric,Standard Metric,Metric Type,Mapping Confidence,Comparability,Rationale
+Number of claims registered,claims_registered,count,HIGH,COMPARABLE,Exact metric label repeated across all company-year records.
+Number of lives covered,lives_covered,count,HIGH,COMPARABLE,Exact metric label repeated across all company-year records.
+Number of policies in force,policies_in_force,count,HIGH,COMPARABLE,Exact metric label repeated across all company-year records.
+Increase/(decrease) in claim liabilities,change_in_claim_liabilities,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Increase/(decrease) in premium liabilities,change_in_premium_liabilities,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Decrease/(increase) in reinsurers' share of claim liabilities,change_in_reinsurers_share_claim_liabilities,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Decrease/(increase) in reinsurers' share of premium liabilities,change_in_reinsurers_share_premium_liabilities,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Commission expenses,commission_expenses,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Gross claims settled,gross_claims_settled,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Gross premiums,gross_premiums,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Management Expenses,management_expenses,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Net claims incurred,net_claims_incurred,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Net claims settled,net_claims_settled,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Net commission expenses/(income),net_commission_expenses_income,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Net investment income/(loss),net_investment_income_loss,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Net premiums written,net_premiums_written,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Operating results,operating_results,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Other distribution expenses/(income),other_distribution_expenses_income,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Premiums earned during the period,premiums_earned,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Reinsurance business ceded,reinsurance_business_ceded,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Reinsurance commission income,reinsurance_commission_income,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Recoveries from reinsurance business ceded,reinsurance_recoveries,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Total distribution expenses/(income),total_distribution_expenses_income,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.
+Underwriting gain/(loss),underwriting_gain_loss,financial,HIGH,CONDITIONAL,Exact metric label repeated across all company-year records.

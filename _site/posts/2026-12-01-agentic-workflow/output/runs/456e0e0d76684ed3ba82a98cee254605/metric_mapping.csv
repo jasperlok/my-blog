@@ -1,0 +1,25 @@
+Original Metric,Standard Metric,Metric Type,Standardised Unit
+Gross premiums,gross_premiums,financial,SGD m
+Reinsurance business ceded,reinsurance_business_ceded,financial,SGD m
+Net premiums written,net_premiums_written,financial,SGD m
+Increase/(decrease) in premium liabilities,change_in_premium_liabilities,financial,SGD m
+Decrease/(increase) in reinsurers' share of premium liabilities,change_in_reinsurers_share_premium_liabilities,financial,SGD m
+Premiums earned during the period,premiums_earned,financial,SGD m
+Gross claims settled,gross_claims_settled,financial,SGD m
+Recoveries from reinsurance business ceded,reinsurance_recoveries,financial,SGD m
+Net claims settled,net_claims_settled,financial,SGD m
+Increase/(decrease) in claim liabilities,change_in_claim_liabilities,financial,SGD m
+Decrease/(increase) in reinsurers' share of claim liabilities,change_in_reinsurers_share_claim_liabilities,financial,SGD m
+Net claims incurred,net_claims_incurred,financial,SGD m
+Management Expenses,management_expenses,financial,SGD m
+Commission expenses,commission_expenses,financial,SGD m
+Reinsurance commission income,reinsurance_commission_income,financial,SGD m
+Net commission expenses/(income),net_commission_expenses_income,financial,SGD m
+Other distribution expenses/(income),other_distribution_expenses_income,financial,SGD m
+Total distribution expenses/(income),total_distribution_expenses_income,financial,SGD m
+Underwriting gain/(loss),underwriting_gain_loss,financial,SGD m
+Net investment income/(loss),net_investment_income_loss,financial,SGD m
+Operating results,operating_results,financial,SGD m
+Number of policies in force,policies_in_force,count,count
+Number of lives covered,lives_covered,count,count
+Number of claims registered,claims_registered,count,count

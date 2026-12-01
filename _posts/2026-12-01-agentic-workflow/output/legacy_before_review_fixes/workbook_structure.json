@@ -1,0 +1,161 @@
+{
+  "sheets": [
+    {
+      "sheet": "Individual Medical Expense",
+      "state": "visible",
+      "used_range": "A1:C547",
+      "max_row": 547,
+      "max_column": 3,
+      "headers": [
+        "Source File",
+        "Description",
+        "Value"
+      ],
+      "sample_records": [
+        [
+          "2023_AIA.xlsx",
+          "Company Name",
+          "AIA Singapore Private Limited"
+        ],
+        [
+          "2023_AIA.xlsx",
+          "Reported Year",
+          2023
+        ],
+        [
+          "2023_AIA.xlsx",
+          "Gross premiums",
+          837954369
+        ],
+        [
+          "2023_AIA.xlsx",
+          "Reinsurance business ceded",
+          85167
+        ],
+        [
+          "2023_AIA.xlsx",
+          "Net premiums written",
+          837869202
+        ]
+      ]
+    },
+    {
+      "sheet": "Validation Log",
+      "state": "visible",
+      "used_range": "A1:P22",
+      "max_row": 22,
+      "max_column": 16,
+      "headers": [
+        "source_file",
+        "company_name",
+        "reported_year",
+        "status",
+        "error_message",
+        "target_sheet",
+        "target_section",
+        "parent_header",
+        "child_header",
+        "excel_column",
+        "metrics_expected",
+        "metrics_extracted",
+        "output_rows",
+        "company_name_source",
+        "reported_year_source",
+        "income_2025_validation"
+      ],
+      "sample_records": [
+        [
+          "2023_AIA.xlsx",
+          "AIA Singapore Private Limited",
+          2023,
+          "PASS",
+          null,
+          "A5",
+          "Long-term Accident & Health Insurance",
+          "Medical Expense",
+          "Individual",
+          "D",
+          24,
+          24,
+          26,
+          "workbook:A1!A2",
+          "workbook:A1-11!B4",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "2023_GE.xlsx",
+          "the Great Eastern Life Assurance Company Limited",
+          2023,
+          "PASS",
+          null,
+          "A5",
+          "Long-term Accident & Health Insurance",
+          "Medical Expense",
+          "Individual",
+          "D",
+          24,
+          24,
+          26,
+          "workbook:A1!A2",
+          "workbook:A1-11!B4",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "2023_HSBC.xlsx",
+          "HSBC Life (singapore) Pte. Ltd.",
+          2023,
+          "PASS",
+          null,
+          "A5",
+          "Long-term Accident & Health Insurance",
+          "Medical Expense",
+          "Individual",
+          "D",
+          24,
+          24,
+          26,
+          "workbook:A1!A2",
+          "workbook:A1-11!B4",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "2023_Income.xlsx",
+          "Income Insurance Limited",
+          2023,
+          "PASS",
+          null,
+          "A5",
+          "Long-term Accident & Health Insurance",
+          "Medical Expense",
+          "Individual",
+          "D",
+          24,
+          24,
+          26,
+          "workbook:A1!A2",
+          "workbook:A1-11!B4",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "2023_PACS.xlsx",
+          "Prudential Assurance Company Singapore (pte) Limited",
+          2023,
+          "PASS",
+          null,
+          "A5",
+          "Long-term Accident & Health Insurance",
+          "Medical Expense",
+          "Individual",
+          "D",
+          24,
+          24,
+          26,
+          "workbook:A1!A2",
+          "workbook:A1-11!B4",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    }
+  ],
+  "formulas": []
+}

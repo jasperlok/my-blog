@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "run_id": "07d36171b81b43989fa01b823bad670e",
+  "status": "FAILED",
+  "stage": "analyse",
+  "started_at": "2026-11-30T09:16:19.274805+00:00",
+  "offline": false,
+  "run_folder": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\07d36171b81b43989fa01b823bad670e",
+  "approved_report": null,
+  "draft_report": "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\output\\runs\\07d36171b81b43989fa01b823bad670e\\draft_commentary.md",
+  "errors": [
+    {
+      "stage": "analyse",
+      "type": "PermissionError",
+      "message": "[WinError 5] Access is denied: 'C:\\\\Users\\\\jaspe\\\\OneDrive\\\\Documents\\\\2_Data Science\\\\99_Blogdown\\\\Sandbox\\\\2026-XX-XX-agentic-workflow\\\\output\\\\final_status.json.y5gv_d4b.tmp' -> 'C:\\\\Users\\\\jaspe\\\\OneDrive\\\\Documents\\\\2_Data Science\\\\99_Blogdown\\\\Sandbox\\\\2026-XX-XX-agentic-workflow\\\\output\\\\final_status.json'"
+    }
+  ],
+  "stage_log": [
+    {
+      "stage": "preflight",
+      "at": "2026-11-30T09:16:19.274805+00:00"
+    },
+    {
+      "stage": "extract",
+      "at": "2026-11-30T09:16:20.477801+00:00"
+    },
+    {
+      "stage": "analyse",
+      "at": "2026-11-30T09:16:20.638081+00:00"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "notebook_sha256": {
+      "00_setup.ipynb": "a559db4e5895dac51c6d521c446d7ecd6305bc17a1b6922f548453b065002716",
+      "01_data_extraction.ipynb": "a628cd320f24e52a8a230f71e2c42139412de849b3cd6bdb51c6c3e3f83736f4",
+      "02_validation_analysis.ipynb": "dac7e97276bca6e722ac4306c11d7a259f45587361e7b2d89e6d9389a9e1eea4",
+      "03_worker_harness.ipynb": "648133caf814b85b1c00bb5496ec640412ae290b214e870f37dabe3757c16460",
+      "04_external_research.ipynb": "5460b672dfbafc5609b6c0868c5ce436629ce736681a2e1a7019f2067192273b",
+      "04a_medishield_utilisation.ipynb": "2646f5a05ef1d8b19e2e95a1eca26eeb87ec40a2198e9c09d3b6c6a3caa793f2",
+      "05_evaluator.ipynb": "425194eafa87416874e709156f431e88450843da7e2c94796883948544116322"
+    }
+  },
+  "source_manifest": {
+    "signature": "3e1d2acbbf7491b09cbf330ac0719d960b2f0c8b7a02ddde641eab8fb73a7fac",
+    "sources": {
+      "data\\raw\\2023_AIA.xlsx": "b5f665d878ab1214d491a5d92e0870d444ef80d7e256df18f24bbaa28fea1c19",
+      "data\\raw\\2023_GE.xlsx": "c6a48a735888323cd12ad77fecb43afba32ac558f739064fe219e0882eece9f7",
+      "data\\raw\\2023_HSBC.xlsx": "97e7035b223f7afee028193cdfd02d7fafb426706500348ec496f3a283bf1c3b",
+      "data\\raw\\2023_Income.xlsx": "21ad4dfdf9fb9decd2fb376eceafdb65464de926176ecdadf00e2a051ce60c7d",
+      "data\\raw\\2023_PACS.xlsx": "79e02906d9d4eb76c3696154b38624a0b28ee49a6ec3312c546ccf492b256ad8",
+      "data\\raw\\2023_RHI.xlsx": "3758dd2bf425c509590bdb30126e51c8d87e2e48cff4bdb37949154cbb10d469",
+      "data\\raw\\2023_Singlife.xlsx": "bbbf3e718f93e838a013d4901fbc022b1df452a8c00734e9792427ae63019af8",
+      "data\\raw\\2024_AIA.xlsx": "bf4b076ec847d606bc1122fe1ebf5c35da1e2185e2750412ebb90f879a199887",
+      "data\\raw\\2024_GE.xlsx": "16e5fd09bb39b601b251c763bd1998e2faa696e9affa272ff62564d70ff96abb",
+      "data\\raw\\2024_HSBC.xlsx": "08498a329ccfaaaabf78f05c76e6774198d9c0a978f23e53336100974e29f3fc",
+      "data\\raw\\2024_Income.xlsx": "6c625f165a9ee8e21c62e9898cc755f22af6d466413f1ae9dcb6ce4bb83e637c",
+      "data\\raw\\2024_PACS.xlsx": "ece9a3c6f9d0a71e8a3c5799cdc6496e251d46500a901307a053d5b5253d56e3",
+      "data\\raw\\2024_RHI.xlsx": "85143fb294976dcdd9bd34983f2fbf411aa801842be8bf8f4e261196ab25a13d",
+      "data\\raw\\2024_Singlife.xlsx": "66b6c4f3abc4da131167e886285d8ab21e4c44afb0a4a140ee765e34152cdfb3",
+      "data\\raw\\2025_AIA.xlsx": "130b4c73d3166ab0cfabc9d6712748329d04dae7c7d5902d0497d5f031b54629",
+      "data\\raw\\2025_GE.xlsx": "3348e69aab4ae1c872aee27462469363687db38fc8fdc05d27fcbad322eb48bc",
+      "data\\raw\\2025_HSBC.xlsx": "820ee8cab505880655908f2f4d1057a847a56b72cdc3fec6192a1212ada22249",
+      "data\\raw\\2025_Income.xlsx": "49eab3a2bc71c7d3ed07681448ad9d74075f198d142eae9e479407e67b6e4e22",
+      "data\\raw\\2025_PACS.xlsx": "1f0767e7b1c871508dc768ae5f0f489096122ee1f404e711b6ba43415887940b",
+      "data\\raw\\2025_RHI.xlsx": "b3fbf99c3d1d086f8fbc1cf79a736fecaf037473e155687f7befbd17f17f0770",
+      "data\\raw\\2025_Singlife.xlsx": "b3f83cadd675fc1bfff6889ac9aaf3f7a0a7f4e45fe08b62583d99e2419d155c"
+    },
+    "extractor_sha256": "474d22f829675b25e181bf2f649e3810389cfd3554efa9ad3b1ce796ed5a259a",
+    "consolidated_sha256": "ae53cc91b1a0cfa7a821c4c3d9a6a653226e057738ef76e4f3e1fb48d2cdc6f0",
+    "created_at": "2026-11-30T09:10:32.180500+00:00",
+    "mode": "verified_unchanged_sources"
+  },
+  "completed_at": "2026-11-30T09:16:20.640175+00:00"
+}

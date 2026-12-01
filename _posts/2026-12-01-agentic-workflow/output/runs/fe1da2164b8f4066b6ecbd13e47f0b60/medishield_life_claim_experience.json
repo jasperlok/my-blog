@@ -1,0 +1,60 @@
+{
+  "records": [
+    {
+      "year": 2023,
+      "claim_count": 840189.0,
+      "claim_amount_sgd_m": 1393.7,
+      "resident_population": 4149253.0,
+      "permanent_resident_population": 538595.0,
+      "lives_covered_proxy": 4149253.0,
+      "population_denominator_note": "Resident population is used as the lives-covered proxy because it includes Singapore citizens and permanent residents.",
+      "claim_frequency": 0.20249162921615046,
+      "claim_severity_sgd": 1658.7934381430846,
+      "claim_inflation_sgd_per_life": 335.8917858226529
+    },
+    {
+      "year": 2024,
+      "claim_count": 1022844.0,
+      "claim_amount_sgd_m": 1576.1,
+      "resident_population": 4180868.0,
+      "permanent_resident_population": 544931.0,
+      "lives_covered_proxy": 4180868.0,
+      "population_denominator_note": "Resident population is used as the lives-covered proxy because it includes Singapore citizens and permanent residents.",
+      "claim_frequency": 0.24464871887847212,
+      "claim_severity_sgd": 1540.8996875378846,
+      "claim_inflation_sgd_per_life": 376.97913447638143
+    },
+    {
+      "year": 2025,
+      "claim_count": 1375193.0,
+      "claim_amount_sgd_m": 1668.2,
+      "resident_population": 4204515.0,
+      "permanent_resident_population": 543832.0,
+      "lives_covered_proxy": 4204515.0,
+      "population_denominator_note": "Resident population is used as the lives-covered proxy because it includes Singapore citizens and permanent residents.",
+      "claim_frequency": 0.32707529881567793,
+      "claim_severity_sgd": 1213.0660932683631,
+      "claim_inflation_sgd_per_life": 396.76395493891687
+    }
+  ],
+  "changes": {
+    "2024_vs_2023": {
+      "claim_count_pct": 21.739751413074913,
+      "claim_amount_pct": 13.087465021166667,
+      "claim_frequency_pct": 20.819176489177682,
+      "claim_severity_pct": -7.107198997433617,
+      "claim_inflation_pct": 12.232317189031306
+    },
+    "2025_vs_2024": {
+      "claim_count_pct": 34.447970560515586,
+      "claim_amount_pct": 5.843537846583358,
+      "claim_frequency_pct": 33.691809348141646,
+      "claim_severity_pct": -21.275466334434,
+      "claim_inflation_pct": 5.248253458382068
+    }
+  },
+  "source_files": [
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\claims_for_healthcare_insurance.xlsx",
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M810001_population.xlsx"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "decision": "READY",
+  "summary": "Senior-management ready.",
+  "blocking_issues": [],
+  "non_blocking_improvements": [],
+  "numeric_qa": {
+    "status": "PASS",
+    "flags": [],
+    "numeric_token_count": 52
+  },
+  "external_research_review": {
+    "research_available": true,
+    "selected_count": 5
+  },
+  "model_config": {
+    "model_role": "evaluator",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "worker_model": "Qwen/Qwen2.5-3B-Instruct"
+  }
+}

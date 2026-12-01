@@ -1,0 +1,633 @@
+{
+  "status": "PASS",
+  "issues": [],
+  "coverage": [
+    {
+      "Company": "Income",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Great Eastern",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Prudential",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Singlife",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "AIA",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    }
+  ],
+  "duplicate_count": 0,
+  "unavailable_formula_values": 0,
+  "warnings": [
+    "Financial units are assumed SGD, converted to millions; raw source unit confirmation remains outstanding."
+  ],
+  "large_movements": [
+    {
+      "Company": "AIA",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2023-2024",
+      "Prior": 12.66705,
+      "Current": 7.172962999999999,
+      "YoY Change": -0.43373058446915425,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "AIA",
+      "Metric": "operating_results",
+      "Period": "2023-2024",
+      "Prior": 13.687242,
+      "Current": 9.015381999999999,
+      "YoY Change": -0.3413295388508511,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "AIA",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2024-2025",
+      "Prior": 7.172962999999999,
+      "Current": -13.448684,
+      "YoY Change": -2.8749133377657183,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "AIA",
+      "Metric": "operating_results",
+      "Period": "2024-2025",
+      "Prior": 9.015381999999999,
+      "Current": -10.479588,
+      "YoY Change": -2.162411975443747,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "premiums_earned",
+      "Period": "2023-2024",
+      "Prior": 447.832675,
+      "Current": 567.56444,
+      "YoY Change": 0.2673582605378225,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "claims_registered",
+      "Period": "2023-2024",
+      "Prior": 204446.0,
+      "Current": 246875.0,
+      "YoY Change": 0.20753157312933487,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "management_expenses",
+      "Period": "2023-2024",
+      "Prior": 33.975643999999996,
+      "Current": 48.980456,
+      "YoY Change": 0.441634366077064,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2023-2024",
+      "Prior": -44.872302,
+      "Current": 4.812537,
+      "YoY Change": 1.1072496124669513,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "operating_results",
+      "Period": "2023-2024",
+      "Prior": -27.404443999999998,
+      "Current": 27.355565,
+      "YoY Change": 1.998216384174771,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "loss_ratio",
+      "Period": "2023-2024",
+      "Prior": 0.8698054223042122,
+      "Current": 0.7787314406096336,
+      "Change PP": -9.10739816945786,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "combined_ratio",
+      "Period": "2023-2024",
+      "Prior": 1.1001988119781567,
+      "Current": 0.9915207214179944,
+      "Change PP": -10.867809056016231,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "underwriting_margin",
+      "Period": "2023-2024",
+      "Prior": -0.10019881197815679,
+      "Current": 0.008479278582005596,
+      "Change PP": 10.86780905601624,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "operating_margin",
+      "Period": "2023-2024",
+      "Prior": -0.0611934892870423,
+      "Current": 0.04819816583294048,
+      "Change PP": 10.939165511998278,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "claims_registered",
+      "Period": "2024-2025",
+      "Prior": 246875.0,
+      "Current": 296537.0,
+      "YoY Change": 0.20116253164556963,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Great Eastern",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2024-2025",
+      "Prior": 4.812537,
+      "Current": 8.398106,
+      "YoY Change": 0.7450475705433539,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "net_claims_incurred",
+      "Period": "2023-2024",
+      "Prior": 431.54326799999996,
+      "Current": 524.9411309999999,
+      "YoY Change": 0.21642757499811116,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "claim_inflation",
+      "Period": "2023-2024",
+      "Prior": 0.0005989571944687719,
+      "Current": 0.0007336036991747779,
+      "YoY Change": 0.22480154834007265,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2023-2024",
+      "Prior": 16.096389,
+      "Current": -49.463915,
+      "YoY Change": -4.072982083124359,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "operating_results",
+      "Period": "2023-2024",
+      "Prior": 50.566441999999995,
+      "Current": -6.066879,
+      "YoY Change": -1.119978364307301,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "loss_ratio",
+      "Period": "2023-2024",
+      "Prior": 0.8202170534401232,
+      "Current": 0.9385480120688925,
+      "Change PP": 11.833095862876931,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "combined_ratio",
+      "Period": "2023-2024",
+      "Prior": 0.9694062363252854,
+      "Current": 1.0884370767517446,
+      "Change PP": 11.903084042645917,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "underwriting_margin",
+      "Period": "2023-2024",
+      "Prior": 0.030593763674714565,
+      "Current": -0.08843707675174471,
+      "Change PP": -11.90308404264593,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "operating_margin",
+      "Period": "2023-2024",
+      "Prior": 0.09610961666117543,
+      "Current": -0.010847039579591471,
+      "Change PP": -10.69566562407669,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "premiums_earned",
+      "Period": "2024-2025",
+      "Prior": 559.311963,
+      "Current": 691.9186149999999,
+      "YoY Change": 0.23708888915719462,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "claims_registered",
+      "Period": "2024-2025",
+      "Prior": 369171.0,
+      "Current": 475534.0,
+      "YoY Change": 0.28811309664085205,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "claims_frequency",
+      "Period": "2024-2025",
+      "Prior": 0.5159153955266118,
+      "Current": 0.6702372512512315,
+      "YoY Change": 0.29912240856293554,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2024-2025",
+      "Prior": -49.463915,
+      "Current": 18.8249,
+      "YoY Change": 1.3805784479453356,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "operating_results",
+      "Period": "2024-2025",
+      "Prior": -6.066879,
+      "Current": 101.995246,
+      "YoY Change": 17.81181477329612,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Income",
+      "Metric": "loss_ratio",
+      "Period": "2024-2025",
+      "Prior": 0.9385480120688925,
+      "Current": 0.8316326350028899,
+      "Change PP": -10.691537706600263,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "combined_ratio",
+      "Period": "2024-2025",
+      "Prior": 1.0884370767517446,
+      "Current": 0.972793187534057,
+      "Change PP": -11.564388921768764,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "underwriting_margin",
+      "Period": "2024-2025",
+      "Prior": -0.08843707675174471,
+      "Current": 0.02720681246594298,
+      "Change PP": 11.564388921768769,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Income",
+      "Metric": "operating_margin",
+      "Period": "2024-2025",
+      "Prior": -0.010847039579591471,
+      "Current": 0.1474093105588726,
+      "Change PP": 15.825635013846407,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "claims_registered",
+      "Period": "2023-2024",
+      "Prior": 391068.0,
+      "Current": 478415.0,
+      "YoY Change": 0.2233550175417063,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2023-2024",
+      "Prior": 11.390666,
+      "Current": 25.297684999999998,
+      "YoY Change": 1.220913597150509,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "operating_results",
+      "Period": "2023-2024",
+      "Prior": 15.276437,
+      "Current": 31.85755,
+      "YoY Change": 1.0854044696417104,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "total_expenses",
+      "Period": "2024-2025",
+      "Prior": 120.332653,
+      "Current": 149.94756,
+      "YoY Change": 0.2461086518220455,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "management_expenses",
+      "Period": "2024-2025",
+      "Prior": 30.940624,
+      "Current": 40.709565999999995,
+      "YoY Change": 0.31573189991255496,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "total_distribution_expenses_income",
+      "Period": "2024-2025",
+      "Prior": 89.392029,
+      "Current": 109.237994,
+      "YoY Change": 0.22201045464579408,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Prudential",
+      "Metric": "operating_results",
+      "Period": "2024-2025",
+      "Prior": 31.85755,
+      "Current": 47.538059999999994,
+      "YoY Change": 0.4922070278474018,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "net_claims_incurred",
+      "Period": "2023-2024",
+      "Prior": 169.349764,
+      "Current": 216.72900099999998,
+      "YoY Change": 0.27977149705387244,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "claims_registered",
+      "Period": "2023-2024",
+      "Prior": 71039.0,
+      "Current": 88024.0,
+      "YoY Change": 0.2390940187784175,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2023-2024",
+      "Prior": -26.213967,
+      "Current": -59.668439,
+      "YoY Change": -1.276207908555008,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "operating_results",
+      "Period": "2023-2024",
+      "Prior": -22.100517,
+      "Current": -56.244712,
+      "YoY Change": -1.5449500570507013,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "loss_ratio",
+      "Period": "2023-2024",
+      "Prior": 0.833484682255239,
+      "Current": 0.9989090809854441,
+      "Change PP": 16.54243987302051,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "combined_ratio",
+      "Period": "2023-2024",
+      "Prior": 1.129016654287421,
+      "Current": 1.2750132436836454,
+      "Change PP": 14.59965893962245,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "underwriting_margin",
+      "Period": "2023-2024",
+      "Prior": -0.12901665428742093,
+      "Current": -0.27501324368364544,
+      "Change PP": -14.59965893962245,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "operating_margin",
+      "Period": "2023-2024",
+      "Prior": -0.10877158582530713,
+      "Current": -0.2592332051316519,
+      "Change PP": -15.046161930634474,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "premiums_earned",
+      "Period": "2024-2025",
+      "Prior": 216.965693,
+      "Current": 267.7602,
+      "YoY Change": 0.234113081647429,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "total_expenses",
+      "Period": "2024-2025",
+      "Prior": 59.905131,
+      "Current": 78.641318,
+      "YoY Change": 0.312764310623075,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "claims_registered",
+      "Period": "2024-2025",
+      "Prior": 88024.0,
+      "Current": 110347.0,
+      "YoY Change": 0.2536012905571208,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "claims_frequency",
+      "Period": "2024-2025",
+      "Prior": 0.30588423353453636,
+      "Current": 0.3697261907952931,
+      "YoY Change": 0.2087128078588875,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "claim_severity",
+      "Period": "2024-2025",
+      "Prior": 0.002462158059165682,
+      "Current": 0.0018509164816442676,
+      "YoY Change": -0.24825440237112045,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "total_distribution_expenses_income",
+      "Period": "2024-2025",
+      "Prior": 29.364403,
+      "Current": 45.012629,
+      "YoY Change": 0.5328978082748693,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "underwriting_gain_loss",
+      "Period": "2024-2025",
+      "Prior": -59.668439,
+      "Current": -15.124198999999999,
+      "YoY Change": 0.7465293335392937,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "operating_results",
+      "Period": "2024-2025",
+      "Prior": -56.244712,
+      "Current": -13.074489,
+      "YoY Change": 0.7675427869556875,
+      "Change Unit": "fraction",
+      "Reason": "LARGE_YOY_MOVEMENT"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "loss_ratio",
+      "Period": "2024-2025",
+      "Prior": 0.9989090809854441,
+      "Current": 0.762783569029303,
+      "Change PP": -23.612551195614106,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "combined_ratio",
+      "Period": "2024-2025",
+      "Prior": 1.2750132436836454,
+      "Current": 1.0564841189990148,
+      "Change PP": -21.85291246846306,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "underwriting_margin",
+      "Period": "2024-2025",
+      "Prior": -0.27501324368364544,
+      "Current": -0.05648411899901479,
+      "Change PP": 21.852912468463064,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    },
+    {
+      "Company": "Singlife",
+      "Metric": "operating_margin",
+      "Period": "2024-2025",
+      "Prior": -0.2592332051316519,
+      "Current": -0.048829097827085576,
+      "Change PP": 21.040410730456628,
+      "Change Unit": "percentage_points",
+      "Reason": "MATERIAL_MARGIN_CHANGE"
+    }
+  ]
+}

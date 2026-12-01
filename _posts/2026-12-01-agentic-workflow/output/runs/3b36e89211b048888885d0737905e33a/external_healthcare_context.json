@@ -1,0 +1,88 @@
+{
+  "acute_beds": {
+    "2023": 12025.0,
+    "2024": 12620.0,
+    "2025": 12767.0
+  },
+  "acute_admissions": {
+    "2023": 620169.0,
+    "2024": 644945.0,
+    "2025": 658221.0
+  },
+  "non_public_admissions": {
+    "2023": 115379.0,
+    "2024": 118356.0,
+    "2025": 109704.0
+  },
+  "bed_occupancy_rate": {
+    "2023": 0.8924860273287682,
+    "2024": 0.8483798017461216,
+    "2025": 0.8430131979026427
+  },
+  "occupancy_method": "Unweighted mean of annual hospital means; fixed complete panel, not a national bed-weighted rate",
+  "occupancy_hospitals": [
+    "AH",
+    "CGH",
+    "KTPH",
+    "NTFGH",
+    "NUH(A)",
+    "SGH",
+    "SKH",
+    "TTSH"
+  ],
+  "occupancy_excluded": [
+    "WH"
+  ],
+  "occupancy_coverage": {
+    "AH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "CGH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "KTPH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "NTFGH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "NUH(A)": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "SGH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "SKH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "TTSH": {
+      "2023": 365,
+      "2024": 366,
+      "2025": 365
+    },
+    "WH": {
+      "2023": 0,
+      "2024": 192,
+      "2025": 365
+    }
+  },
+  "source_files": [
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M870301_Beds In Inpatient Facilities.xlsx",
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M870311_Hospital Admission.xlsx",
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\Bed Occupancy Rate_week32Y2026.xlsx"
+  ]
+}

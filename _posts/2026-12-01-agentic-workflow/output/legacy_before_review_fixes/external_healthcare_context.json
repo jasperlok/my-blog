@@ -1,0 +1,33 @@
+{
+  "acute_beds": {
+    "2023": 12025.0,
+    "2024": 12620.0,
+    "2025": 12767.0
+  },
+  "acute_admissions": {
+    "2023": 620169.0,
+    "2024": 644945.0,
+    "2025": 658221.0
+  },
+  "non_public_admissions": {
+    "2023": 115379.0,
+    "2024": 118356.0,
+    "2025": 109704.0
+  },
+  "bed_occupancy_rate": {
+    "2023": 0.8924860273287682,
+    "2024": 0.8368410098374202,
+    "2025": 0.83530317743553
+  },
+  "changes_2025_vs_2024": {
+    "acute_beds_pct": 1.164817749603797,
+    "acute_admissions_pct": 2.0584701021017393,
+    "non_public_admissions_pct": -7.31014904187367,
+    "bed_occupancy_pp": -0.15378324018902045
+  },
+  "source_files": [
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\3_Other data\\M870301_Beds In Inpatient Facilities.xlsx",
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\3_Other data\\M870311_Hospital Admission.xlsx",
+    "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\3_Other data\\Bed Occupancy Rate_week32Y2026.xlsx"
+  ]
+}

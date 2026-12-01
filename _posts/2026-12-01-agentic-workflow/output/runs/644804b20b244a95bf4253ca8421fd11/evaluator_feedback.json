@@ -1,0 +1,34 @@
+{
+  "decision": "NOT_READY",
+  "blocking_issues": [
+    {
+      "category": "external_research",
+      "issue": "External research not run"
+    },
+    {
+      "category": "utilisation",
+      "issue": "Utilisation interpretation has no clean semantic review"
+    }
+  ],
+  "numeric_qa": {
+    "status": "PASS",
+    "flags": [],
+    "method": "Recompute claims and compare exact rendering, including company names, units and directions"
+  },
+  "external_research_review": {
+    "issues": [
+      "External research not run"
+    ],
+    "selected_count": 0
+  },
+  "utilisation_review": {
+    "issues": [
+      "Utilisation interpretation has no clean semantic review"
+    ]
+  },
+  "execution": "deterministic checks; semantic evidence reviews are separately audited LLM calls",
+  "limitations": [
+    "LLM review is not independent human review",
+    "Financial units are assumed SGD, converted to millions; raw source unit confirmation remains outstanding."
+  ]
+}

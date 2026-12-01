@@ -1,0 +1,28 @@
+{
+  "decision": "NOT_READY",
+  "blocking_issues": [
+    {
+      "category": "external_research",
+      "issue": "Research coverage is incomplete or failed; resolve errors/deferred movements before approval."
+    }
+  ],
+  "numeric_qa": {
+    "status": "PASS",
+    "flags": [],
+    "method": "Recompute claims and compare exact rendering, including company names, units and directions"
+  },
+  "external_research_review": {
+    "issues": [
+      "Research coverage is incomplete or failed; resolve errors/deferred movements before approval."
+    ],
+    "selected_count": 0
+  },
+  "utilisation_review": {
+    "issues": []
+  },
+  "execution": "deterministic checks; semantic evidence reviews are separately audited LLM calls",
+  "limitations": [
+    "LLM review is not independent human review",
+    "Financial units are assumed SGD, converted to millions; raw source unit confirmation remains outstanding."
+  ]
+}

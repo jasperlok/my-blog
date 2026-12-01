@@ -1,0 +1,24 @@
+{
+  "synthetic_fixture": true,
+  "model": "qwen2.5:7b",
+  "audit": [
+    {
+      "model": "qwen2.5:7b",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Read the supplied synthetic source. Return JSON only with fields evidence_strength (Strong, Moderate, Weak), quote (exact supporting passage), explanation (conditional), and causation_proven (boolean). Strong requires an explicit link to the result. Do not invent facts."
+        },
+        {
+          "role": "user",
+          "content": "{\"source\": \"Example Insurer announced health premium repricing during 2025. No statement attributed its loss ratio improvement to that repricing.\"}"
+        }
+      ],
+      "response": "{\n  \"evidence_strength\": \"Weak\",\n  \"quote\": \"No statement attributed its loss ratio improvement to that repricing.\",\n  \"explanation\": \"The source does not provide a direct link between the health premium repricing and any observed changes in the loss ratio. Without explicit attribution, we cannot establish causation.\",\n  \"causation_proven\": false\n}",
+      "usage": {
+        "input_tokens": 97,
+        "output_tokens": 78
+      }
+    }
+  ]
+}

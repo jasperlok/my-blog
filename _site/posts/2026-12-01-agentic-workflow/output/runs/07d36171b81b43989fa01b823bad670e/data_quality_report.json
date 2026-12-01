@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "issues": [],
+  "coverage": [
+    {
+      "Company": "Income",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Great Eastern",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Prudential",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "Singlife",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    },
+    {
+      "Company": "AIA",
+      "2023": true,
+      "2024": true,
+      "2025": true
+    }
+  ],
+  "duplicate_count": 0,
+  "unavailable_formula_values": 0,
+  "warnings": [
+    "Financial units are assumed SGD, converted to millions; raw source unit confirmation remains outstanding."
+  ],
+  "large_movements": []
+}

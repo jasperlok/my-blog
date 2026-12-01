@@ -1,0 +1,22 @@
+{
+  "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M870301_Beds In Inpatient Facilities.xlsx": {
+    "sha256": "64aa4730b542dda35b70ed1f6f930649fcf20a1be409dfc913c5a122876adc7a",
+    "mode": "saved_workbook"
+  },
+  "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M870311_Hospital Admission.xlsx": {
+    "sha256": "659bf4f1f4d4eb8456bdf1675162ffa18baebab89a079d4bef5c1c9d77dedf7f",
+    "mode": "saved_workbook"
+  },
+  "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\Bed Occupancy Rate_week32Y2026.xlsx": {
+    "sha256": "addcfe24d1055b79806906df431f3ad60685985f4b359792bd0badf1be174613",
+    "mode": "saved_workbook"
+  },
+  "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\claims_for_healthcare_insurance.xlsx": {
+    "sha256": "5d5ab0a3d41284570e24f050fd89aae41c4cd0d6451d62ba3475871157a686a9",
+    "mode": "saved_workbook"
+  },
+  "C:\\Users\\jaspe\\OneDrive\\Documents\\2_Data Science\\99_Blogdown\\Sandbox\\2026-XX-XX-agentic-workflow\\data\\context\\M810001_population.xlsx": {
+    "sha256": "999a13dae08b04da66618fba7e7aebb9d66b9aa457af354f717b7f0b36f7768b",
+    "mode": "saved_workbook"
+  }
+}

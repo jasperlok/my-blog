@@ -1,0 +1,4322 @@
+[
+  {
+    "claim_id": "C001",
+    "company": "AIA",
+    "period": "2023-2024",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 7.172962999999999,
+    "comparison_value": 12.66705,
+    "calculated_change": -0.43373058446915425,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 804.883971,
+        "current": 873.2412529999999,
+        "unit": "SGD m",
+        "change_fraction": 0.08492811940964835
+      },
+      "net_claims_incurred": {
+        "prior": 653.335458,
+        "current": 714.017507,
+        "unit": "SGD m",
+        "change_fraction": 0.09288038519409428
+      },
+      "total_expenses": {
+        "prior": 138.881463,
+        "current": 152.050783,
+        "unit": "SGD m",
+        "change_fraction": 0.09482417390721179
+      },
+      "underwriting_gain_loss": {
+        "prior": 12.66705,
+        "current": 7.172962999999999,
+        "unit": "SGD m",
+        "change_fraction": -0.43373058446915425
+      },
+      "claims_registered": {
+        "prior": 124611.0,
+        "current": 134928.0,
+        "unit": "count",
+        "change_fraction": 0.08279365385078363
+      },
+      "lives_covered": {
+        "prior": 799062.0,
+        "current": 817143.0,
+        "unit": "count",
+        "change_fraction": 0.022627781073308453
+      },
+      "claims_frequency": {
+        "prior": 0.15594659738543443,
+        "current": 0.16512164945425709,
+        "unit": "%",
+        "change_fraction": 0.058834576852906814
+      },
+      "claim_severity": {
+        "prior": 0.005242999879625394,
+        "current": 0.005291840885509309,
+        "unit": "SGD per claim",
+        "change_fraction": 0.009315469579489005
+      },
+      "claim_inflation": {
+        "prior": 0.0008176279913198225,
+        "current": 0.0008737974956647735,
+        "unit": "SGD per life",
+        "change_fraction": 0.06869811814329117
+      },
+      "loss_ratio": {
+        "prior": 0.8117138389379107,
+        "current": 0.8176635088493696,
+        "unit": "%",
+        "change_fraction": 0.007329762813017586
+      },
+      "underwriting_margin": {
+        "prior": 0.015737734203182436,
+        "current": 0.008214182478619114,
+        "unit": "%",
+        "change_fraction": -0.478058126248055
+      }
+    }
+  },
+  {
+    "claim_id": "C002",
+    "company": "AIA",
+    "period": "2023-2024",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 9.015381999999999,
+    "comparison_value": 13.687242,
+    "calculated_change": -0.3413295388508511,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 804.883971,
+        "current": 873.2412529999999,
+        "unit": "SGD m",
+        "change_fraction": 0.08492811940964835
+      },
+      "net_claims_incurred": {
+        "prior": 653.335458,
+        "current": 714.017507,
+        "unit": "SGD m",
+        "change_fraction": 0.09288038519409428
+      },
+      "total_expenses": {
+        "prior": 138.881463,
+        "current": 152.050783,
+        "unit": "SGD m",
+        "change_fraction": 0.09482417390721179
+      },
+      "underwriting_gain_loss": {
+        "prior": 12.66705,
+        "current": 7.172962999999999,
+        "unit": "SGD m",
+        "change_fraction": -0.43373058446915425
+      },
+      "claims_registered": {
+        "prior": 124611.0,
+        "current": 134928.0,
+        "unit": "count",
+        "change_fraction": 0.08279365385078363
+      },
+      "lives_covered": {
+        "prior": 799062.0,
+        "current": 817143.0,
+        "unit": "count",
+        "change_fraction": 0.022627781073308453
+      },
+      "claims_frequency": {
+        "prior": 0.15594659738543443,
+        "current": 0.16512164945425709,
+        "unit": "%",
+        "change_fraction": 0.058834576852906814
+      },
+      "claim_severity": {
+        "prior": 0.005242999879625394,
+        "current": 0.005291840885509309,
+        "unit": "SGD per claim",
+        "change_fraction": 0.009315469579489005
+      },
+      "claim_inflation": {
+        "prior": 0.0008176279913198225,
+        "current": 0.0008737974956647735,
+        "unit": "SGD per life",
+        "change_fraction": 0.06869811814329117
+      },
+      "loss_ratio": {
+        "prior": 0.8117138389379107,
+        "current": 0.8176635088493696,
+        "unit": "%",
+        "change_fraction": 0.007329762813017586
+      },
+      "underwriting_margin": {
+        "prior": 0.015737734203182436,
+        "current": 0.008214182478619114,
+        "unit": "%",
+        "change_fraction": -0.478058126248055
+      }
+    }
+  },
+  {
+    "claim_id": "C003",
+    "company": "AIA",
+    "period": "2024-2025",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -13.448684,
+    "comparison_value": 7.172962999999999,
+    "calculated_change": -2.8749133377657183,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 873.2412529999999,
+        "current": 961.331908,
+        "unit": "SGD m",
+        "change_fraction": 0.10087779831445971
+      },
+      "net_claims_incurred": {
+        "prior": 714.017507,
+        "current": 813.0815829999999,
+        "unit": "SGD m",
+        "change_fraction": 0.13874180258720167
+      },
+      "total_expenses": {
+        "prior": 152.050783,
+        "current": 161.699009,
+        "unit": "SGD m",
+        "change_fraction": 0.0634539711643576
+      },
+      "underwriting_gain_loss": {
+        "prior": 7.172962999999999,
+        "current": -13.448684,
+        "unit": "SGD m",
+        "change_fraction": -2.8749133377657183
+      },
+      "claims_registered": {
+        "prior": 134928.0,
+        "current": 145503.0,
+        "unit": "count",
+        "change_fraction": 0.07837513340448239
+      },
+      "lives_covered": {
+        "prior": 817143.0,
+        "current": 837560.0,
+        "unit": "count",
+        "change_fraction": 0.024985834792686224
+      },
+      "claims_frequency": {
+        "prior": 0.16512164945425709,
+        "current": 0.17372247958355222,
+        "unit": "%",
+        "change_fraction": 0.052087840435955574
+      },
+      "claim_severity": {
+        "prior": 0.005291840885509309,
+        "current": 0.005588074355855205,
+        "unit": "SGD per claim",
+        "change_fraction": 0.055979285234572025
+      },
+      "claim_inflation": {
+        "prior": 0.0008737974956647735,
+        "current": 0.0009707741331964276,
+        "unit": "SGD per life",
+        "change_fraction": 0.11098296574754496
+      },
+      "loss_ratio": {
+        "prior": 0.8176635088493696,
+        "current": 0.8457865345295497,
+        "unit": "%",
+        "change_fraction": 0.03439437540725685
+      },
+      "underwriting_margin": {
+        "prior": 0.008214182478619114,
+        "current": -0.013989636553289149,
+        "unit": "%",
+        "change_fraction": -2.703107593446225
+      }
+    }
+  },
+  {
+    "claim_id": "C004",
+    "company": "AIA",
+    "period": "2024-2025",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -10.479588,
+    "comparison_value": 9.015381999999999,
+    "calculated_change": -2.162411975443747,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 873.2412529999999,
+        "current": 961.331908,
+        "unit": "SGD m",
+        "change_fraction": 0.10087779831445971
+      },
+      "net_claims_incurred": {
+        "prior": 714.017507,
+        "current": 813.0815829999999,
+        "unit": "SGD m",
+        "change_fraction": 0.13874180258720167
+      },
+      "total_expenses": {
+        "prior": 152.050783,
+        "current": 161.699009,
+        "unit": "SGD m",
+        "change_fraction": 0.0634539711643576
+      },
+      "underwriting_gain_loss": {
+        "prior": 7.172962999999999,
+        "current": -13.448684,
+        "unit": "SGD m",
+        "change_fraction": -2.8749133377657183
+      },
+      "claims_registered": {
+        "prior": 134928.0,
+        "current": 145503.0,
+        "unit": "count",
+        "change_fraction": 0.07837513340448239
+      },
+      "lives_covered": {
+        "prior": 817143.0,
+        "current": 837560.0,
+        "unit": "count",
+        "change_fraction": 0.024985834792686224
+      },
+      "claims_frequency": {
+        "prior": 0.16512164945425709,
+        "current": 0.17372247958355222,
+        "unit": "%",
+        "change_fraction": 0.052087840435955574
+      },
+      "claim_severity": {
+        "prior": 0.005291840885509309,
+        "current": 0.005588074355855205,
+        "unit": "SGD per claim",
+        "change_fraction": 0.055979285234572025
+      },
+      "claim_inflation": {
+        "prior": 0.0008737974956647735,
+        "current": 0.0009707741331964276,
+        "unit": "SGD per life",
+        "change_fraction": 0.11098296574754496
+      },
+      "loss_ratio": {
+        "prior": 0.8176635088493696,
+        "current": 0.8457865345295497,
+        "unit": "%",
+        "change_fraction": 0.03439437540725685
+      },
+      "underwriting_margin": {
+        "prior": 0.008214182478619114,
+        "current": -0.013989636553289149,
+        "unit": "%",
+        "change_fraction": -2.703107593446225
+      }
+    }
+  },
+  {
+    "claim_id": "C005",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "premiums_earned",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 567.56444,
+    "comparison_value": 447.832675,
+    "calculated_change": 0.2673582605378225,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C006",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 246875.0,
+    "comparison_value": 204446.0,
+    "calculated_change": 0.20753157312933487,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C007",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "management_expenses",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 48.980456,
+    "comparison_value": 33.975643999999996,
+    "calculated_change": 0.441634366077064,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C008",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 4.812537,
+    "comparison_value": -44.872302,
+    "calculated_change": 1.1072496124669513,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C009",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 27.355565,
+    "comparison_value": -27.404443999999998,
+    "calculated_change": 1.998216384174771,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C010",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "loss_ratio",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.7787314406096336,
+    "comparison_value": 0.8698054223042122,
+    "calculated_change": -9.10739816945786,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C011",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "underwriting_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.008479278582005596,
+    "comparison_value": -0.10019881197815679,
+    "calculated_change": 10.86780905601624,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C012",
+    "company": "Great Eastern",
+    "period": "2023-2024",
+    "metric": "operating_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.04819816583294048,
+    "comparison_value": -0.0611934892870423,
+    "calculated_change": 10.939165511998278,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 447.832675,
+        "current": 567.56444,
+        "unit": "SGD m",
+        "change_fraction": 0.2673582605378225
+      },
+      "net_claims_incurred": {
+        "prior": 389.527289,
+        "current": 441.98027399999995,
+        "unit": "SGD m",
+        "change_fraction": 0.13465804959302852
+      },
+      "total_expenses": {
+        "prior": 103.17768799999999,
+        "current": 120.77162899999999,
+        "unit": "SGD m",
+        "change_fraction": 0.1705207912780523
+      },
+      "underwriting_gain_loss": {
+        "prior": -44.872302,
+        "current": 4.812537,
+        "unit": "SGD m",
+        "change_fraction": 1.1072496124669513
+      },
+      "claims_registered": {
+        "prior": 204446.0,
+        "current": 246875.0,
+        "unit": "count",
+        "change_fraction": 0.20753157312933487
+      },
+      "lives_covered": {
+        "prior": 909871.0,
+        "current": 919817.0,
+        "unit": "count",
+        "change_fraction": 0.010931219920186488
+      },
+      "claims_frequency": {
+        "prior": 0.22469778682912192,
+        "current": 0.26839577872555087,
+        "unit": "%",
+        "change_fraction": 0.1944745095761018
+      },
+      "claim_severity": {
+        "prior": 0.0019052820255715446,
+        "current": 0.0017902998440506327,
+        "unit": "SGD per claim",
+        "change_fraction": -0.060349166148470634
+      },
+      "claim_inflation": {
+        "prior": 0.00042811265443123254,
+        "current": 0.0004805089207962018,
+        "unit": "SGD per life",
+        "change_fraction": 0.12238896893758054
+      },
+      "loss_ratio": {
+        "prior": 0.8698054223042122,
+        "current": 0.7787314406096336,
+        "unit": "%",
+        "change_fraction": -0.10470615537589245
+      },
+      "underwriting_margin": {
+        "prior": -0.10019881197815679,
+        "current": 0.008479278582005596,
+        "unit": "%",
+        "change_fraction": 1.084624542093913
+      }
+    }
+  },
+  {
+    "claim_id": "C013",
+    "company": "Great Eastern",
+    "period": "2024-2025",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 296537.0,
+    "comparison_value": 246875.0,
+    "calculated_change": 0.20116253164556963,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 567.56444,
+        "current": 591.000098,
+        "unit": "SGD m",
+        "change_fraction": 0.04129162496508765
+      },
+      "net_claims_incurred": {
+        "prior": 441.98027399999995,
+        "current": 447.022135,
+        "unit": "SGD m",
+        "change_fraction": 0.011407434441293732
+      },
+      "total_expenses": {
+        "prior": 120.77162899999999,
+        "current": 135.579857,
+        "unit": "SGD m",
+        "change_fraction": 0.12261346578342514
+      },
+      "underwriting_gain_loss": {
+        "prior": 4.812537,
+        "current": 8.398106,
+        "unit": "SGD m",
+        "change_fraction": 0.7450475705433539
+      },
+      "claims_registered": {
+        "prior": 246875.0,
+        "current": 296537.0,
+        "unit": "count",
+        "change_fraction": 0.20116253164556963
+      },
+      "lives_covered": {
+        "prior": 919817.0,
+        "current": 924382.0,
+        "unit": "count",
+        "change_fraction": 0.004962943715978287
+      },
+      "claims_frequency": {
+        "prior": 0.26839577872555087,
+        "current": 0.3207948661916827,
+        "unit": "%",
+        "change_fraction": 0.19523066910717957
+      },
+      "claim_severity": {
+        "prior": 0.0017902998440506327,
+        "current": 0.0015074750705645502,
+        "unit": "SGD per claim",
+        "change_fraction": -0.157976204056511
+      },
+      "claim_inflation": {
+        "prior": 0.0004805089207962018,
+        "current": 0.0004835902635490522,
+        "unit": "SGD per life",
+        "change_fraction": 0.006412665029703559
+      },
+      "loss_ratio": {
+        "prior": 0.7787314406096336,
+        "current": 0.7563825057098383,
+        "unit": "%",
+        "change_fraction": -0.028699155747839475
+      },
+      "underwriting_margin": {
+        "prior": 0.008479278582005596,
+        "current": 0.014209990875500667,
+        "unit": "%",
+        "change_fraction": 0.6758490404663164
+      }
+    }
+  },
+  {
+    "claim_id": "C014",
+    "company": "Great Eastern",
+    "period": "2024-2025",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 8.398106,
+    "comparison_value": 4.812537,
+    "calculated_change": 0.7450475705433539,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 567.56444,
+        "current": 591.000098,
+        "unit": "SGD m",
+        "change_fraction": 0.04129162496508765
+      },
+      "net_claims_incurred": {
+        "prior": 441.98027399999995,
+        "current": 447.022135,
+        "unit": "SGD m",
+        "change_fraction": 0.011407434441293732
+      },
+      "total_expenses": {
+        "prior": 120.77162899999999,
+        "current": 135.579857,
+        "unit": "SGD m",
+        "change_fraction": 0.12261346578342514
+      },
+      "underwriting_gain_loss": {
+        "prior": 4.812537,
+        "current": 8.398106,
+        "unit": "SGD m",
+        "change_fraction": 0.7450475705433539
+      },
+      "claims_registered": {
+        "prior": 246875.0,
+        "current": 296537.0,
+        "unit": "count",
+        "change_fraction": 0.20116253164556963
+      },
+      "lives_covered": {
+        "prior": 919817.0,
+        "current": 924382.0,
+        "unit": "count",
+        "change_fraction": 0.004962943715978287
+      },
+      "claims_frequency": {
+        "prior": 0.26839577872555087,
+        "current": 0.3207948661916827,
+        "unit": "%",
+        "change_fraction": 0.19523066910717957
+      },
+      "claim_severity": {
+        "prior": 0.0017902998440506327,
+        "current": 0.0015074750705645502,
+        "unit": "SGD per claim",
+        "change_fraction": -0.157976204056511
+      },
+      "claim_inflation": {
+        "prior": 0.0004805089207962018,
+        "current": 0.0004835902635490522,
+        "unit": "SGD per life",
+        "change_fraction": 0.006412665029703559
+      },
+      "loss_ratio": {
+        "prior": 0.7787314406096336,
+        "current": 0.7563825057098383,
+        "unit": "%",
+        "change_fraction": -0.028699155747839475
+      },
+      "underwriting_margin": {
+        "prior": 0.008479278582005596,
+        "current": 0.014209990875500667,
+        "unit": "%",
+        "change_fraction": 0.6758490404663164
+      }
+    }
+  },
+  {
+    "claim_id": "C015",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "net_claims_incurred",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 524.9411309999999,
+    "comparison_value": 431.54326799999996,
+    "calculated_change": 0.21642757499811116,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C016",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "claim_inflation",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 0.0007336036991747779,
+    "comparison_value": 0.0005989571944687719,
+    "calculated_change": 0.22480154834007265,
+    "change_unit": "fraction",
+    "value_unit": "SGD per life",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C017",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -49.463915,
+    "comparison_value": 16.096389,
+    "calculated_change": -4.072982083124359,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C018",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -6.066879,
+    "comparison_value": 50.566441999999995,
+    "calculated_change": -1.119978364307301,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C019",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "loss_ratio",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.9385480120688925,
+    "comparison_value": 0.8202170534401232,
+    "calculated_change": 11.833095862876931,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C020",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "underwriting_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.08843707675174471,
+    "comparison_value": 0.030593763674714565,
+    "calculated_change": -11.90308404264593,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C021",
+    "company": "Income",
+    "period": "2023-2024",
+    "metric": "operating_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.010847039579591471,
+    "comparison_value": 0.09610961666117543,
+    "calculated_change": -10.69566562407669,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 526.133011,
+        "current": 559.311963,
+        "unit": "SGD m",
+        "change_fraction": 0.06306190888296112
+      },
+      "net_claims_incurred": {
+        "prior": 431.54326799999996,
+        "current": 524.9411309999999,
+        "unit": "SGD m",
+        "change_fraction": 0.21642757499811116
+      },
+      "total_expenses": {
+        "prior": 78.493354,
+        "current": 83.834747,
+        "unit": "SGD m",
+        "change_fraction": 0.06804898412163655
+      },
+      "underwriting_gain_loss": {
+        "prior": 16.096389,
+        "current": -49.463915,
+        "unit": "SGD m",
+        "change_fraction": -4.072982083124359
+      },
+      "claims_registered": {
+        "prior": 319597.0,
+        "current": 369171.0,
+        "unit": "count",
+        "change_fraction": 0.15511409681567725
+      },
+      "lives_covered": {
+        "prior": 720491.0,
+        "current": 715565.0,
+        "unit": "count",
+        "change_fraction": -0.006837004209629267
+      },
+      "claims_frequency": {
+        "prior": 0.443582223789055,
+        "current": 0.5159153955266118,
+        "unit": "%",
+        "change_fraction": 0.1630659838432903
+      },
+      "claim_severity": {
+        "prior": 0.0013502732128274043,
+        "current": 0.001421945740591758,
+        "unit": "SGD per claim",
+        "change_fraction": 0.053080018979473856
+      },
+      "claim_inflation": {
+        "prior": 0.0005989571944687719,
+        "current": 0.0007336036991747779,
+        "unit": "SGD per life",
+        "change_fraction": 0.22480154834007265
+      },
+      "loss_ratio": {
+        "prior": 0.8202170534401232,
+        "current": 0.9385480120688925,
+        "unit": "%",
+        "change_fraction": 0.14426785950434717
+      },
+      "underwriting_margin": {
+        "prior": 0.030593763674714565,
+        "current": -0.08843707675174471,
+        "unit": "%",
+        "change_fraction": -3.8906896742762336
+      }
+    }
+  },
+  {
+    "claim_id": "C022",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "premiums_earned",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 691.9186149999999,
+    "comparison_value": 559.311963,
+    "calculated_change": 0.23708888915719462,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C023",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 475534.0,
+    "comparison_value": 369171.0,
+    "calculated_change": 0.28811309664085205,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C024",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "claims_frequency",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 0.6702372512512315,
+    "comparison_value": 0.5159153955266118,
+    "calculated_change": 0.29912240856293554,
+    "change_unit": "fraction",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C025",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 18.8249,
+    "comparison_value": -49.463915,
+    "calculated_change": 1.3805784479453356,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C026",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 101.995246,
+    "comparison_value": -6.066879,
+    "calculated_change": 17.81181477329612,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C027",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "loss_ratio",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.8316326350028899,
+    "comparison_value": 0.9385480120688925,
+    "calculated_change": -10.691537706600263,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C028",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "underwriting_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.02720681246594298,
+    "comparison_value": -0.08843707675174471,
+    "calculated_change": 11.564388921768769,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C029",
+    "company": "Income",
+    "period": "2024-2025",
+    "metric": "operating_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.1474093105588726,
+    "comparison_value": -0.010847039579591471,
+    "calculated_change": 15.825635013846407,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 559.311963,
+        "current": 691.9186149999999,
+        "unit": "SGD m",
+        "change_fraction": 0.23708888915719462
+      },
+      "net_claims_incurred": {
+        "prior": 524.9411309999999,
+        "current": 575.422101,
+        "unit": "SGD m",
+        "change_fraction": 0.09616501169156828
+      },
+      "total_expenses": {
+        "prior": 83.834747,
+        "current": 97.671614,
+        "unit": "SGD m",
+        "change_fraction": 0.16504930825401087
+      },
+      "underwriting_gain_loss": {
+        "prior": -49.463915,
+        "current": 18.8249,
+        "unit": "SGD m",
+        "change_fraction": 1.3805784479453356
+      },
+      "claims_registered": {
+        "prior": 369171.0,
+        "current": 475534.0,
+        "unit": "count",
+        "change_fraction": 0.28811309664085205
+      },
+      "lives_covered": {
+        "prior": 715565.0,
+        "current": 709501.0,
+        "unit": "count",
+        "change_fraction": -0.008474422309643428
+      },
+      "claims_frequency": {
+        "prior": 0.5159153955266118,
+        "current": 0.6702372512512315,
+        "unit": "%",
+        "change_fraction": 0.29912240856293554
+      },
+      "claim_severity": {
+        "prior": 0.001421945740591758,
+        "current": 0.0012100545933624095,
+        "unit": "SGD per claim",
+        "change_fraction": -0.14901493156916648
+      },
+      "claim_inflation": {
+        "prior": 0.0007336036991747779,
+        "current": 0.000811023664519148,
+        "unit": "SGD per life",
+        "change_fraction": 0.10553377175095888
+      },
+      "loss_ratio": {
+        "prior": 0.9385480120688925,
+        "current": 0.8316326350028899,
+        "unit": "%",
+        "change_fraction": -0.11391572481233352
+      },
+      "underwriting_margin": {
+        "prior": -0.08843707675174471,
+        "current": 0.02720681246594298,
+        "unit": "%",
+        "change_fraction": 1.3076403411921487
+      }
+    }
+  },
+  {
+    "claim_id": "C030",
+    "company": "Prudential",
+    "period": "2023-2024",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 478415.0,
+    "comparison_value": 391068.0,
+    "calculated_change": 0.2233550175417063,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 606.608201,
+        "current": 694.8542199999999,
+        "unit": "SGD m",
+        "change_fraction": 0.14547449054352618
+      },
+      "net_claims_incurred": {
+        "prior": 482.740416,
+        "current": 549.223882,
+        "unit": "SGD m",
+        "change_fraction": 0.13772094441746519
+      },
+      "total_expenses": {
+        "prior": 112.47711899999999,
+        "current": 120.332653,
+        "unit": "SGD m",
+        "change_fraction": 0.0698411736523942
+      },
+      "underwriting_gain_loss": {
+        "prior": 11.390666,
+        "current": 25.297684999999998,
+        "unit": "SGD m",
+        "change_fraction": 1.220913597150509
+      },
+      "claims_registered": {
+        "prior": 391068.0,
+        "current": 478415.0,
+        "unit": "count",
+        "change_fraction": 0.2233550175417063
+      },
+      "lives_covered": {
+        "prior": 1169990.0,
+        "current": 1209135.0,
+        "unit": "count",
+        "change_fraction": 0.033457550919238625
+      },
+      "claims_frequency": {
+        "prior": 0.33424901067530494,
+        "current": 0.3956671504836102,
+        "unit": "%",
+        "change_fraction": 0.18374965324270726
+      },
+      "claim_severity": {
+        "prior": 0.0012344155389855472,
+        "current": 0.0011480072363951798,
+        "unit": "SGD per claim",
+        "change_fraction": -0.06999936395922103
+      },
+      "claim_inflation": {
+        "prior": 0.00041260217266814246,
+        "current": 0.0004542287519590451,
+        "unit": "SGD per life",
+        "change_fraction": 0.10088793042876935
+      },
+      "loss_ratio": {
+        "prior": 0.7958026535153948,
+        "current": 0.7904159839455246,
+        "unit": "%",
+        "change_fraction": -0.006768850978411587
+      },
+      "underwriting_margin": {
+        "prior": 0.018777632714530347,
+        "current": 0.03640718336574253,
+        "unit": "%",
+        "change_fraction": 0.9388590627598246
+      }
+    }
+  },
+  {
+    "claim_id": "C031",
+    "company": "Prudential",
+    "period": "2023-2024",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 25.297684999999998,
+    "comparison_value": 11.390666,
+    "calculated_change": 1.220913597150509,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 606.608201,
+        "current": 694.8542199999999,
+        "unit": "SGD m",
+        "change_fraction": 0.14547449054352618
+      },
+      "net_claims_incurred": {
+        "prior": 482.740416,
+        "current": 549.223882,
+        "unit": "SGD m",
+        "change_fraction": 0.13772094441746519
+      },
+      "total_expenses": {
+        "prior": 112.47711899999999,
+        "current": 120.332653,
+        "unit": "SGD m",
+        "change_fraction": 0.0698411736523942
+      },
+      "underwriting_gain_loss": {
+        "prior": 11.390666,
+        "current": 25.297684999999998,
+        "unit": "SGD m",
+        "change_fraction": 1.220913597150509
+      },
+      "claims_registered": {
+        "prior": 391068.0,
+        "current": 478415.0,
+        "unit": "count",
+        "change_fraction": 0.2233550175417063
+      },
+      "lives_covered": {
+        "prior": 1169990.0,
+        "current": 1209135.0,
+        "unit": "count",
+        "change_fraction": 0.033457550919238625
+      },
+      "claims_frequency": {
+        "prior": 0.33424901067530494,
+        "current": 0.3956671504836102,
+        "unit": "%",
+        "change_fraction": 0.18374965324270726
+      },
+      "claim_severity": {
+        "prior": 0.0012344155389855472,
+        "current": 0.0011480072363951798,
+        "unit": "SGD per claim",
+        "change_fraction": -0.06999936395922103
+      },
+      "claim_inflation": {
+        "prior": 0.00041260217266814246,
+        "current": 0.0004542287519590451,
+        "unit": "SGD per life",
+        "change_fraction": 0.10088793042876935
+      },
+      "loss_ratio": {
+        "prior": 0.7958026535153948,
+        "current": 0.7904159839455246,
+        "unit": "%",
+        "change_fraction": -0.006768850978411587
+      },
+      "underwriting_margin": {
+        "prior": 0.018777632714530347,
+        "current": 0.03640718336574253,
+        "unit": "%",
+        "change_fraction": 0.9388590627598246
+      }
+    }
+  },
+  {
+    "claim_id": "C032",
+    "company": "Prudential",
+    "period": "2023-2024",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 31.85755,
+    "comparison_value": 15.276437,
+    "calculated_change": 1.0854044696417104,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 606.608201,
+        "current": 694.8542199999999,
+        "unit": "SGD m",
+        "change_fraction": 0.14547449054352618
+      },
+      "net_claims_incurred": {
+        "prior": 482.740416,
+        "current": 549.223882,
+        "unit": "SGD m",
+        "change_fraction": 0.13772094441746519
+      },
+      "total_expenses": {
+        "prior": 112.47711899999999,
+        "current": 120.332653,
+        "unit": "SGD m",
+        "change_fraction": 0.0698411736523942
+      },
+      "underwriting_gain_loss": {
+        "prior": 11.390666,
+        "current": 25.297684999999998,
+        "unit": "SGD m",
+        "change_fraction": 1.220913597150509
+      },
+      "claims_registered": {
+        "prior": 391068.0,
+        "current": 478415.0,
+        "unit": "count",
+        "change_fraction": 0.2233550175417063
+      },
+      "lives_covered": {
+        "prior": 1169990.0,
+        "current": 1209135.0,
+        "unit": "count",
+        "change_fraction": 0.033457550919238625
+      },
+      "claims_frequency": {
+        "prior": 0.33424901067530494,
+        "current": 0.3956671504836102,
+        "unit": "%",
+        "change_fraction": 0.18374965324270726
+      },
+      "claim_severity": {
+        "prior": 0.0012344155389855472,
+        "current": 0.0011480072363951798,
+        "unit": "SGD per claim",
+        "change_fraction": -0.06999936395922103
+      },
+      "claim_inflation": {
+        "prior": 0.00041260217266814246,
+        "current": 0.0004542287519590451,
+        "unit": "SGD per life",
+        "change_fraction": 0.10088793042876935
+      },
+      "loss_ratio": {
+        "prior": 0.7958026535153948,
+        "current": 0.7904159839455246,
+        "unit": "%",
+        "change_fraction": -0.006768850978411587
+      },
+      "underwriting_margin": {
+        "prior": 0.018777632714530347,
+        "current": 0.03640718336574253,
+        "unit": "%",
+        "change_fraction": 0.9388590627598246
+      }
+    }
+  },
+  {
+    "claim_id": "C033",
+    "company": "Prudential",
+    "period": "2024-2025",
+    "metric": "total_expenses",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 149.94756,
+    "comparison_value": 120.332653,
+    "calculated_change": 0.2461086518220455,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 694.8542199999999,
+        "current": 768.52347,
+        "unit": "SGD m",
+        "change_fraction": 0.10602115937354463
+      },
+      "net_claims_incurred": {
+        "prior": 549.223882,
+        "current": 596.628388,
+        "unit": "SGD m",
+        "change_fraction": 0.08631180754080896
+      },
+      "total_expenses": {
+        "prior": 120.332653,
+        "current": 149.94756,
+        "unit": "SGD m",
+        "change_fraction": 0.2461086518220455
+      },
+      "underwriting_gain_loss": {
+        "prior": 25.297684999999998,
+        "current": 21.947522,
+        "unit": "SGD m",
+        "change_fraction": -0.13242962745405354
+      },
+      "claims_registered": {
+        "prior": 478415.0,
+        "current": 549071.0,
+        "unit": "count",
+        "change_fraction": 0.14768767701681595
+      },
+      "lives_covered": {
+        "prior": 1209135.0,
+        "current": 1234726.0,
+        "unit": "count",
+        "change_fraction": 0.02116471692573617
+      },
+      "claims_frequency": {
+        "prior": 0.3956671504836102,
+        "current": 0.44469056292651166,
+        "unit": "%",
+        "change_fraction": 0.12390063815755711
+      },
+      "claim_severity": {
+        "prior": 0.0011480072363951798,
+        "current": 0.00108661427757066,
+        "unit": "SGD per claim",
+        "change_fraction": -0.05347785003280796
+      },
+      "claim_inflation": {
+        "prior": 0.0004542287519590451,
+        "current": 0.00048320711477688167,
+        "unit": "SGD per life",
+        "change_fraction": 0.06379684837839011
+      },
+      "loss_ratio": {
+        "prior": 0.7904159839455246,
+        "current": 0.7763307319684069,
+        "unit": "%",
+        "change_fraction": -0.017820049522288627
+      },
+      "underwriting_margin": {
+        "prior": 0.03640718336574253,
+        "current": 0.02855803740125204,
+        "unit": "%",
+        "change_fraction": -0.21559333183341428
+      }
+    }
+  },
+  {
+    "claim_id": "C034",
+    "company": "Prudential",
+    "period": "2024-2025",
+    "metric": "management_expenses",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 40.709565999999995,
+    "comparison_value": 30.940624,
+    "calculated_change": 0.31573189991255496,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 694.8542199999999,
+        "current": 768.52347,
+        "unit": "SGD m",
+        "change_fraction": 0.10602115937354463
+      },
+      "net_claims_incurred": {
+        "prior": 549.223882,
+        "current": 596.628388,
+        "unit": "SGD m",
+        "change_fraction": 0.08631180754080896
+      },
+      "total_expenses": {
+        "prior": 120.332653,
+        "current": 149.94756,
+        "unit": "SGD m",
+        "change_fraction": 0.2461086518220455
+      },
+      "underwriting_gain_loss": {
+        "prior": 25.297684999999998,
+        "current": 21.947522,
+        "unit": "SGD m",
+        "change_fraction": -0.13242962745405354
+      },
+      "claims_registered": {
+        "prior": 478415.0,
+        "current": 549071.0,
+        "unit": "count",
+        "change_fraction": 0.14768767701681595
+      },
+      "lives_covered": {
+        "prior": 1209135.0,
+        "current": 1234726.0,
+        "unit": "count",
+        "change_fraction": 0.02116471692573617
+      },
+      "claims_frequency": {
+        "prior": 0.3956671504836102,
+        "current": 0.44469056292651166,
+        "unit": "%",
+        "change_fraction": 0.12390063815755711
+      },
+      "claim_severity": {
+        "prior": 0.0011480072363951798,
+        "current": 0.00108661427757066,
+        "unit": "SGD per claim",
+        "change_fraction": -0.05347785003280796
+      },
+      "claim_inflation": {
+        "prior": 0.0004542287519590451,
+        "current": 0.00048320711477688167,
+        "unit": "SGD per life",
+        "change_fraction": 0.06379684837839011
+      },
+      "loss_ratio": {
+        "prior": 0.7904159839455246,
+        "current": 0.7763307319684069,
+        "unit": "%",
+        "change_fraction": -0.017820049522288627
+      },
+      "underwriting_margin": {
+        "prior": 0.03640718336574253,
+        "current": 0.02855803740125204,
+        "unit": "%",
+        "change_fraction": -0.21559333183341428
+      }
+    }
+  },
+  {
+    "claim_id": "C035",
+    "company": "Prudential",
+    "period": "2024-2025",
+    "metric": "total_distribution_expenses_income",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 109.237994,
+    "comparison_value": 89.392029,
+    "calculated_change": 0.22201045464579408,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 694.8542199999999,
+        "current": 768.52347,
+        "unit": "SGD m",
+        "change_fraction": 0.10602115937354463
+      },
+      "net_claims_incurred": {
+        "prior": 549.223882,
+        "current": 596.628388,
+        "unit": "SGD m",
+        "change_fraction": 0.08631180754080896
+      },
+      "total_expenses": {
+        "prior": 120.332653,
+        "current": 149.94756,
+        "unit": "SGD m",
+        "change_fraction": 0.2461086518220455
+      },
+      "underwriting_gain_loss": {
+        "prior": 25.297684999999998,
+        "current": 21.947522,
+        "unit": "SGD m",
+        "change_fraction": -0.13242962745405354
+      },
+      "claims_registered": {
+        "prior": 478415.0,
+        "current": 549071.0,
+        "unit": "count",
+        "change_fraction": 0.14768767701681595
+      },
+      "lives_covered": {
+        "prior": 1209135.0,
+        "current": 1234726.0,
+        "unit": "count",
+        "change_fraction": 0.02116471692573617
+      },
+      "claims_frequency": {
+        "prior": 0.3956671504836102,
+        "current": 0.44469056292651166,
+        "unit": "%",
+        "change_fraction": 0.12390063815755711
+      },
+      "claim_severity": {
+        "prior": 0.0011480072363951798,
+        "current": 0.00108661427757066,
+        "unit": "SGD per claim",
+        "change_fraction": -0.05347785003280796
+      },
+      "claim_inflation": {
+        "prior": 0.0004542287519590451,
+        "current": 0.00048320711477688167,
+        "unit": "SGD per life",
+        "change_fraction": 0.06379684837839011
+      },
+      "loss_ratio": {
+        "prior": 0.7904159839455246,
+        "current": 0.7763307319684069,
+        "unit": "%",
+        "change_fraction": -0.017820049522288627
+      },
+      "underwriting_margin": {
+        "prior": 0.03640718336574253,
+        "current": 0.02855803740125204,
+        "unit": "%",
+        "change_fraction": -0.21559333183341428
+      }
+    }
+  },
+  {
+    "claim_id": "C036",
+    "company": "Prudential",
+    "period": "2024-2025",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 47.538059999999994,
+    "comparison_value": 31.85755,
+    "calculated_change": 0.4922070278474018,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 694.8542199999999,
+        "current": 768.52347,
+        "unit": "SGD m",
+        "change_fraction": 0.10602115937354463
+      },
+      "net_claims_incurred": {
+        "prior": 549.223882,
+        "current": 596.628388,
+        "unit": "SGD m",
+        "change_fraction": 0.08631180754080896
+      },
+      "total_expenses": {
+        "prior": 120.332653,
+        "current": 149.94756,
+        "unit": "SGD m",
+        "change_fraction": 0.2461086518220455
+      },
+      "underwriting_gain_loss": {
+        "prior": 25.297684999999998,
+        "current": 21.947522,
+        "unit": "SGD m",
+        "change_fraction": -0.13242962745405354
+      },
+      "claims_registered": {
+        "prior": 478415.0,
+        "current": 549071.0,
+        "unit": "count",
+        "change_fraction": 0.14768767701681595
+      },
+      "lives_covered": {
+        "prior": 1209135.0,
+        "current": 1234726.0,
+        "unit": "count",
+        "change_fraction": 0.02116471692573617
+      },
+      "claims_frequency": {
+        "prior": 0.3956671504836102,
+        "current": 0.44469056292651166,
+        "unit": "%",
+        "change_fraction": 0.12390063815755711
+      },
+      "claim_severity": {
+        "prior": 0.0011480072363951798,
+        "current": 0.00108661427757066,
+        "unit": "SGD per claim",
+        "change_fraction": -0.05347785003280796
+      },
+      "claim_inflation": {
+        "prior": 0.0004542287519590451,
+        "current": 0.00048320711477688167,
+        "unit": "SGD per life",
+        "change_fraction": 0.06379684837839011
+      },
+      "loss_ratio": {
+        "prior": 0.7904159839455246,
+        "current": 0.7763307319684069,
+        "unit": "%",
+        "change_fraction": -0.017820049522288627
+      },
+      "underwriting_margin": {
+        "prior": 0.03640718336574253,
+        "current": 0.02855803740125204,
+        "unit": "%",
+        "change_fraction": -0.21559333183341428
+      }
+    }
+  },
+  {
+    "claim_id": "C037",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "net_claims_incurred",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 216.72900099999998,
+    "comparison_value": 169.349764,
+    "calculated_change": 0.27977149705387244,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C038",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 88024.0,
+    "comparison_value": 71039.0,
+    "calculated_change": 0.2390940187784175,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C039",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -59.668439,
+    "comparison_value": -26.213967,
+    "calculated_change": -1.276207908555008,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C040",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -56.244712,
+    "comparison_value": -22.100517,
+    "calculated_change": -1.5449500570507013,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C041",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "loss_ratio",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.9989090809854441,
+    "comparison_value": 0.833484682255239,
+    "calculated_change": 16.54243987302051,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C042",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "underwriting_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.27501324368364544,
+    "comparison_value": -0.12901665428742093,
+    "calculated_change": -14.59965893962245,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C043",
+    "company": "Singlife",
+    "period": "2023-2024",
+    "metric": "operating_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.2592332051316519,
+    "comparison_value": -0.10877158582530713,
+    "calculated_change": -15.046161930634474,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 203.18281499999998,
+        "current": 216.965693,
+        "unit": "SGD m",
+        "change_fraction": 0.06783486093545861
+      },
+      "net_claims_incurred": {
+        "prior": 169.349764,
+        "current": 216.72900099999998,
+        "unit": "SGD m",
+        "change_fraction": 0.27977149705387244
+      },
+      "total_expenses": {
+        "prior": 60.047017999999994,
+        "current": 59.905131,
+        "unit": "SGD m",
+        "change_fraction": -0.002362931661319085
+      },
+      "underwriting_gain_loss": {
+        "prior": -26.213967,
+        "current": -59.668439,
+        "unit": "SGD m",
+        "change_fraction": -1.276207908555008
+      },
+      "claims_registered": {
+        "prior": 71039.0,
+        "current": 88024.0,
+        "unit": "count",
+        "change_fraction": 0.2390940187784175
+      },
+      "lives_covered": {
+        "prior": 266656.0,
+        "current": 287769.0,
+        "unit": "count",
+        "change_fraction": 0.07917691707668306
+      },
+      "claims_frequency": {
+        "prior": 0.2664069062762511,
+        "current": 0.30588423353453636,
+        "unit": "%",
+        "change_fraction": 0.14818432378531962
+      },
+      "claim_severity": {
+        "prior": 0.002383898478300652,
+        "current": 0.002462158059165682,
+        "unit": "SGD per claim",
+        "change_fraction": 0.032828403381010084
+      },
+      "claim_inflation": {
+        "prior": 0.0006350870184807392,
+        "current": 0.0007531353307687762,
+        "unit": "SGD per life",
+        "change_fraction": 0.1858773819222967
+      },
+      "loss_ratio": {
+        "prior": 0.833484682255239,
+        "current": 0.9989090809854441,
+        "unit": "%",
+        "change_fraction": 0.19847323202461326
+      },
+      "underwriting_margin": {
+        "prior": -0.12901665428742093,
+        "current": -0.27501324368364544,
+        "unit": "%",
+        "change_fraction": -1.1316104126446807
+      }
+    }
+  },
+  {
+    "claim_id": "C044",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "premiums_earned",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 267.7602,
+    "comparison_value": 216.965693,
+    "calculated_change": 0.234113081647429,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C045",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "total_expenses",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 78.641318,
+    "comparison_value": 59.905131,
+    "calculated_change": 0.312764310623075,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C046",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "claims_registered",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 110347.0,
+    "comparison_value": 88024.0,
+    "calculated_change": 0.2536012905571208,
+    "change_unit": "fraction",
+    "value_unit": "count",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C047",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "claims_frequency",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 0.3697261907952931,
+    "comparison_value": 0.30588423353453636,
+    "calculated_change": 0.2087128078588875,
+    "change_unit": "fraction",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C048",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "claim_severity",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 0.0018509164816442676,
+    "comparison_value": 0.002462158059165682,
+    "calculated_change": -0.24825440237112045,
+    "change_unit": "fraction",
+    "value_unit": "SGD per claim",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C049",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "total_distribution_expenses_income",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": 45.012629,
+    "comparison_value": 29.364403,
+    "calculated_change": 0.5328978082748693,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C050",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "underwriting_gain_loss",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -15.124198999999999,
+    "comparison_value": -59.668439,
+    "calculated_change": 0.7465293335392937,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C051",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "operating_results",
+    "claim_type": "LARGE_YOY_MOVEMENT",
+    "source_value": -13.074489,
+    "comparison_value": -56.244712,
+    "calculated_change": 0.7675427869556875,
+    "change_unit": "fraction",
+    "value_unit": "SGD m",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C052",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "loss_ratio",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": 0.762783569029303,
+    "comparison_value": 0.9989090809854441,
+    "calculated_change": -23.612551195614106,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C053",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "underwriting_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.05648411899901479,
+    "comparison_value": -0.27501324368364544,
+    "calculated_change": 21.852912468463064,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  },
+  {
+    "claim_id": "C054",
+    "company": "Singlife",
+    "period": "2024-2025",
+    "metric": "operating_margin",
+    "claim_type": "MATERIAL_MARGIN_CHANGE",
+    "source_value": -0.048829097827085576,
+    "comparison_value": -0.2592332051316519,
+    "calculated_change": 21.040410730456628,
+    "change_unit": "percentage_points",
+    "value_unit": "%",
+    "driver_context": {
+      "premiums_earned": {
+        "prior": 216.965693,
+        "current": 267.7602,
+        "unit": "SGD m",
+        "change_fraction": 0.234113081647429
+      },
+      "net_claims_incurred": {
+        "prior": 216.72900099999998,
+        "current": 204.243081,
+        "unit": "SGD m",
+        "change_fraction": -0.05761074864180264
+      },
+      "total_expenses": {
+        "prior": 59.905131,
+        "current": 78.641318,
+        "unit": "SGD m",
+        "change_fraction": 0.312764310623075
+      },
+      "underwriting_gain_loss": {
+        "prior": -59.668439,
+        "current": -15.124198999999999,
+        "unit": "SGD m",
+        "change_fraction": 0.7465293335392937
+      },
+      "claims_registered": {
+        "prior": 88024.0,
+        "current": 110347.0,
+        "unit": "count",
+        "change_fraction": 0.2536012905571208
+      },
+      "lives_covered": {
+        "prior": 287769.0,
+        "current": 298456.0,
+        "unit": "count",
+        "change_fraction": 0.037137426199486394
+      },
+      "claims_frequency": {
+        "prior": 0.30588423353453636,
+        "current": 0.3697261907952931,
+        "unit": "%",
+        "change_fraction": 0.2087128078588875
+      },
+      "claim_severity": {
+        "prior": 0.002462158059165682,
+        "current": 0.0018509164816442676,
+        "unit": "SGD per claim",
+        "change_fraction": -0.24825440237112045
+      },
+      "claim_inflation": {
+        "prior": 0.0007531353307687762,
+        "current": 0.0006843323002385611,
+        "unit": "SGD per life",
+        "change_fraction": -0.09135546789443971
+      },
+      "loss_ratio": {
+        "prior": 0.9989090809854441,
+        "current": 0.762783569029303,
+        "unit": "%",
+        "change_fraction": -0.23638338708784032
+      },
+      "underwriting_margin": {
+        "prior": -0.27501324368364544,
+        "current": -0.05648411899901479,
+        "unit": "%",
+        "change_fraction": 0.7946130948370258
+      }
+    }
+  }
+]

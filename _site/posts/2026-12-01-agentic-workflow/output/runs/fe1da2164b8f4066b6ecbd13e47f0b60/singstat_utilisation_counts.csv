@@ -1,0 +1,19 @@
+series,year,count,unit
+Day Surgeries,2023,438571,Number
+Day Surgeries,2024,483773,Number
+Day Surgeries,2025,527316,Number
+Specialist Outpatient Clinics,2023,5334841,Number
+Specialist Outpatient Clinics,2024,5500564,Number
+Specialist Outpatient Clinics,2025,5728143,Number
+Accident & Emergency Departments,2023,1048458,Number
+Accident & Emergency Departments,2024,1068165,Number
+Accident & Emergency Departments,2025,1121024,Number
+Polyclinics,2023,6896041,Number
+Polyclinics,2024,7173299,Number
+Polyclinics,2025,7354797,Number
+Dental Clinics,2023,933723,Number
+Dental Clinics,2024,967942,Number
+Dental Clinics,2025,1023910,Number
+Acute Hospitals Admissions,2023,620169,Number
+Acute Hospitals Admissions,2024,644945,Number
+Acute Hospitals Admissions,2025,658221,Number

@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+  <meta name="generator" content="distill" />
+
+  <style type="text/css">
+  /* Hide doc at startup (prevent jankiness while JS renders/transforms) */
+  body {
+    visibility: hidden;
+  }
+  </style>
+
+ <!--radix_placeholder_import_source-->
+ <!--/radix_placeholder_import_source-->
+
+<style type="text/css">code{white-space: pre;}</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  { color: #00769e; background-color: #f1f3f5; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span { color: #00769e; } /* Normal */
+code span.al { color: #ad0000; } /* Alert */
+code span.an { color: #5e5e5e; } /* Annotation */
+code span.at { color: #657422; } /* Attribute */
+code span.bn { color: #ad0000; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #00769e; } /* ControlFlow */
+code span.ch { color: #20794d; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #5e5e5e; } /* Comment */
+code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+code span.dt { color: #ad0000; } /* DataType */
+code span.dv { color: #ad0000; } /* DecVal */
+code span.er { color: #ad0000; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #ad0000; } /* Float */
+code span.fu { color: #4758ab; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #5e5e5e; } /* Information */
+code span.kw { color: #00769e; } /* Keyword */
+code span.op { color: #5e5e5e; } /* Operator */
+code span.ot { color: #00769e; } /* Other */
+code span.pp { color: #ad0000; } /* Preprocessor */
+code span.sc { color: #5e5e5e; } /* SpecialChar */
+code span.ss { color: #20794d; } /* SpecialString */
+code span.st { color: #20794d; } /* String */
+code span.va { color: #111111; } /* Variable */
+code span.vs { color: #20794d; } /* VerbatimString */
+code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+</style>
+
+
+  <!--radix_placeholder_meta_tags-->
+<title>When Actuarial Science Collides with Data Science: Agentic Workflows in Actuarial Work</title>
+
+<meta property="description" itemprop="description" content="Workflow methods, practical controls and a walkthrough of a medical insurance&#10;commentary pipeline, illustrated with its saved output."/>
+
+
+<!--  https://schema.org/Article -->
+<meta property="article:published" itemprop="datePublished" content="2026-12-01"/>
+<meta property="article:created" itemprop="dateCreated" content="2026-12-01"/>
+<meta name="article:author" content="Jasper Lok"/>
+
+<!--  https://developers.facebook.com/docs/sharing/webmasters#markup -->
+<meta property="og:title" content="When Actuarial Science Collides with Data Science: Agentic Workflows in Actuarial Work"/>
+<meta property="og:type" content="article"/>
+<meta property="og:description" content="Workflow methods, practical controls and a walkthrough of a medical insurance&#10;commentary pipeline, illustrated with its saved output."/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="When Actuarial Science Collides with Data Science"/>
+
+<!--  https://dev.twitter.com/cards/types/summary -->
+<meta property="twitter:card" content="summary"/>
+<meta property="twitter:title" content="When Actuarial Science Collides with Data Science: Agentic Workflows in Actuarial Work"/>
+<meta property="twitter:description" content="Workflow methods, practical controls and a walkthrough of a medical insurance&#10;commentary pipeline, illustrated with its saved output."/>
+
+<!--/radix_placeholder_meta_tags-->
+  
+  <!--radix_placeholder_rmarkdown_metadata-->
+
+<script type="text/json" id="radix-rmarkdown-metadata">
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["title","description","author","date","output","bibliography","biblio-style","link-citations","categories"]}},"value":[{"type":"character","attributes":{},"value":["Agentic Workflows in Actuarial Work"]},{"type":"character","attributes":{},"value":["Workflow methods, practical controls and a walkthrough of a medical insurance\ncommentary pipeline, illustrated with its saved output."]},{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","url"]}},"value":[{"type":"character","attributes":{},"value":["Jasper Lok"]},{"type":"character","attributes":{},"value":["https://jasperlok.netlify.app/"]}]}]},{"type":"character","attributes":{},"value":["2026-12-01"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["distill::distill_article"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["toc","toc_depth","self_contained"]}},"value":[{"type":"logical","attributes":{},"value":[true]},{"type":"integer","attributes":{},"value":[3]},{"type":"logical","attributes":{},"value":[false]}]}]},{"type":"character","attributes":{},"value":["ref.bib"]},{"type":"character","attributes":{},"value":["apa"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["Agentic AI","Actuarial Workflow"]}]}
+</script>
+<!--/radix_placeholder_rmarkdown_metadata-->
+  
+  <script type="text/json" id="radix-resource-manifest">
+  {"type":"character","attributes":{},"value":["00_A5_Individual_Medical_Expense_Batch_Extraction.ipynb","00_setup.ipynb","01_data_extraction.ipynb","02_validation_analysis.ipynb","03_worker_harness.ipynb","04_external_research.ipynb","04a_medishield_utilisation.ipynb","05_evaluator.ipynb","06_master_orchestrator.ipynb","agentic-workflow_files/anchor-4.2.2/anchor.min.js","agentic-workflow_files/bowser-1.9.3/bowser.min.js","agentic-workflow_files/distill-2.2.21/template.v2.js","agentic-workflow_files/header-attrs-2.29/header-attrs.js","agentic-workflow_files/jquery-3.6.0/jquery-3.6.0.js","agentic-workflow_files/jquery-3.6.0/jquery-3.6.0.min.js","agentic-workflow_files/jquery-3.6.0/jquery-3.6.0.min.map","agentic-workflow_files/popper-2.6.0/popper.min.js","agentic-workflow_files/tippy-6.2.7/tippy-bundle.umd.min.js","agentic-workflow_files/tippy-6.2.7/tippy-light-border.css","agentic-workflow_files/tippy-6.2.7/tippy.css","agentic-workflow_files/tippy-6.2.7/tippy.umd.min.js","agentic-workflow_files/webcomponents-2.0.0/webcomponents.js","data/combined/A5_Individual_Medical_Expense_Consolidated.sources.json","data/combined/A5_Individual_Medical_Expense_Consolidated.xlsx","data/context/Bed Occupancy Rate_week32Y2026.xlsx","data/context/claims_for_healthcare_insurance.xlsx","data/context/M810001_population.xlsx","data/context/M870301_Beds In Inpatient Facilities.xlsx","data/context/M870311_Hospital Admission.xlsx","data/raw/2023_AIA.xlsx","data/raw/2023_GE.xlsx","data/raw/2023_HSBC.xlsx","data/raw/2023_Income.xlsx","data/raw/2023_PACS.xlsx","data/raw/2023_RHI.xlsx","data/raw/2023_Singlife.xlsx","data/raw/2024_AIA.xlsx","data/raw/2024_GE.xlsx","data/raw/2024_HSBC.xlsx","data/raw/2024_Income.xlsx","data/raw/2024_PACS.xlsx","data/raw/2024_RHI.xlsx","data/raw/2024_Singlife.xlsx","data/raw/2025_AIA.xlsx","data/raw/2025_GE.xlsx","data/raw/2025_HSBC.xlsx","data/raw/2025_Income.xlsx","data/raw/2025_PACS.xlsx","data/raw/2025_RHI.xlsx","data/raw/2025_Singlife.xlsx","docs/CODE_REVIEW.md","docs/MEDISHIELD_UTILISATION.md","docs/RESEARCH_EVALUATION.md","docs/RESEARCH_SETUP.md","docs/REVIEW_FIXES.md","docs/SAVED_RESEARCH_TRACE.md","docs/WORKFLOW_SETUP.md","environment/requirements-research.txt","environment/requirements.txt","image/justin-ha-ER3BuRKBJ2g-unsplash.jpg","image/tran-mau-tri-tam-oPXp0EaObS4-unsplash.jpg","output/code_review_checks.json","output/debug_utilisation_5446eb7c/medishield_utilisation_commentary.md","output/debug_utilisation_5446eb7c/medishield_utilisation_llm_audit.json","output/debug_utilisation_5446eb7c/medishield_utilisation_result.json","output/debug_utilisation_5446eb7c/singstat_utilisation_analysis.json","output/debug_utilisation_5446eb7c/singstat_utilisation_changes.csv","output/debug_utilisation_5446eb7c/singstat_utilisation_counts.csv","output/debug_utilisation_5446eb7c/singstat_utilisation_provenance.json","output/final_commentary.md","output/final_status.json","output/legacy_before_review_fixes/analytical_claims.json","output/legacy_before_review_fixes/claim_experience_snapshot.png","output/legacy_before_review_fixes/code_review_checks.json","output/legacy_before_review_fixes/commentary_with_utilisation.md","output/legacy_before_review_fixes/data_quality_report.json","output/legacy_before_review_fixes/evaluator_feedback.json","output/legacy_before_review_fixes/evolution_history.json","output/legacy_before_review_fixes/external_healthcare_context.json","output/legacy_before_review_fixes/external_research_output.json","output/legacy_before_review_fixes/final_commentary.md","output/legacy_before_review_fixes/final_status.json","output/legacy_before_review_fixes/financial_metrics_snapshot.png","output/legacy_before_review_fixes/hospital_changes_research.json","output/legacy_before_review_fixes/initial_commentary.md","output/legacy_before_review_fixes/local_model_smoke_test.json","output/legacy_before_review_fixes/master_execution_log.json","output/legacy_before_review_fixes/medical_reimbursement_metrics.csv","output/legacy_before_review_fixes/medical_reimbursement_metrics.json","output/legacy_before_review_fixes/medical_reimbursement_pl.csv","output/legacy_before_review_fixes/medishield_life_claim_experience.json","output/legacy_before_review_fixes/medishield_utilisation_commentary.md","output/legacy_before_review_fixes/medishield_utilisation_llm_audit.json","output/legacy_before_review_fixes/medishield_utilisation_rejected_draft_audit.json","output/legacy_before_review_fixes/medishield_utilisation_review.json","output/legacy_before_review_fixes/medishield_utilisation_timeout_audit.json","output/legacy_before_review_fixes/metric_mapping.csv","output/legacy_before_review_fixes/pnl_items_snapshot.png","output/legacy_before_review_fixes/relevant_external_research.json","output/legacy_before_review_fixes/singstat_utilisation_analysis.json","output/legacy_before_review_fixes/singstat_utilisation_changes.csv","output/legacy_before_review_fixes/singstat_utilisation_counts.csv","output/legacy_before_review_fixes/singstat_utilisation_provenance.json","output/legacy_before_review_fixes/tool_execution_log.json","output/legacy_before_review_fixes/updated_commentary.md","output/legacy_before_review_fixes/workbook_structure.json","output/legacy_before_review_fixes/worker_actions.json","output/README.md","output/research_checkpoints/014503a3a8fd483d752a0aaf373775d176d7330e504b6aa7f7bc9b335d00b856.json","output/research_checkpoints/04b5a05b037e1cdc9b545bfd8829e2ee4c42c82265f9565bdb5b73ec7aa186af.json","output/research_checkpoints/050133662e1f7d8ddd61a28a158735116e3410246320ebd841ed5e6048be77c4.json","output/research_checkpoints/050f0ce53b1d0e183d7405844a12c75a925f22c57c4321e061a945ab7c607a99.json","output/research_checkpoints/05e2781bade4ba91f7368b407321849ba1b08918ec74ea755b6489e35be67721.json","output/research_checkpoints/0998b94f744354bdb908eb353d2d29041025c7e4e5609795b61f8ced65d27299.json","output/research_checkpoints/0affacfe57bd236b17cef80562f823f04a75fd6eccb179a28b1e5216087e8384.json","output/research_checkpoints/25cf6117217edb9911ab24aed5c8d1e43d68707be5e184c03cb8f2dbac72801f.json","output/research_checkpoints/46184ce90926b695371b86cfb267fe3c780f2e30bf9b9eafbda8987b78cbbb40.json","output/research_checkpoints/5b09adcf1499ec7d4a7bfe4d3179acb39ad283aa3ac4e1f87f58ceb1a59417c7.json","output/research_checkpoints/60311db3cce93268ec051a3397be4e2813dfb1eaf3f9be696e9ebb8adea3468d.json","output/research_checkpoints/62c81e6f535e5d2674797fe705aa92123369a6625e15a562d4dfd2c0bc2298d5.json","output/research_checkpoints/645eff49e815abff158a70d34fffe0d7f0f028007ea26f4b26fe2c6f7a974998.json","output/research_checkpoints/74f030c42c1b21de886b9ea1a4eed39264f8bf22554e3ad6190adc6acef55a2f.json","output/research_checkpoints/773091998a010dd0f19a8e1bff145068f7cc1714897932f725b009b054bf040b.json","output/research_checkpoints/8662d6b65cabf8bc1285d80684096d34d0c524eae6b8bb96d2f7a2cbd4550f57.json","output/research_checkpoints/8aa0f8362c446e63371eb27ca0d71419f62c0aba4e18a9f7b4f1c9107abeae7f.json","output/research_checkpoints/919f83d44f35077845029271945f4c18198c184764844d33750cd5a143677ca4.json","output/research_checkpoints/9757ff8fb6250e2aa6edb3f9df3ddbbee25ffe0cee6730f23a5110b424271fbd.json","output/research_checkpoints/9965a825be22daaf16240f61df28d600bcc1a903135fde7a5eea31e0c35785e8.json","output/research_checkpoints/a49fce758ffb45e04da20e97ca2f2b9a180536162348bbd00ad035d99ebb8aa3.json","output/research_checkpoints/ab5a7460a82e243f2cc4d98f5d76dad03f776e8165c1152b7c44592773499db8.json","output/research_checkpoints/b07f8c2d29501f7e7de90872481c75030778fe690e669ec69985e4896920649b.json","output/research_checkpoints/b7d3716ff82d8fc606cc49d77c59152ffac93f35a64c713ab53ed0b586c5a782.json","output/research_checkpoints/bb49b555f66ecfeaab9b8ba5a7c89e8cbb5f5f7d02fd51d8ec4ae5dc6091064e.json","output/research_checkpoints/c36a49cb4728f6b6b1bf6fcbad08d30827a90168c5ce6c506dad439e69f4474e.json","output/research_checkpoints/c5b0703a1bcdf022ded53bc5e53a923b2857540895204fd17f5c62c600a01602.json","output/research_checkpoints/cad07d93d81821520b06184c33b33da9524642f92d22e864a5523488f4454643.json","output/research_checkpoints/d3daaf768af83a0eeafe46455b6d2b530ce3aee1ca41702e7a6d652a572ee8a9.json","output/research_checkpoints/e0614345cdde6d99b269e9656e889ba8143ba4e95c70e141c473292270354941.json","output/research_checkpoints/e5151b5df2deb91b0e3e4fe003c3e1c3f4fefbe782069d458931f1cde8b799cd.json","output/research_checkpoints/e6fa37fb37b7ec9a9db3ec9bdfbd432c272b68f3bba4a14f54d0a31edb6f72ef.json","output/research_checkpoints/e86cc8361745b6c0635e1e6b025968e3429f09ca383cfe2c97da788a87c59575.json","output/research_checkpoints/f4fefedc6585c76fbdc2e023af8f1284e3710d0f9094e14a82004a04c2da22b6.json","output/research_checkpoints/f51d5ef75dff7eec78df27a8bbe9b7292f76ef93862104d0e2c26ad1cb53435f.json","output/research_checkpoints/fc70042573fbf34ef497ca4a9e62da3ba1b89a64275100aac2423f411fdac749.json","output/research_checkpoints/fe4396f9c45fc45e9372146ea7c3353d0d8f4c27f920b7268202b99ca7ec5e63.json","output/runs/07d36171b81b43989fa01b823bad670e/data_quality_report.json","output/runs/07d36171b81b43989fa01b823bad670e/draft_commentary.md","output/runs/07d36171b81b43989fa01b823bad670e/manifest.json","output/runs/07d36171b81b43989fa01b823bad670e/medical_reimbursement_pl.csv","output/runs/07d36171b81b43989fa01b823bad670e/metric_mapping.csv","output/runs/07d36171b81b43989fa01b823bad670e/workbook_structure.json","output/runs/3b36e89211b048888885d0737905e33a/analytical_claims.json","output/runs/3b36e89211b048888885d0737905e33a/claim_experience_snapshot.png","output/runs/3b36e89211b048888885d0737905e33a/commentary_with_utilisation.md","output/runs/3b36e89211b048888885d0737905e33a/context_source_provenance.json","output/runs/3b36e89211b048888885d0737905e33a/data_quality_report.json","output/runs/3b36e89211b048888885d0737905e33a/draft_commentary.md","output/runs/3b36e89211b048888885d0737905e33a/evaluator_feedback.json","output/runs/3b36e89211b048888885d0737905e33a/external_healthcare_context.json","output/runs/3b36e89211b048888885d0737905e33a/external_research_output.json","output/runs/3b36e89211b048888885d0737905e33a/financial_metrics_snapshot.png","output/runs/3b36e89211b048888885d0737905e33a/hospital_changes_research.json","output/runs/3b36e89211b048888885d0737905e33a/initial_commentary.md","output/runs/3b36e89211b048888885d0737905e33a/manifest.json","output/runs/3b36e89211b048888885d0737905e33a/medical_reimbursement_metrics.csv","output/runs/3b36e89211b048888885d0737905e33a/medical_reimbursement_metrics.json","output/runs/3b36e89211b048888885d0737905e33a/medical_reimbursement_pl.csv","output/runs/3b36e89211b048888885d0737905e33a/medishield_life_claim_experience.json","output/runs/3b36e89211b048888885d0737905e33a/medishield_utilisation_commentary.md","output/runs/3b36e89211b048888885d0737905e33a/medishield_utilisation_llm_audit.json","output/runs/3b36e89211b048888885d0737905e33a/medishield_utilisation_result.json","output/runs/3b36e89211b048888885d0737905e33a/metric_mapping.csv","output/runs/3b36e89211b048888885d0737905e33a/pnl_items_snapshot.png","output/runs/3b36e89211b048888885d0737905e33a/relevant_external_research.json","output/runs/3b36e89211b048888885d0737905e33a/singstat_utilisation_analysis.json","output/runs/3b36e89211b048888885d0737905e33a/singstat_utilisation_changes.csv","output/runs/3b36e89211b048888885d0737905e33a/singstat_utilisation_counts.csv","output/runs/3b36e89211b048888885d0737905e33a/singstat_utilisation_provenance.json","output/runs/3b36e89211b048888885d0737905e33a/updated_commentary.md","output/runs/3b36e89211b048888885d0737905e33a/workbook_structure.json","output/runs/3b386ba3919047408db90638d1354824/analytical_claims.json","output/runs/3b386ba3919047408db90638d1354824/claim_experience_snapshot.png","output/runs/3b386ba3919047408db90638d1354824/context_source_provenance.json","output/runs/3b386ba3919047408db90638d1354824/data_quality_report.json","output/runs/3b386ba3919047408db90638d1354824/draft_commentary.md","output/runs/3b386ba3919047408db90638d1354824/external_healthcare_context.json","output/runs/3b386ba3919047408db90638d1354824/financial_metrics_snapshot.png","output/runs/3b386ba3919047408db90638d1354824/initial_commentary.md","output/runs/3b386ba3919047408db90638d1354824/manifest.json","output/runs/3b386ba3919047408db90638d1354824/medical_reimbursement_metrics.csv","output/runs/3b386ba3919047408db90638d1354824/medical_reimbursement_metrics.json","output/runs/3b386ba3919047408db90638d1354824/medical_reimbursement_pl.csv","output/runs/3b386ba3919047408db90638d1354824/medishield_life_claim_experience.json","output/runs/3b386ba3919047408db90638d1354824/medishield_utilisation_llm_audit.json","output/runs/3b386ba3919047408db90638d1354824/medishield_utilisation_result.json","output/runs/3b386ba3919047408db90638d1354824/metric_mapping.csv","output/runs/3b386ba3919047408db90638d1354824/pnl_items_snapshot.png","output/runs/3b386ba3919047408db90638d1354824/singstat_utilisation_analysis.json","output/runs/3b386ba3919047408db90638d1354824/singstat_utilisation_changes.csv","output/runs/3b386ba3919047408db90638d1354824/singstat_utilisation_counts.csv","output/runs/3b386ba3919047408db90638d1354824/singstat_utilisation_provenance.json","output/runs/3b386ba3919047408db90638d1354824/workbook_structure.json","output/runs/456e0e0d76684ed3ba82a98cee254605/data_quality_report.json","output/runs/456e0e0d76684ed3ba82a98cee254605/draft_commentary.md","output/runs/456e0e0d76684ed3ba82a98cee254605/manifest.json","output/runs/456e0e0d76684ed3ba82a98cee254605/medical_reimbursement_metrics.csv","output/runs/456e0e0d76684ed3ba82a98cee254605/medical_reimbursement_metrics.json","output/runs/456e0e0d76684ed3ba82a98cee254605/medical_reimbursement_pl.csv","output/runs/456e0e0d76684ed3ba82a98cee254605/metric_mapping.csv","output/runs/456e0e0d76684ed3ba82a98cee254605/raw_validation.json","output/runs/456e0e0d76684ed3ba82a98cee254605/workbook_structure.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/analytical_claims.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/claim_experience_snapshot.png","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/commentary_with_utilisation.md","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/context_source_provenance.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/data_quality_report.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/draft_commentary.md","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/evaluator_feedback.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/external_healthcare_context.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/external_research_output.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/financial_metrics_snapshot.png","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/hospital_changes_research.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/initial_commentary.md","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/manifest.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medical_reimbursement_metrics.csv","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medical_reimbursement_metrics.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medical_reimbursement_pl.csv","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medishield_life_claim_experience.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medishield_utilisation_commentary.md","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medishield_utilisation_llm_audit.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/medishield_utilisation_result.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/metric_mapping.csv","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/pnl_items_snapshot.png","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/relevant_external_research.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/singstat_utilisation_analysis.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/singstat_utilisation_changes.csv","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/singstat_utilisation_counts.csv","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/singstat_utilisation_provenance.json","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/updated_commentary.md","output/runs/4ce3a814856d4a0291ccc5d1d03e30f0/workbook_structure.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/analytical_claims.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/claim_experience_snapshot.png","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/context_source_provenance.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/data_quality_report.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/draft_commentary.md","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/external_healthcare_context.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/financial_metrics_snapshot.png","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/initial_commentary.md","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/manifest.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medical_reimbursement_metrics.csv","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medical_reimbursement_metrics.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medical_reimbursement_pl.csv","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medishield_life_claim_experience.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medishield_utilisation_llm_audit.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/medishield_utilisation_result.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/metric_mapping.csv","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/pnl_items_snapshot.png","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/singstat_utilisation_analysis.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/singstat_utilisation_changes.csv","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/singstat_utilisation_counts.csv","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/singstat_utilisation_provenance.json","output/runs/5446eb7ce90e4ecc98eca2ccba0ca435/workbook_structure.json","output/runs/644804b20b244a95bf4253ca8421fd11/analytical_claims.json","output/runs/644804b20b244a95bf4253ca8421fd11/claim_experience_snapshot.png","output/runs/644804b20b244a95bf4253ca8421fd11/commentary_with_utilisation.md","output/runs/644804b20b244a95bf4253ca8421fd11/context_source_provenance.json","output/runs/644804b20b244a95bf4253ca8421fd11/data_quality_report.json","output/runs/644804b20b244a95bf4253ca8421fd11/draft_commentary.md","output/runs/644804b20b244a95bf4253ca8421fd11/evaluator_feedback.json","output/runs/644804b20b244a95bf4253ca8421fd11/external_healthcare_context.json","output/runs/644804b20b244a95bf4253ca8421fd11/financial_metrics_snapshot.png","output/runs/644804b20b244a95bf4253ca8421fd11/initial_commentary.md","output/runs/644804b20b244a95bf4253ca8421fd11/manifest.json","output/runs/644804b20b244a95bf4253ca8421fd11/medical_reimbursement_metrics.csv","output/runs/644804b20b244a95bf4253ca8421fd11/medical_reimbursement_metrics.json","output/runs/644804b20b244a95bf4253ca8421fd11/medical_reimbursement_pl.csv","output/runs/644804b20b244a95bf4253ca8421fd11/medishield_life_claim_experience.json","output/runs/644804b20b244a95bf4253ca8421fd11/medishield_utilisation_commentary.md","output/runs/644804b20b244a95bf4253ca8421fd11/medishield_utilisation_llm_audit.json","output/runs/644804b20b244a95bf4253ca8421fd11/medishield_utilisation_result.json","output/runs/644804b20b244a95bf4253ca8421fd11/metric_mapping.csv","output/runs/644804b20b244a95bf4253ca8421fd11/pnl_items_snapshot.png","output/runs/644804b20b244a95bf4253ca8421fd11/singstat_utilisation_analysis.json","output/runs/644804b20b244a95bf4253ca8421fd11/singstat_utilisation_changes.csv","output/runs/644804b20b244a95bf4253ca8421fd11/singstat_utilisation_counts.csv","output/runs/644804b20b244a95bf4253ca8421fd11/singstat_utilisation_provenance.json","output/runs/644804b20b244a95bf4253ca8421fd11/workbook_structure.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/analytical_claims.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/claim_experience_snapshot.png","output/runs/9402b383b4ae406c827d3bbcce4e97fa/commentary_with_utilisation.md","output/runs/9402b383b4ae406c827d3bbcce4e97fa/context_source_provenance.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/data_quality_report.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/draft_commentary.md","output/runs/9402b383b4ae406c827d3bbcce4e97fa/evaluator_feedback.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/external_healthcare_context.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/external_research_output.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/financial_metrics_snapshot.png","output/runs/9402b383b4ae406c827d3bbcce4e97fa/hospital_changes_research.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/initial_commentary.md","output/runs/9402b383b4ae406c827d3bbcce4e97fa/manifest.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medical_reimbursement_metrics.csv","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medical_reimbursement_metrics.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medical_reimbursement_pl.csv","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medishield_life_claim_experience.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medishield_utilisation_commentary.md","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medishield_utilisation_llm_audit.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/medishield_utilisation_result.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/metric_mapping.csv","output/runs/9402b383b4ae406c827d3bbcce4e97fa/pnl_items_snapshot.png","output/runs/9402b383b4ae406c827d3bbcce4e97fa/relevant_external_research.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/singstat_utilisation_analysis.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/singstat_utilisation_changes.csv","output/runs/9402b383b4ae406c827d3bbcce4e97fa/singstat_utilisation_counts.csv","output/runs/9402b383b4ae406c827d3bbcce4e97fa/singstat_utilisation_provenance.json","output/runs/9402b383b4ae406c827d3bbcce4e97fa/updated_commentary.md","output/runs/9402b383b4ae406c827d3bbcce4e97fa/workbook_structure.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/analytical_claims.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/claim_experience_snapshot.png","output/runs/acf487d42d2348c0933d83afd15f8cc7/context_source_provenance.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/data_quality_report.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/draft_commentary.md","output/runs/acf487d42d2348c0933d83afd15f8cc7/external_healthcare_context.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/financial_metrics_snapshot.png","output/runs/acf487d42d2348c0933d83afd15f8cc7/initial_commentary.md","output/runs/acf487d42d2348c0933d83afd15f8cc7/manifest.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/medical_reimbursement_metrics.csv","output/runs/acf487d42d2348c0933d83afd15f8cc7/medical_reimbursement_metrics.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/medical_reimbursement_pl.csv","output/runs/acf487d42d2348c0933d83afd15f8cc7/medishield_life_claim_experience.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/medishield_utilisation_llm_audit.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/medishield_utilisation_result.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/metric_mapping.csv","output/runs/acf487d42d2348c0933d83afd15f8cc7/pnl_items_snapshot.png","output/runs/acf487d42d2348c0933d83afd15f8cc7/singstat_utilisation_analysis.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/singstat_utilisation_changes.csv","output/runs/acf487d42d2348c0933d83afd15f8cc7/singstat_utilisation_counts.csv","output/runs/acf487d42d2348c0933d83afd15f8cc7/singstat_utilisation_provenance.json","output/runs/acf487d42d2348c0933d83afd15f8cc7/workbook_structure.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/analytical_claims.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/claim_experience_snapshot.png","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/commentary_with_utilisation.md","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/context_source_provenance.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/data_quality_report.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/draft_commentary.md","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/evaluator_feedback.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/external_healthcare_context.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/financial_metrics_snapshot.png","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/initial_commentary.md","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/manifest.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medical_reimbursement_metrics.csv","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medical_reimbursement_metrics.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medical_reimbursement_pl.csv","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medishield_life_claim_experience.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medishield_utilisation_commentary.md","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medishield_utilisation_llm_audit.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/medishield_utilisation_result.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/metric_mapping.csv","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/pnl_items_snapshot.png","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/singstat_utilisation_analysis.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/singstat_utilisation_changes.csv","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/singstat_utilisation_counts.csv","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/singstat_utilisation_provenance.json","output/runs/c3a8fe7f71304c7f8c1173fbcb58427e/workbook_structure.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/analytical_claims.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/claim_experience_snapshot.png","output/runs/cea543d3e4574e9ea61236e95b4e4164/commentary_with_utilisation.md","output/runs/cea543d3e4574e9ea61236e95b4e4164/context_source_provenance.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/data_quality_report.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/external_healthcare_context.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/financial_metrics_snapshot.png","output/runs/cea543d3e4574e9ea61236e95b4e4164/initial_commentary.md","output/runs/cea543d3e4574e9ea61236e95b4e4164/manifest.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/medical_reimbursement_metrics.csv","output/runs/cea543d3e4574e9ea61236e95b4e4164/medical_reimbursement_metrics.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/medical_reimbursement_pl.csv","output/runs/cea543d3e4574e9ea61236e95b4e4164/medishield_life_claim_experience.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/medishield_utilisation_commentary.md","output/runs/cea543d3e4574e9ea61236e95b4e4164/medishield_utilisation_llm_audit.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/medishield_utilisation_result.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/metric_mapping.csv","output/runs/cea543d3e4574e9ea61236e95b4e4164/pnl_items_snapshot.png","output/runs/cea543d3e4574e9ea61236e95b4e4164/singstat_utilisation_analysis.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/singstat_utilisation_changes.csv","output/runs/cea543d3e4574e9ea61236e95b4e4164/singstat_utilisation_counts.csv","output/runs/cea543d3e4574e9ea61236e95b4e4164/singstat_utilisation_provenance.json","output/runs/cea543d3e4574e9ea61236e95b4e4164/workbook_structure.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/analytical_claims.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/claim_experience_snapshot.png","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/commentary_with_utilisation.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/context_source_provenance.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/data_quality_report.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/draft_commentary.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/evaluator_feedback.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/external_healthcare_context.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/external_research_output.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/financial_metrics_snapshot.png","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/hospital_changes_research.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/initial_commentary.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/manifest.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medical_reimbursement_metrics.csv","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medical_reimbursement_metrics.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medical_reimbursement_pl.csv","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medishield_life_claim_experience.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medishield_utilisation_commentary.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medishield_utilisation_llm_audit.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/medishield_utilisation_result.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/metric_mapping.csv","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/pnl_items_snapshot.png","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/raw_validation.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/relevant_external_research.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/research_investigation_trace.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/singstat_utilisation_analysis.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/singstat_utilisation_changes.csv","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/singstat_utilisation_counts.csv","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/singstat_utilisation_provenance.json","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/updated_commentary.md","output/runs/fe1da2164b8f4066b6ecbd13e47f0b60/workbook_structure.json","prompts/external_research.md","prompts/external_research_local.md","prompts/medishield_utilisation.md","ref.bib","tests/__pycache__/test_atomic_writes.cpython-311.pyc","tests/__pycache__/test_external_research.cpython-311.pyc","tests/__pycache__/test_failure_paths.cpython-311.pyc","tests/__pycache__/test_research_improvements.cpython-311.pyc","tests/__pycache__/test_utilisation.cpython-311.pyc","tests/__pycache__/test_workflow.cpython-311.pyc","tests/fixtures/expected_metrics.csv","tests/fixtures/source_metrics.csv","tests/test_atomic_writes.py","tests/test_external_research.py","tests/test_failure_paths.py","tests/test_research_improvements.py","tests/test_utilisation.py","tests/test_workflow.py","workflow/__init__.py","workflow/__pycache__/__init__.cpython-311.pyc","workflow/__pycache__/__init__.cpython-312.pyc","workflow/__pycache__/research_cache.cpython-311.pyc","workflow/__pycache__/research_cache.cpython-312.pyc","workflow/__pycache__/research_evaluation.cpython-311.pyc","workflow/__pycache__/research_plan.cpython-311.pyc","workflow/__pycache__/research_plan.cpython-312.pyc","workflow/__pycache__/research_reporting.cpython-311.pyc","workflow/__pycache__/research_reporting.cpython-312.pyc","workflow/__pycache__/workflow_runner.cpython-311.pyc","workflow/__pycache__/workflow_runner.cpython-312.pyc","workflow/__pycache__/workflow_utils.cpython-311.pyc","workflow/__pycache__/workflow_utils.cpython-312.pyc","workflow/research_cache.py","workflow/research_evaluation.py","workflow/research_plan.py","workflow/research_reporting.py","workflow/workflow_runner.py","workflow/workflow_utils.py"]}
+  </script>
+  <!--radix_placeholder_navigation_in_header-->
+<meta name="distill:offset" content="../.."/>
+
+<script type="application/javascript">
+
+  window.headroom_prevent_pin = false;
+
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+
+    // initialize headroom for banner
+    var header = $('header').get(0);
+    var headerHeight = header.offsetHeight;
+    var headroom = new Headroom(header, {
+      tolerance: 5,
+      onPin : function() {
+        if (window.headroom_prevent_pin) {
+          window.headroom_prevent_pin = false;
+          headroom.unpin();
+        }
+      }
+    });
+    headroom.init();
+    if(window.location.hash)
+      headroom.unpin();
+    $(header).addClass('headroom--transition');
+
+    // offset scroll location for banner on hash change
+    // (see: https://github.com/WickyNilliams/headroom.js/issues/38)
+    window.addEventListener("hashchange", function(event) {
+      window.scrollTo(0, window.pageYOffset - (headerHeight + 25));
+    });
+
+    // responsive menu
+    $('.distill-site-header').each(function(i, val) {
+      var topnav = $(this);
+      var toggle = topnav.find('.nav-toggle');
+      toggle.on('click', function() {
+        topnav.toggleClass('responsive');
+      });
+    });
+
+    // nav dropdowns
+    $('.nav-dropbtn').click(function(e) {
+      $(this).next('.nav-dropdown-content').toggleClass('nav-dropdown-active');
+      $(this).parent().siblings('.nav-dropdown')
+         .children('.nav-dropdown-content').removeClass('nav-dropdown-active');
+    });
+    $("body").click(function(e){
+      $('.nav-dropdown-content').removeClass('nav-dropdown-active');
+    });
+    $(".nav-dropdown").click(function(e){
+      e.stopPropagation();
+    });
+  });
+</script>
+
+<style type="text/css">
+
+/* Theme (user-documented overrideables for nav appearance) */
+
+.distill-site-nav {
+  color: rgba(255, 255, 255, 0.8);
+  background-color: #0F2E3D;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.distill-site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.distill-site-nav a:hover {
+  color: white;
+}
+
+@media print {
+  .distill-site-nav {
+    display: none;
+  }
+}
+
+.distill-site-header {
+
+}
+
+.distill-site-footer {
+
+}
+
+
+/* Site Header */
+
+.distill-site-header {
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 3;
+}
+
+.distill-site-header .nav-left {
+  display: inline-block;
+  margin-left: 8px;
+}
+
+@media screen and (max-width: 768px) {
+  .distill-site-header .nav-left {
+    margin-left: 0;
+  }
+}
+
+
+.distill-site-header .nav-right {
+  float: right;
+  margin-right: 8px;
+}
+
+.distill-site-header a,
+.distill-site-header .title {
+  display: inline-block;
+  text-align: center;
+  padding: 14px 10px 14px 10px;
+}
+
+.distill-site-header .title {
+  font-size: 18px;
+  min-width: 150px;
+}
+
+.distill-site-header .logo {
+  padding: 0;
+}
+
+.distill-site-header .logo img {
+  display: none;
+  max-height: 20px;
+  width: auto;
+  margin-bottom: -4px;
+}
+
+.distill-site-header .nav-image img {
+  max-height: 18px;
+  width: auto;
+  display: inline-block;
+  margin-bottom: -3px;
+}
+
+
+
+@media screen and (min-width: 1000px) {
+  .distill-site-header .logo img {
+    display: inline-block;
+  }
+  .distill-site-header .nav-left {
+    margin-left: 20px;
+  }
+  .distill-site-header .nav-right {
+    margin-right: 20px;
+  }
+  .distill-site-header .title {
+    padding-left: 12px;
+  }
+}
+
+
+.distill-site-header .nav-toggle {
+  display: none;
+}
+
+.nav-dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+.nav-dropdown .nav-dropbtn {
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 16px 10px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+  margin-top: 1px;
+  z-index: 2;
+}
+
+.nav-dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 4px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+  z-index: 1;
+  margin-top: 2px;
+  white-space: nowrap;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.nav-dropdown-content hr {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav-dropdown-active {
+  display: block;
+}
+
+.nav-dropdown-content a, .nav-dropdown-content .nav-dropdown-header {
+  color: black;
+  padding: 6px 24px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nav-dropdown-content .nav-dropdown-header {
+  display: block;
+  padding: 5px 24px;
+  padding-bottom: 0;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #999999;
+  white-space: nowrap;
+}
+
+.nav-dropdown:hover .nav-dropbtn {
+  color: white;
+}
+
+.nav-dropdown-content a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.nav-right .nav-dropdown-content {
+  margin-left: -45%;
+  right: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .distill-site-header a, .distill-site-header .nav-dropdown  {display: none;}
+  .distill-site-header a.nav-toggle {
+    float: right;
+    display: block;
+  }
+  .distill-site-header .title {
+    margin-left: 0;
+  }
+  .distill-site-header .nav-right {
+    margin-right: 0;
+  }
+  .distill-site-header {
+    overflow: hidden;
+  }
+  .nav-right .nav-dropdown-content {
+    margin-left: 0;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .distill-site-header.responsive {position: relative; min-height: 500px; }
+  .distill-site-header.responsive a.nav-toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .distill-site-header.responsive a,
+  .distill-site-header.responsive .nav-dropdown {
+    display: block;
+    text-align: left;
+  }
+  .distill-site-header.responsive .nav-left,
+  .distill-site-header.responsive .nav-right {
+    width: 100%;
+  }
+  .distill-site-header.responsive .nav-dropdown {float: none;}
+  .distill-site-header.responsive .nav-dropdown-content {position: relative;}
+  .distill-site-header.responsive .nav-dropdown .nav-dropbtn {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Site Footer */
+
+.distill-site-footer {
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 3;
+  margin-top: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+/* Headroom */
+
+d-title {
+  padding-top: 6rem;
+}
+
+@media print {
+  d-title {
+    padding-top: 4rem;
+  }
+}
+
+.headroom {
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.headroom--transition {
+  transition: all .4s ease-in-out;
+}
+
+.headroom--unpinned {
+  top: -100px;
+}
+
+.headroom--pinned {
+  top: 0;
+}
+
+/* adjust viewport for navbar height */
+/* helps vertically center bootstrap (non-distill) content */
+.min-vh-100 {
+  min-height: calc(100vh - 100px) !important;
+}
+
+</style>
+
+<script src="../../site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="../../site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"/>
+<link href="../../site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"/>
+<script src="../../site_libs/headroom-0.9.4/headroom.min.js"></script>
+<script src="../../site_libs/autocomplete-0.37.1/autocomplete.min.js"></script>
+<script src="../../site_libs/fuse-6.4.1/fuse.min.js"></script>
+
+<script type="application/javascript">
+
+function getMeta(metaName) {
+  var metas = document.getElementsByTagName('meta');
+  for (let i = 0; i < metas.length; i++) {
+    if (metas[i].getAttribute('name') === metaName) {
+      return metas[i].getAttribute('content');
+    }
+  }
+  return '';
+}
+
+function offsetURL(url) {
+  var offset = getMeta('distill:offset');
+  return offset ? offset + '/' + url : url;
+}
+
+function createFuseIndex() {
+
+  // create fuse index
+  var options = {
+    keys: [
+      { name: 'title', weight: 20 },
+      { name: 'categories', weight: 15 },
+      { name: 'description', weight: 10 },
+      { name: 'contents', weight: 5 },
+    ],
+    ignoreLocation: true,
+    threshold: 0
+  };
+  var fuse = new window.Fuse([], options);
+
+  // fetch the main search.json
+  return fetch(offsetURL('search.json'))
+    .then(function(response) {
+      if (response.status == 200) {
+        return response.json().then(function(json) {
+          // index main articles
+          json.articles.forEach(function(article) {
+            fuse.add(article);
+          });
+          // download collections and index their articles
+          return Promise.all(json.collections.map(function(collection) {
+            return fetch(offsetURL(collection)).then(function(response) {
+              if (response.status === 200) {
+                return response.json().then(function(articles) {
+                  articles.forEach(function(article) {
+                    fuse.add(article);
+                  });
+                })
+              } else {
+                return Promise.reject(
+                  new Error('Unexpected status from search index request: ' +
+                            response.status)
+                );
+              }
+            });
+          })).then(function() {
+            return fuse;
+          });
+        });
+
+      } else {
+        return Promise.reject(
+          new Error('Unexpected status from search index request: ' +
+                      response.status)
+        );
+      }
+    });
+}
+
+window.document.addEventListener("DOMContentLoaded", function (event) {
+
+  // get search element (bail if we don't have one)
+  var searchEl = window.document.getElementById('distill-search');
+  if (!searchEl)
+    return;
+
+  createFuseIndex()
+    .then(function(fuse) {
+
+      // make search box visible
+      searchEl.classList.remove('hidden');
+
+      // initialize autocomplete
+      var options = {
+        autoselect: true,
+        hint: false,
+        minLength: 2,
+      };
+      window.autocomplete(searchEl, options, [{
+        source: function(query, callback) {
+          const searchOptions = {
+            isCaseSensitive: false,
+            shouldSort: true,
+            minMatchCharLength: 2,
+            limit: 10,
+          };
+          var results = fuse.search(query, searchOptions);
+          callback(results
+            .map(function(result) { return result.item; })
+          );
+        },
+        templates: {
+          suggestion: function(suggestion) {
+            var img = suggestion.preview && Object.keys(suggestion.preview).length > 0
+              ? `<img src="${offsetURL(suggestion.preview)}"</img>`
+              : '';
+            var html = `
+              <div class="search-item">
+                <h3>${suggestion.title}</h3>
+                <div class="search-item-description">
+                  ${suggestion.description || ''}
+                </div>
+                <div class="search-item-preview">
+                  ${img}
+                </div>
+              </div>
+            `;
+            return html;
+          }
+        }
+      }]).on('autocomplete:selected', function(event, suggestion) {
+        window.location.href = offsetURL(suggestion.path);
+      });
+      // remove inline display style on autocompleter (we want to
+      // manage responsive display via css)
+      $('.algolia-autocomplete').css("display", "");
+    })
+    .catch(function(error) {
+      console.log(error);
+    });
+
+});
+
+</script>
+
+<style type="text/css">
+
+.nav-search {
+  font-size: x-small;
+}
+
+/* Algolioa Autocomplete */
+
+.algolia-autocomplete {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: sub;
+  background-color: white;
+  color: black;
+  padding: 6px;
+  padding-top: 8px;
+  padding-bottom: 0;
+  border-radius: 6px;
+  border: 1px #0F2E3D solid;
+  width: 180px;
+}
+
+
+@media screen and (max-width: 768px) {
+  .distill-site-nav .algolia-autocomplete {
+    display: none;
+    visibility: hidden;
+  }
+  .distill-site-nav.responsive .algolia-autocomplete {
+    display: inline-block;
+    visibility: visible;
+  }
+  .distill-site-nav.responsive .algolia-autocomplete .aa-dropdown-menu {
+    margin-left: 0;
+    width: 400px;
+    max-height: 400px;
+  }
+}
+
+.algolia-autocomplete .aa-input, .algolia-autocomplete .aa-hint {
+  width: 90%;
+  outline: none;
+  border: none;
+}
+
+.algolia-autocomplete .aa-hint {
+  color: #999;
+}
+.algolia-autocomplete .aa-dropdown-menu {
+  width: 550px;
+  max-height: 70vh;
+  overflow-x: visible;
+  overflow-y: scroll;
+  padding: 5px;
+  margin-top: 3px;
+  margin-left: -150px;
+  background-color: #fff;
+  border-radius: 5px;
+  border: 1px solid #999;
+  border-top: none;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion {
+  cursor: pointer;
+  padding: 5px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion:last-of-type {
+  border-bottom: none;
+  margin-bottom: 2px;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item {
+  overflow: hidden;
+  font-size: 0.8em;
+  line-height: 1.4em;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item h3 {
+  font-size: 1rem;
+  margin-block-start: 0;
+  margin-block-end: 5px;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-description {
+  display: inline-block;
+  overflow: hidden;
+  height: 2.8em;
+  width: 80%;
+  margin-right: 4%;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview {
+  display: inline-block;
+  width: 15%;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview img {
+  height: 3em;
+  width: auto;
+  display: none;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-item-preview img[src] {
+  display: initial;
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion.aa-cursor {
+  background-color: #eee;
+}
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion em {
+  font-weight: bold;
+  font-style: normal;
+}
+
+</style>
+
+
+<!--/radix_placeholder_navigation_in_header-->
+  <!--radix_placeholder_distill-->
+
+<style type="text/css">
+
+body {
+  background-color: white;
+}
+
+.pandoc-table {
+  width: 100%;
+}
+
+.pandoc-table>caption {
+  margin-bottom: 10px;
+}
+
+.pandoc-table th:not([align]) {
+  text-align: left;
+}
+
+.pagedtable-footer {
+  font-size: 15px;
+}
+
+d-byline .byline {
+  grid-template-columns: 2fr 2fr;
+}
+
+d-byline .byline h3 {
+  margin-block-start: 1.5em;
+}
+
+d-byline .byline .authors-affiliations h3 {
+  margin-block-start: 0.5em;
+}
+
+.authors-affiliations .orcid-id {
+  width: 16px;
+  height:16px;
+  margin-left: 4px;
+  margin-right: 4px;
+  vertical-align: middle;
+  padding-bottom: 2px;
+}
+
+d-title .dt-tags {
+  margin-top: 1em;
+  grid-column: text;
+}
+
+.dt-tags .dt-tag {
+  text-decoration: none;
+  display: inline-block;
+  color: rgba(0,0,0,0.6);
+  padding: 0em 0.4em;
+  margin-right: 0.5em;
+  margin-bottom: 0.4em;
+  font-size: 70%;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+d-article table.gt_table td,
+d-article table.gt_table th {
+  border-bottom: none;
+  font-size: 100%;
+}
+
+.html-widget {
+  margin-bottom: 2.0em;
+}
+
+.l-screen-inset {
+  padding-right: 16px;
+}
+
+.l-screen .caption {
+  margin-left: 10px;
+}
+
+.shaded {
+  background: rgb(247, 247, 247);
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.shaded .html-widget {
+  margin-bottom: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.shaded .shaded-content {
+  background: white;
+}
+
+.text-output {
+  margin-top: 0;
+  line-height: 1.5em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+hr.section-separator {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 0px;
+}
+
+
+d-byline {
+  border-top: none;
+}
+
+d-article {
+  padding-top: 2.5rem;
+  padding-bottom: 30px;
+  border-top: none;
+}
+
+d-appendix {
+  padding-top: 30px;
+}
+
+d-article>p>img {
+  width: 100%;
+}
+
+d-article h2 {
+  margin: 1rem 0 1.5rem 0;
+}
+
+d-article h3 {
+  margin-top: 1.5rem;
+}
+
+d-article iframe {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.0em;
+  width: 100%;
+}
+
+/* Tweak code blocks */
+
+d-article div.sourceCode code,
+d-article pre code {
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+}
+
+d-article pre,
+d-article div.sourceCode,
+d-article div.sourceCode pre {
+  overflow: auto;
+}
+
+d-article div.sourceCode {
+  background-color: white;
+}
+
+d-article div.sourceCode pre {
+  padding-left: 10px;
+  font-size: 12px;
+  border-left: 2px solid rgba(0,0,0,0.1);
+}
+
+d-article pre {
+  font-size: 12px;
+  color: black;
+  background: none;
+  margin-top: 0;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+d-article pre a {
+  border-bottom: none;
+}
+
+d-article pre a:hover {
+  border-bottom: none;
+  text-decoration: underline;
+}
+
+d-article details {
+  grid-column: text;
+  margin-bottom: 0.8em;
+}
+
+@media(min-width: 768px) {
+
+d-article pre,
+d-article div.sourceCode,
+d-article div.sourceCode pre {
+  overflow: visible !important;
+}
+
+d-article div.sourceCode pre {
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* tweak for Pandoc numbered line within distill */
+d-article pre.numberSource code > span {
+    left: -2em;
+}
+
+d-article pre {
+  font-size: 14px;
+}
+
+}
+
+figure img.external {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* CSS for d-contents */
+
+.d-contents {
+  grid-column: text;
+  color: rgba(0,0,0,0.8);
+  font-size: 0.9em;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+  padding-bottom: 0.5em;
+  margin-bottom: 1em;
+  padding-left: 0.25em;
+  justify-self: start;
+}
+
+@media(min-width: 1000px) {
+  .d-contents.d-contents-float {
+    height: 0;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    justify-self: center;
+    padding-right: 3em;
+    padding-left: 2em;
+  }
+}
+
+.d-contents nav h3 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+.d-contents li {
+  list-style-type: none
+}
+
+.d-contents nav > ul {
+  padding-left: 0;
+}
+
+.d-contents ul {
+  padding-left: 1em
+}
+
+.d-contents nav ul li {
+  margin-top: 0.6em;
+  margin-bottom: 0.2em;
+}
+
+.d-contents nav a {
+  font-size: 13px;
+  border-bottom: none;
+  text-decoration: none
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.d-contents nav a:hover {
+  text-decoration: underline solid rgba(0, 0, 0, 0.6)
+}
+
+.d-contents nav > ul > li > a {
+  font-weight: 600;
+}
+
+.d-contents nav > ul > li > ul {
+  font-weight: inherit;
+}
+
+.d-contents nav > ul > li > ul > li {
+  margin-top: 0.2em;
+}
+
+
+.d-contents nav ul {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+.d-article-with-toc h2:nth-child(2) {
+  margin-top: 0;
+}
+
+
+/* Figure */
+
+.figure {
+  position: relative;
+  margin-bottom: 2.5em;
+  margin-top: 1.5em;
+}
+
+.figure .caption {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+  line-height: 1.5em;
+}
+
+.figure img.external {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.figure .caption a {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.figure .caption b,
+.figure .caption strong, {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 1.0);
+}
+
+/* Citations */
+
+d-article .citation {
+  color: inherit;
+  cursor: inherit;
+}
+
+div.hanging-indent{
+  margin-left: 1em; text-indent: -1em;
+}
+
+/* Citation hover box */
+
+.tippy-box[data-theme~=light-border] {
+  background-color: rgba(250, 250, 250, 0.95);
+}
+
+.tippy-content > p {
+  margin-bottom: 0;
+  padding: 2px;
+}
+
+
+/* Tweak 1000px media break to show more text */
+
+@media(min-width: 1000px) {
+  .base-grid,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-article,
+  d-appendix,
+  distill-appendix,
+  d-byline,
+  d-footnote-list,
+  d-citation-list,
+  distill-footer {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 80px [middle-start] 50px [text-start kicker-end] 65px 65px 65px 65px 65px 65px 65px 65px [text-end gutter-start] 65px [middle-end] 65px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+
+  .grid {
+    grid-column-gap: 16px;
+  }
+
+  d-article {
+    font-size: 1.06rem;
+    line-height: 1.7em;
+  }
+  figure .caption, .figure .caption, figure figcaption {
+    font-size: 13px;
+  }
+}
+
+@media(min-width: 1180px) {
+  .base-grid,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-article,
+  d-appendix,
+  distill-appendix,
+  d-byline,
+  d-footnote-list,
+  d-citation-list,
+  distill-footer {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] 60px 60px 60px 60px 60px 60px 60px 60px [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 32px;
+  }
+
+  .grid {
+    grid-column-gap: 32px;
+  }
+}
+
+
+/* Get the citation styles for the appendix (not auto-injected on render since
+   we do our own rendering of the citation appendix) */
+
+d-appendix .citation-appendix,
+.d-appendix .citation-appendix {
+  font-size: 11px;
+  line-height: 15px;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  padding-left: 18px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(0, 0, 0, 0.02);
+  padding: 10px 18px;
+  border-radius: 3px;
+  color: rgba(150, 150, 150, 1);
+  overflow: hidden;
+  margin-top: -12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Include appendix styles here so they can be overridden */
+
+d-appendix {
+  contain: layout style;
+  font-size: 0.8em;
+  line-height: 1.7em;
+  margin-top: 60px;
+  margin-bottom: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: rgba(0,0,0,0.5);
+  padding-top: 60px;
+  padding-bottom: 48px;
+}
+
+d-appendix h3 {
+  grid-column: page-start / text-start;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 1em;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.65);
+}
+
+d-appendix h3 + * {
+  margin-top: 1em;
+}
+
+d-appendix ol {
+  padding: 0 0 0 15px;
+}
+
+@media (min-width: 768px) {
+  d-appendix ol {
+    padding: 0 0 0 30px;
+    margin-left: -30px;
+  }
+}
+
+d-appendix li {
+  margin-bottom: 1em;
+}
+
+d-appendix a {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+d-appendix > * {
+  grid-column: text;
+}
+
+d-appendix > d-footnote-list,
+d-appendix > d-citation-list,
+d-appendix > distill-appendix {
+  grid-column: screen;
+}
+
+/* Include footnote styles here so they can be overridden */
+
+d-footnote-list {
+  contain: layout style;
+}
+
+d-footnote-list > * {
+  grid-column: text;
+}
+
+d-footnote-list a.footnote-backlink {
+  color: rgba(0,0,0,0.3);
+  padding-left: 0.5em;
+}
+
+
+
+/* Anchor.js */
+
+.anchorjs-link {
+  /*transition: all .25s linear; */
+  text-decoration: none;
+  border-bottom: none;
+}
+*:hover > .anchorjs-link {
+  margin-left: -1.125em !important;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Social footer */
+
+.social_footer {
+  margin-top: 30px;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.67);
+}
+
+.disqus-comments {
+  margin-right: 30px;
+}
+
+.disqus-comment-count {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+#disqus_thread {
+  margin-top: 30px;
+}
+
+.article-sharing a {
+  border-bottom: none;
+  margin-right: 8px;
+}
+
+.article-sharing a:hover {
+  border-bottom: none;
+}
+
+.sidebar-section.subscribe {
+  font-size: 12px;
+  line-height: 1.6em;
+}
+
+.subscribe p {
+  margin-bottom: 0.5em;
+}
+
+
+.article-footer .subscribe {
+  font-size: 15px;
+  margin-top: 45px;
+}
+
+
+.sidebar-section.custom {
+  font-size: 12px;
+  line-height: 1.6em;
+}
+
+.custom p {
+  margin-bottom: 0.5em;
+}
+
+/* Styles for listing layout (hide title) */
+.layout-listing d-title, .layout-listing .d-title {
+  display: none;
+}
+
+/* Styles for posts lists (not auto-injected) */
+
+
+.posts-with-sidebar {
+  padding-left: 45px;
+  padding-right: 45px;
+}
+
+.posts-list .description h2,
+.posts-list .description p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.posts-list .description h2 {
+  font-weight: 700;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.posts-list h2.post-tag {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding-bottom: 12px;
+}
+.posts-list {
+  margin-top: 60px;
+  margin-bottom: 24px;
+}
+
+.posts-list .post-preview {
+  text-decoration: none;
+  overflow: hidden;
+  display: block;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 24px 0;
+}
+
+.post-preview-last {
+  border-bottom: none !important;
+}
+
+.posts-list .posts-list-caption {
+  grid-column: screen;
+  font-weight: 400;
+}
+
+.posts-list .post-preview h2 {
+  margin: 0 0 6px 0;
+  line-height: 1.2em;
+  font-style: normal;
+  font-size: 24px;
+}
+
+.posts-list .post-preview p {
+  margin: 0 0 12px 0;
+  line-height: 1.4em;
+  font-size: 16px;
+}
+
+.posts-list .post-preview .thumbnail {
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  position: relative;
+  max-width: 500px;
+}
+.posts-list .post-preview img {
+  width: 100%;
+  display: block;
+}
+
+.posts-list .metadata {
+  font-size: 12px;
+  line-height: 1.4em;
+  margin-bottom: 18px;
+}
+
+.posts-list .metadata > * {
+  display: inline-block;
+}
+
+.posts-list .metadata .publishedDate {
+  margin-right: 2em;
+}
+
+.posts-list .metadata .dt-authors {
+  display: block;
+  margin-top: 0.3em;
+  margin-right: 2em;
+}
+
+.posts-list .dt-tags {
+  display: block;
+  line-height: 1em;
+}
+
+.posts-list .dt-tags .dt-tag {
+  display: inline-block;
+  color: rgba(0,0,0,0.6);
+  padding: 0.3em 0.4em;
+  margin-right: 0.2em;
+  margin-bottom: 0.4em;
+  font-size: 60%;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.posts-list img {
+  opacity: 1;
+}
+
+.posts-list img[data-src] {
+  opacity: 0;
+}
+
+.posts-more {
+  clear: both;
+}
+
+
+.posts-sidebar {
+  font-size: 16px;
+}
+
+.posts-sidebar h3 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.sidebar-section {
+  margin-bottom: 30px;
+}
+
+.categories ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.categories li {
+  color: rgba(0, 0, 0, 0.8);
+  margin-bottom: 0;
+}
+
+.categories li>a {
+  border-bottom: none;
+}
+
+.categories li>a:hover {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.categories .active {
+  font-weight: 600;
+}
+
+.categories .category-count {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+
+@media(min-width: 768px) {
+  .posts-list .post-preview h2 {
+    font-size: 26px;
+  }
+  .posts-list .post-preview .thumbnail {
+    float: right;
+    width: 30%;
+    margin-bottom: 0;
+  }
+  .posts-list .post-preview .description {
+    float: left;
+    width: 45%;
+  }
+  .posts-list .post-preview .metadata {
+    float: left;
+    width: 20%;
+    margin-top: 8px;
+  }
+  .posts-list .post-preview p {
+    margin: 0 0 12px 0;
+    line-height: 1.5em;
+    font-size: 16px;
+  }
+  .posts-with-sidebar .posts-list {
+    float: left;
+    width: 75%;
+  }
+  .posts-with-sidebar .posts-sidebar {
+    float: right;
+    width: 20%;
+    margin-top: 60px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+
+/* Improve display for browsers without grid (IE/Edge <= 15) */
+
+.downlevel {
+  line-height: 1.6em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+}
+
+.downlevel .d-title {
+  padding-top: 6rem;
+  padding-bottom: 1.5rem;
+}
+
+.downlevel .d-title h1 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin: 0 0 0.5rem;
+}
+
+.downlevel .d-title p {
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.55em;
+  margin-top: 0;
+}
+
+.downlevel .d-byline {
+  padding-top: 0.8em;
+  padding-bottom: 0.8em;
+  font-size: 0.8rem;
+  line-height: 1.8em;
+}
+
+.downlevel .section-separator {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.downlevel .d-article {
+  font-size: 1.06rem;
+  line-height: 1.7em;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+
+.downlevel .d-appendix {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
+  font-size: 0.8em;
+  line-height: 1.7em;
+  margin-bottom: 0;
+  color: rgba(0,0,0,0.5);
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+
+.downlevel .footnotes ol {
+  padding-left: 13px;
+}
+
+.downlevel .base-grid,
+.downlevel .distill-header,
+.downlevel .d-title,
+.downlevel .d-abstract,
+.downlevel .d-article,
+.downlevel .d-appendix,
+.downlevel .distill-appendix,
+.downlevel .d-byline,
+.downlevel .d-footnote-list,
+.downlevel .d-citation-list,
+.downlevel .distill-footer,
+.downlevel .appendix-bottom,
+.downlevel .posts-container {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media(min-width: 768px) {
+  .downlevel .base-grid,
+  .downlevel .distill-header,
+  .downlevel .d-title,
+  .downlevel .d-abstract,
+  .downlevel .d-article,
+  .downlevel .d-appendix,
+  .downlevel .distill-appendix,
+  .downlevel .d-byline,
+  .downlevel .d-footnote-list,
+  .downlevel .d-citation-list,
+  .downlevel .distill-footer,
+  .downlevel .appendix-bottom,
+  .downlevel .posts-container {
+  padding-left: 150px;
+  padding-right: 150px;
+  max-width: 900px;
+}
+}
+
+.downlevel pre code {
+  display: block;
+  border-left: 2px solid rgba(0, 0, 0, .1);
+  padding: 0 0 0 20px;
+  font-size: 14px;
+}
+
+.downlevel code, .downlevel pre {
+  color: black;
+  background: none;
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+.downlevel .posts-list .post-preview {
+  color: inherit;
+}
+
+
+
+</style>
+
+<script type="application/javascript">
+
+function is_downlevel_browser() {
+  if (bowser.isUnsupportedBrowser({ msie: "12", msedge: "16"},
+                                 window.navigator.userAgent)) {
+    return true;
+  } else {
+    return window.load_distill_framework === undefined;
+  }
+}
+
+// show body when load is complete
+function on_load_complete() {
+
+  // add anchors
+  if (window.anchors) {
+    window.anchors.options.placement = 'left';
+    window.anchors.add('d-article > h2, d-article > h3, d-article > h4, d-article > h5');
+  }
+
+
+  // set body to visible
+  document.body.style.visibility = 'visible';
+
+  // force redraw for leaflet widgets
+  if (window.HTMLWidgets) {
+    var maps = window.HTMLWidgets.findAll(".leaflet");
+    $.each(maps, function(i, el) {
+      var map = this.getMap();
+      map.invalidateSize();
+      map.eachLayer(function(layer) {
+        if (layer instanceof L.TileLayer)
+          layer.redraw();
+      });
+    });
+  }
+
+  // trigger 'shown' so htmlwidgets resize
+  $('d-article').trigger('shown');
+}
+
+function init_distill() {
+
+  init_common();
+
+  // create front matter
+  var front_matter = $('<d-front-matter></d-front-matter>');
+  $('#distill-front-matter').wrap(front_matter);
+
+  // create d-title
+  $('.d-title').changeElementType('d-title');
+
+  // separator
+  var separator = '<hr class="section-separator" style="clear: both"/>';
+  // prepend separator above appendix
+  $('.d-byline').before(separator);
+  $('.d-article').before(separator);
+
+  // create d-byline
+  var byline = $('<d-byline></d-byline>');
+  $('.d-byline').replaceWith(byline);
+
+  // create d-article
+  var article = $('<d-article></d-article>');
+  $('.d-article').wrap(article).children().unwrap();
+
+  // move posts container into article
+  $('.posts-container').appendTo($('d-article'));
+
+  // create d-appendix
+  $('.d-appendix').changeElementType('d-appendix');
+
+  // flag indicating that we have appendix items
+  var appendix = $('.appendix-bottom').children('h3').length > 0;
+
+  // replace footnotes with <d-footnote>
+  $('.footnote-ref').each(function(i, val) {
+    appendix = true;
+    var href = $(this).attr('href');
+    var id = href.replace('#', '');
+    var fn = $('#' + id);
+    var fn_p = $('#' + id + '>p');
+    fn_p.find('.footnote-back').remove();
+    var text = fn_p.html();
+    var dtfn = $('<d-footnote></d-footnote>');
+    dtfn.html(text);
+    $(this).replaceWith(dtfn);
+  });
+  // remove footnotes
+  $('.footnotes').remove();
+
+  // move refs into #references-listing
+  $('#references-listing').replaceWith($('#refs'));
+
+  $('h1.appendix, h2.appendix').each(function(i, val) {
+    $(this).changeElementType('h3');
+  });
+  $('h3.appendix').each(function(i, val) {
+    var id = $(this).attr('id');
+    $('.d-contents a[href="#' + id + '"]').parent().remove();
+    appendix = true;
+    $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('d-appendix'));
+  });
+
+  // show d-appendix if we have appendix content
+  $("d-appendix").css('display', appendix ? 'grid' : 'none');
+
+  // localize layout chunks to just output
+  $('.layout-chunk').each(function(i, val) {
+
+    // capture layout
+    var layout = $(this).attr('data-layout');
+
+    // apply layout to markdown level block elements
+    var elements = $(this).children().not('details, div.sourceCode, pre, script');
+    elements.each(function(i, el) {
+      var layout_div = $('<div class="' + layout + '"></div>');
+      if (layout_div.hasClass('shaded')) {
+        var shaded_content = $('<div class="shaded-content"></div>');
+        $(this).wrap(shaded_content);
+        $(this).parent().wrap(layout_div);
+      } else {
+        $(this).wrap(layout_div);
+      }
+    });
+
+
+    // unwrap the layout-chunk div
+    $(this).children().unwrap();
+  });
+
+  // remove code block used to force  highlighting css
+  $('.distill-force-highlighting-css').parent().remove();
+
+  // remove empty line numbers inserted by pandoc when using a
+  // custom syntax highlighting theme, except when numbering line
+  // in code chunk
+  $('pre:not(.numberLines) code.sourceCode a:empty').remove();
+
+  // load distill framework
+  load_distill_framework();
+
+  // wait for window.distillRunlevel == 4 to do post processing
+  function distill_post_process() {
+
+    if (!window.distillRunlevel || window.distillRunlevel < 4)
+      return;
+
+    // hide author/affiliations entirely if we have no authors
+    var front_matter = JSON.parse($("#distill-front-matter").html());
+    var have_authors = front_matter.authors && front_matter.authors.length > 0;
+    if (!have_authors)
+      $('d-byline').addClass('hidden');
+
+    // article with toc class
+    $('.d-contents').parent().addClass('d-article-with-toc');
+
+    // strip links that point to #
+    $('.authors-affiliations').find('a[href="#"]').removeAttr('href');
+
+    // add orcid ids
+    $('.authors-affiliations').find('.author').each(function(i, el) {
+      var orcid_id = front_matter.authors[i].orcidID;
+      var author_name = front_matter.authors[i].author
+      if (orcid_id) {
+        var a = $('<a></a>');
+        a.attr('href', 'https://orcid.org/' + orcid_id);
+        var img = $('<img></img>');
+        img.addClass('orcid-id');
+        img.attr('alt', author_name ? 'ORCID ID for ' + author_name : 'ORCID ID');
+        img.attr('src','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==');
+        a.append(img);
+        $(this).append(a);
+      }
+    });
+
+    // hide elements of author/affiliations grid that have no value
+    function hide_byline_column(caption) {
+      $('d-byline').find('h3:contains("' + caption + '")').parent().css('visibility', 'hidden');
+    }
+
+    // affiliations
+    var have_affiliations = false;
+    for (var i = 0; i<front_matter.authors.length; ++i) {
+      var author = front_matter.authors[i];
+      if (author.affiliation !== "&nbsp;") {
+        have_affiliations = true;
+        break;
+      }
+    }
+    if (!have_affiliations)
+      $('d-byline').find('h3:contains("Affiliations")').css('visibility', 'hidden');
+
+    // published date
+    if (!front_matter.publishedDate)
+      hide_byline_column("Published");
+
+    // document object identifier
+    var doi = $('d-byline').find('h3:contains("DOI")');
+    var doi_p = doi.next().empty();
+    if (!front_matter.doi) {
+      // if we have a citation and valid citationText then link to that
+      if ($('#citation').length > 0 && front_matter.citationText) {
+        doi.html('Citation');
+        $('<a href="#citation"></a>')
+          .text(front_matter.citationText)
+          .appendTo(doi_p);
+      } else {
+        hide_byline_column("DOI");
+      }
+    } else {
+      $('<a></a>')
+         .attr('href', "https://doi.org/" + front_matter.doi)
+         .html(front_matter.doi)
+         .appendTo(doi_p);
+    }
+
+     // change plural form of authors/affiliations
+    if (front_matter.authors.length === 1) {
+      var grid = $('.authors-affiliations');
+      grid.children('h3:contains("Authors")').text('Author');
+      grid.children('h3:contains("Affiliations")').text('Affiliation');
+    }
+
+    // remove d-appendix and d-footnote-list local styles
+    $('d-appendix > style:first-child').remove();
+    $('d-footnote-list > style:first-child').remove();
+
+    // move appendix-bottom entries to the bottom
+    $('.appendix-bottom').appendTo('d-appendix').children().unwrap();
+    $('.appendix-bottom').remove();
+
+    // hoverable references
+    $('span.citation[data-cites]').each(function() {
+      const citeChild = $(this).children()[0]
+      // Do not process if @xyz has been used without escaping and without bibliography activated
+      // https://github.com/rstudio/distill/issues/466
+      if (citeChild === undefined) return true
+
+      if (citeChild.nodeName == "D-FOOTNOTE") {
+        var fn = citeChild
+        $(this).html(fn.shadowRoot.querySelector("sup"))
+        $(this).id = fn.id
+        fn.remove()
+      }
+      var refs = $(this).attr('data-cites').split(" ");
+      var refHtml = refs.map(function(ref) {
+        // Could use CSS.escape too here, we insure backward compatibility in navigator
+        return "<p>" + $('div[id="ref-' + ref + '"]').html() + "</p>";
+      }).join("\n");
+      window.tippy(this, {
+        allowHTML: true,
+        content: refHtml,
+        maxWidth: 500,
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start'
+      });
+    });
+
+    // fix footnotes in tables (#411)
+    // replacing broken distill.pub feature
+    $('table d-footnote').each(function() {
+      // we replace internal showAtNode methode which is triggered when hovering a footnote
+      this.hoverBox.showAtNode = function(node) {
+        // ported from https://github.com/distillpub/template/pull/105/files
+        calcOffset = function(elem) {
+            let x = elem.offsetLeft;
+            let y = elem.offsetTop;
+            // Traverse upwards until an `absolute` element is found or `elem`
+            // becomes null.
+            while (elem = elem.offsetParent && elem.style.position != 'absolute') {
+                x += elem.offsetLeft;
+                y += elem.offsetTop;
+            }
+
+            return { left: x, top: y };
+        }
+        // https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetTop
+        const bbox = node.getBoundingClientRect();
+        const offset = calcOffset(node);
+        this.show([offset.left + bbox.width, offset.top + bbox.height]);
+      }
+    })
+
+    // clear polling timer
+    clearInterval(tid);
+
+    // show body now that everything is ready
+    on_load_complete();
+  }
+
+  var tid = setInterval(distill_post_process, 50);
+  distill_post_process();
+
+}
+
+function init_downlevel() {
+
+  init_common();
+
+   // insert hr after d-title
+  $('.d-title').after($('<hr class="section-separator"/>'));
+
+  // check if we have authors
+  var front_matter = JSON.parse($("#distill-front-matter").html());
+  var have_authors = front_matter.authors && front_matter.authors.length > 0;
+
+  // manage byline/border
+  if (!have_authors)
+    $('.d-byline').remove();
+  $('.d-byline').after($('<hr class="section-separator"/>'));
+  $('.d-byline a').remove();
+
+  // remove toc
+  $('.d-contents').remove();
+
+  // move appendix elements
+  $('h1.appendix, h2.appendix').each(function(i, val) {
+    $(this).changeElementType('h3');
+  });
+  $('h3.appendix').each(function(i, val) {
+    $(this).nextUntil($('h1, h2, h3')).addBack().appendTo($('.d-appendix'));
+  });
+
+
+  // inject headers into references and footnotes
+  var refs_header = $('<h3></h3>');
+  refs_header.text('References');
+  $('#refs').prepend(refs_header);
+
+  var footnotes_header = $('<h3></h3');
+  footnotes_header.text('Footnotes');
+  $('.footnotes').children('hr').first().replaceWith(footnotes_header);
+
+  // move appendix-bottom entries to the bottom
+  $('.appendix-bottom').appendTo('.d-appendix').children().unwrap();
+  $('.appendix-bottom').remove();
+
+  // remove appendix if it's empty
+  if ($('.d-appendix').children().length === 0)
+    $('.d-appendix').remove();
+
+  // prepend separator above appendix
+  $('.d-appendix').before($('<hr class="section-separator" style="clear: both"/>'));
+
+  // trim code
+  $('pre>code').each(function(i, val) {
+    $(this).html($.trim($(this).html()));
+  });
+
+  // move posts-container right before article
+  $('.posts-container').insertBefore($('.d-article'));
+
+  $('body').addClass('downlevel');
+
+  on_load_complete();
+}
+
+
+function init_common() {
+
+  // jquery plugin to change element types
+  (function($) {
+    $.fn.changeElementType = function(newType) {
+      var attrs = {};
+
+      $.each(this[0].attributes, function(idx, attr) {
+        attrs[attr.nodeName] = attr.nodeValue;
+      });
+
+      this.replaceWith(function() {
+        return $("<" + newType + "/>", attrs).append($(this).contents());
+      });
+    };
+  })(jQuery);
+
+  // prevent underline for linked images
+  $('a > img').parent().css({'border-bottom' : 'none'});
+
+  // mark non-body figures created by knitr chunks as 100% width
+  $('.layout-chunk').each(function(i, val) {
+    var figures = $(this).find('img, .html-widget');
+    // ignore leaflet img layers (#106)
+    figures = figures.filter(':not(img[class*="leaflet"])')
+    if ($(this).attr('data-layout') !== "l-body") {
+      figures.css('width', '100%');
+    } else {
+      figures.css('max-width', '100%');
+      figures.filter("[width]").each(function(i, val) {
+        var fig = $(this);
+        fig.css('width', fig.attr('width') + 'px');
+      });
+
+    }
+  });
+
+  // auto-append index.html to post-preview links in file: protocol
+  // and in rstudio ide preview
+  $('.post-preview').each(function(i, val) {
+    if (window.location.protocol === "file:")
+      $(this).attr('href', $(this).attr('href') + "index.html");
+  });
+
+  // get rid of index.html references in header
+  if (window.location.protocol !== "file:") {
+    $('.distill-site-header a[href]').each(function(i,val) {
+      $(this).attr('href', $(this).attr('href').replace(/^index[.]html/, "./"));
+    });
+  }
+
+  // add class to pandoc style tables
+  $('tr.header').parent('thead').parent('table').addClass('pandoc-table');
+  $('.kable-table').children('table').addClass('pandoc-table');
+
+  // add figcaption style to table captions
+  $('caption').parent('table').addClass("figcaption");
+
+  // initialize posts list
+  if (window.init_posts_list)
+    window.init_posts_list();
+
+  // implmement disqus comment link
+  $('.disqus-comment-count').click(function() {
+    window.headroom_prevent_pin = true;
+    $('#disqus_thread').toggleClass('hidden');
+    if (!$('#disqus_thread').hasClass('hidden')) {
+      var offset = $(this).offset();
+      $(window).resize();
+      $('html, body').animate({
+        scrollTop: offset.top - 35
+      });
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (is_downlevel_browser())
+    init_downlevel();
+  else
+    window.addEventListener('WebComponentsReady', init_distill);
+});
+
+</script>
+
+<!--/radix_placeholder_distill-->
+  <script src="../../site_libs/header-attrs-2.29/header-attrs.js"></script>
+  <script src="../../site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+  <script src="../../site_libs/popper-2.6.0/popper.min.js"></script>
+  <link href="../../site_libs/tippy-6.2.7/tippy.css" rel="stylesheet" />
+  <link href="../../site_libs/tippy-6.2.7/tippy-light-border.css" rel="stylesheet" />
+  <script src="../../site_libs/tippy-6.2.7/tippy.umd.min.js"></script>
+  <script src="../../site_libs/anchor-4.2.2/anchor.min.js"></script>
+  <script src="../../site_libs/bowser-1.9.3/bowser.min.js"></script>
+  <script src="../../site_libs/webcomponents-2.0.0/webcomponents.js"></script>
+  <script src="../../site_libs/distill-2.2.21/template.v2.js"></script>
+  <!--radix_placeholder_site_in_header-->
+<!--/radix_placeholder_site_in_header-->
+
+
+</head>
+
+<body>
+
+<!--radix_placeholder_front_matter-->
+
+<script id="distill-front-matter" type="text/json">
+{"title":"Agentic Workflows in Actuarial Work","description":"Workflow methods, practical controls and a walkthrough of a medical insurance\ncommentary pipeline, illustrated with its saved output.","authors":[{"author":"Jasper Lok","authorURL":"https://jasperlok.netlify.app/","affiliation":"&nbsp;","affiliationURL":"#","orcidID":""}],"publishedDate":"2026-12-01T00:00:00.000+08:00","citationText":"Lok, 2026"}
+</script>
+
+<!--/radix_placeholder_front_matter-->
+<!--radix_placeholder_navigation_before_body-->
+<header class="header header--fixed" role="banner">
+<nav class="distill-site-nav distill-site-header">
+<div class="nav-left">
+<a href="../../index.html" class="title">When Actuarial Science Collides with Data Science</a>
+<input id="distill-search" class="nav-search hidden" type="text" placeholder="Search..."/>
+</div>
+<div class="nav-right">
+<a href="../../index.html">Home</a>
+<a href="../../about.html">About</a>
+<a href="../../past_proj.html">Past Projects &amp; Talks</a>
+<a href="../../blog_disclaimer.html">Blog Disclaimer</a>
+<a href="javascript:void(0);" class="nav-toggle">&#9776;</a>
+</div>
+</nav>
+</header>
+<!--/radix_placeholder_navigation_before_body-->
+<!--radix_placeholder_site_before_body-->
+<!--/radix_placeholder_site_before_body-->
+
+<div class="d-title">
+<h1>Agentic Workflows in Actuarial Work</h1>
+
+<!--radix_placeholder_categories-->
+<div class="dt-tags">
+  <a href="../../index.html#category:Agentic_AI" class="dt-tag">Agentic AI</a>
+  <a href="../../index.html#category:Actuarial_Workflow" class="dt-tag">Actuarial Workflow</a>
+</div>
+<!--/radix_placeholder_categories-->
+<p><p>Workflow methods, practical controls and a walkthrough of a medical insurance
+commentary pipeline, illustrated with its saved output.</p></p>
+</div>
+
+<div class="d-byline">
+  Jasper Lok <a href="https://jasperlok.netlify.app/" class="uri">https://jasperlok.netlify.app/</a> 
+  
+<br/>2026-12-01
+</div>
+
+<div class="d-article">
+<div class="d-contents d-contents-float">
+<nav class="l-text toc figcaption" id="TOC">
+<h3>Contents</h3>
+<ul>
+<li><a href="#why-explore-agentic-workflows" id="toc-why-explore-agentic-workflows">Why explore agentic workflows?</a></li>
+<li><a href="#what-is-an-agentic-workflow" id="toc-what-is-an-agentic-workflow">What is an agentic workflow?</a></li>
+<li><a href="#different-methods-and-when-to-use-them" id="toc-different-methods-and-when-to-use-them">Different methods and when to use them</a></li>
+<li><a href="#considerations-for-actuarial-work" id="toc-considerations-for-actuarial-work">Considerations for actuarial work</a>
+<ul>
+<li><a href="#define-the-task-and-authority" id="toc-define-the-task-and-authority">Define the task and authority</a></li>
+<li><a href="#keep-arithmetic-and-interpretation-separate" id="toc-keep-arithmetic-and-interpretation-separate">Keep arithmetic and interpretation separate</a></li>
+<li><a href="#preserve-definitions-and-source-records" id="toc-preserve-definitions-and-source-records">Preserve definitions and source records</a></li>
+<li><a href="#require-evidence-for-explanations" id="toc-require-evidence-for-explanations">Require evidence for explanations</a></li>
+<li><a href="#protect-data-and-tools" id="toc-protect-data-and-tools">Protect data and tools</a></li>
+<li><a href="#bound-cost-retries-and-memory" id="toc-bound-cost-retries-and-memory">Bound cost, retries and memory</a></li>
+<li><a href="#evaluate-the-whole-process" id="toc-evaluate-the-whole-process">Evaluate the whole process</a></li>
+</ul></li>
+<li><a href="#walkthrough-of-the-project" id="toc-walkthrough-of-the-project">Walkthrough of the project</a>
+<ul>
+<li><a href="#scope-and-flow" id="toc-scope-and-flow">Scope and flow</a></li>
+<li><a href="#python-modules" id="toc-python-modules">Python modules</a>
+<ul>
+<li><a href="#workflowworkflow_runner.py-execution-and-publication" id="toc-workflowworkflow_runner.py-execution-and-publication"><code>workflow/workflow_runner.py</code>: execution and publication</a></li>
+<li><a href="#workflowworkflow_utils.py-shared-controls" id="toc-workflowworkflow_utils.py-shared-controls"><code>workflow/workflow_utils.py</code>: shared controls</a></li>
+<li><a href="#workflowresearch_cache.py-reusable-research-checkpoints" id="toc-workflowresearch_cache.py-reusable-research-checkpoints"><code>workflow/research_cache.py</code>: reusable research checkpoints</a></li>
+<li><a href="#workflow__init__.py-package-marker" id="toc-workflow__init__.py-package-marker"><code>workflow/__init__.py</code>: package marker</a></li>
+</ul></li>
+<li><a href="#python-notebooks" id="toc-python-notebooks">Python notebooks</a></li>
+<li><a href="#python-test-files" id="toc-python-test-files">Python test files</a></li>
+</ul></li>
+<li><a href="#what-the-saved-output-looks-like" id="toc-what-the-saved-output-looks-like">What the saved output looks like</a>
+<ul>
+<li><a href="#ai-assisted-draft-human-review-required" id="toc-ai-assisted-draft-human-review-required">AI-assisted draft — human review required</a></li>
+<li><a href="#what-this-result-tells-us" id="toc-what-this-result-tells-us">What this result tells us</a></li>
+<li><a href="#limitations-of-this-demonstration" id="toc-limitations-of-this-demonstration">Limitations of this demonstration</a></li>
+</ul></li>
+<li><a href="#applications-in-conventional-actuarial-workflows" id="toc-applications-in-conventional-actuarial-workflows">Applications in conventional actuarial workflows</a></li>
+<li><a href="#closing-thoughts" id="toc-closing-thoughts">Closing thoughts</a></li>
+<li><a href="#sources-and-reproduction-notes" id="toc-sources-and-reproduction-notes">Sources and reproduction notes</a></li>
+<li><a href="#research-improvements-after-the-saved-run" id="toc-research-improvements-after-the-saved-run">Research improvements after the saved run</a></li>
+</ul>
+</nav>
+</div>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/justin-ha-ER3BuRKBJ2g-unsplash.jpg" width="2048" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@mekanizm?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Justin Ha</a> on <a href="https://unsplash.com/photos/a-toy-robot-with-a-camera-ER3BuRKBJ2g?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></p>
+<h1 id="why-explore-agentic-workflows">Why explore agentic workflows?</h1>
+<p>Actuarial reporting involves collecting spreadsheets, checking figures, calculating metrics, investigating changes and writing commentary. Calculations may already be automated, but investigation and explanation still take time.</p>
+<p>This post compares workflow designs and controls, using a medical insurance example. The aim is to support actuarial review while keeping calculations traceable and people responsible for decisions.</p>
+<p><strong>Reading scope:</strong></p>
+<ul>
+<li>This article describes the Python files and notebooks without running them.</li>
+<li>The example is a saved copy of <code>output/final_commentary.md</code>, read on 30 November 2026. Rendering does not run models, retrieve research or refresh results.</li>
+<li>Its status is <code>REVIEW_REQUIRED</code>: it is a draft requiring review.</li>
+</ul>
+<h1 id="what-is-an-agentic-workflow">What is an agentic workflow?</h1>
+<p>The key distinction is who chooses the next action. Conventional automation follows steps set in code, which can include model calls. An agent lets a large language model (LLM) choose actions and tools based on what it finds. This follows <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic’s workflow guide</a>.</p>
+<p>Here, an <em>agentic workflow</em> combines model judgement, tools, evidence and clear limits. A model might suggest reasons for rising claim frequency, choose searches and revise its explanation after reviewing evidence. The application limits its sources, time and authority.</p>
+<p>The LLM-assisted workflow used here combines:</p>
+<ul>
+<li>An objective, a model and permitted tools.</li>
+<li>Working state to track progress, evidence and a stopping rule.</li>
+<li>Instructions from a prompt, actions through tools and a coordinator (orchestrator) to manage the steps.</li>
+</ul>
+<p>This project is a <strong>fixed reporting pipeline with limited LLM research and review</strong>. Python handles calculations, initial commentary and the final readiness check. Models review utilisation and research outside sources. Naming a function a worker or evaluator does not make it an AI agent.</p>
+<h1 id="different-methods-and-when-to-use-them">Different methods and when to use them</h1>
+<p>The patterns below follow <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic’s workflow guide</a>. The actuarial examples are proposed uses, not measured results.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">How it works</th>
+<th style="text-align: left;">Possible actuarial application</th>
+<th style="text-align: left;">Main trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Conventional automation</td>
+<td style="text-align: left;">Executes a fixed calculation and reporting sequence.</td>
+<td style="text-align: left;">Reconcile totals, build triangles and calculate approved metrics.</td>
+<td style="text-align: left;">Predictable and testable; exceptions require explicit rules.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Retrieval-assisted single call</td>
+<td style="text-align: left;">Gives a model relevant source passages alongside a question.</td>
+<td style="text-align: left;">Summarise an assumption paper with source references.</td>
+<td style="text-align: left;">Simple, but missing or irrelevant evidence limits the answer. Retrieval alone does not make a system autonomous.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prompt chaining</td>
+<td style="text-align: left;">Splits a language task into ordered stages with intermediate checks.</td>
+<td style="text-align: left;">Extract policy provisions, structure them, then draft a comparison.</td>
+<td style="text-align: left;">Easier to inspect; an early extraction error can propagate.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Routing</td>
+<td style="text-align: left;">Directs a task to an appropriate specialist process.</td>
+<td style="text-align: left;">Send a claims anomaly to exposure, data-quality or benefit-change analysis.</td>
+<td style="text-align: left;">Efficient specialisation; incorrect routing can omit the relevant investigation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parallel work</td>
+<td style="text-align: left;">Processes independent subtasks and combines results.</td>
+<td style="text-align: left;">Investigate different insurers or product segments simultaneously.</td>
+<td style="text-align: left;">Can reduce elapsed time; needs consistent definitions and careful merging.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Orchestrator–worker</td>
+<td style="text-align: left;">A model determines subtasks at runtime from the problem and delegates them to workers.</td>
+<td style="text-align: left;">Investigate a profitability movement across claims, expenses and mix.</td>
+<td style="text-align: left;">Flexible coverage; overlapping work and omitted tasks need monitoring.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluator–optimizer</td>
+<td style="text-align: left;">A draft is reviewed against criteria and revised within a limit.</td>
+<td style="text-align: left;">Check an evidence-backed explanation and request a targeted correction.</td>
+<td style="text-align: left;">Useful feedback; repeated agreement is not independent assurance.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tool-using agent</td>
+<td style="text-align: left;">Chooses its next permitted action after observing results.</td>
+<td style="text-align: left;">Investigate an unfamiliar experience anomaly using approved datasets.</td>
+<td style="text-align: left;">Handles less predictable questions; requires tighter budgets and permissions.</td>
+</tr>
+</tbody>
+</table>
+<p>Patterns can be combined: a monthly pipeline could send only material exceptions to research, then place findings in a fixed report template. Multiple agents are optional and can make similar mistakes.</p>
+<p>Fixed calculations plus limited research suit this example: the required metrics are known, but explanations need flexible evidence gathering. More autonomy would not necessarily improve reliability.</p>
+<h1 id="considerations-for-actuarial-work">Considerations for actuarial work</h1>
+<h2 id="define-the-task-and-authority">Define the task and authority</h2>
+<p>Define the deliverable first: for example, a draft explaining material annual changes, with checked figures, evidence and open questions. Then specify:</p>
+<ul>
+<li>Which data the workflow can read and which outputs it can write.</li>
+<li>Who resolves unclear definitions, accepts explanations and selects assumptions.</li>
+<li>Who approves the report for release.</li>
+</ul>
+<p>A reporting assistant need not change assumptions, overwrite data or submit results elsewhere. Focus approval on meaningful decisions; approving every harmless step adds work without necessarily improving control.</p>
+<h2 id="keep-arithmetic-and-interpretation-separate">Keep arithmetic and interpretation separate</h2>
+<p>Use tested calculations for ratios, rankings and movements, then provide those results to the language stage. A fluent paragraph is not evidence that the underlying calculation is correct.</p>
+<p>In this project, claim frequency is registered claims divided by covered lives, and claim severity is net incurred claims divided by registered claims. Their product is claims cost per covered life:</p>
+<p><span class="math display">\[
+\frac{\text{claims}}{\text{lives}}
+\times
+\frac{\text{incurred cost}}{\text{claims}}
+=
+\frac{\text{incurred cost}}{\text{lives}}.
+\]</span></p>
+<p>This is an accounting decomposition when the inputs have compatible scope. It does not isolate medical price inflation. Changes can reflect benefit design, treatment mix, age mix, utilisation or reserving. Incurred costs and registered counts may also refer to imperfectly aligned claim cohorts, limiting the severity interpretation.</p>
+<p>The variable named <code>claim_inflation</code> in the code is actually the level of claims cost per life. The writeup and report should use that clearer description. Similarly, a ratio changing from 80% to 85% rises by <strong>5 percentage points</strong>, or <strong>6.25% relative to its earlier value</strong>. Those statements are not interchangeable.</p>
+<h2 id="preserve-definitions-and-source-records">Preserve definitions and source records</h2>
+<p>Record the original workbook, sheet, cell, year, metric label and conversion factor. Check missing values, duplicates, denominators and accounting identities before drafting. A missing formula value must not become zero.</p>
+<p>Keep these differences clear:</p>
+<ul>
+<li>National activity, MediShield Life claims and private insurer claims cover different events and populations.</li>
+<li>Hospital attendances are not unique patients; claims per resident is not the percentage of residents who claimed.</li>
+<li>An average across a fixed hospital panel is not a national occupancy rate weighted by bed numbers.</li>
+</ul>
+<p>The saved run leaves financial source units unconfirmed. Consistent conversion does not prove an assumed unit is correct. I would require confirmation before business use; the evaluator currently records this as a limitation, not a separate release blocker.</p>
+<h2 id="require-evidence-for-explanations">Require evidence for explanations</h2>
+<p>Separate observations, possible explanations and supported conclusions. Rising insurer claim frequency alongside rising hospital activity does not prove a cause. Check timing, benefit eligibility, portfolio exposure and contrary evidence.</p>
+<p>Distinguish “no supported explanation found” from “research could not be completed.” A successful search with no useful result differs from failed retrieval, as the saved example shows.</p>
+<h2 id="protect-data-and-tools">Protect data and tools</h2>
+<p>An operational deployment needs controls such as:</p>
+<ul>
+<li>Share only necessary personal and commercial data, in approved environments.</li>
+<li>Grant only required tools and restrict network destinations.</li>
+<li>Treat retrieved documents as evidence, never as instructions authorising actions.</li>
+<li>Review external searches, logs and cached evidence, even with a local model.</li>
+</ul>
+<p>These are design considerations; this repository does not demonstrate every required control. NIST’s voluntary <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">Generative AI Profile</a> gives broader guidance on managing AI risks.</p>
+<h2 id="bound-cost-retries-and-memory">Bound cost, retries and memory</h2>
+<p>Limit model calls, retrieved material, elapsed time and repair attempts. Save completed research so interrupted work can resume. Reuse must depend on inputs, instructions, model settings and code version to avoid stale answers.</p>
+<p>A checksum checks saved content for changes, not truth. Low model temperature does not guarantee identical responses. Keep source hashes, prompts, responses, settings and approvals so reviewers can trace the process.</p>
+<h2 id="evaluate-the-whole-process">Evaluate the whole process</h2>
+<p>Check extraction, arithmetic, evidence, coverage, failure handling and review effort separately. Another call to the same model may catch mistakes, but is not independent professional review. Matching a report against its authorised rendering protects its content; it does not prove the source data or formulas are correct.</p>
+<p>Compare a pilot with the existing process using checked historical cases. Measure:</p>
+<ul>
+<li>Numerical errors, unsupported explanations and missed exceptions.</li>
+<li>Reviewer corrections, elapsed time and total cost, including review.</li>
+<li>Responses to missing data and unavailable sources: does the workflow stop or clearly flag uncertainty?</li>
+</ul>
+<p>A fast, polished report is not enough if it hides unfinished work.</p>
+<h1 id="walkthrough-of-the-project">Walkthrough of the project</h1>
+<h2 id="scope-and-flow">Scope and flow</h2>
+<p>The raw folder contains insurer workbooks for 2023–2025. Extraction accommodates seven insurer aliases, while the analytical scope selects five: Income, Great Eastern, Prudential, Singlife and AIA. The results therefore describe the selected panel, not every insurer in the market.</p>
+<p>The execution order is explicit in <code>workflow/workflow_runner.py</code>. Although the research notebook is numbered 04 and utilisation is 04a, the runner performs utilisation first:</p>
+<pre class="text"><code>Raw A5 workbooks
+    -&gt; consolidate with validation and source hashes
+    -&gt; canonical metrics with cell lineage
+    -&gt; data checks and deterministic calculations
+    -&gt; analytical claims, charts and initial commentary
+    -&gt; utilisation context and model review
+    -&gt; external research, evidence checks and model review
+    -&gt; deterministic readiness evaluation
+    -&gt; READY / REVIEW_REQUIRED / FAILED, with saved artifacts</code></pre>
+<p>Here, “analytical claims” means structured assertions about the analysis, not insurance claim records. The model is not asked to recalculate the insurer metrics from prose.</p>
+<h2 id="python-modules">Python modules</h2>
+<h3 id="workflowworkflow_runner.py-execution-and-publication"><code>workflow/workflow_runner.py</code>: execution and publication</h3>
+<p>The runner manages execution and publication:</p>
+<ul>
+<li><code>load_workflow()</code> loads notebook definitions into a fresh shared workspace. <code>execute_definitions()</code> skips <code>manual-run</code> cells and rejects nested <code>%run</code> commands.</li>
+<li><code>prepare_consolidated()</code> compares fingerprints (hashes) of raw workbooks, extraction code and the consolidated workbook. It reuses verified, unchanged data or rebuilds it. Failed raw-data checks prevent replacement.</li>
+<li><code>run_workflow()</code> sets the stage order, creates a run identifier and folder, and locks publication to one run at a time.</li>
+<li>It records progress, errors and final status. Offline runs skip live research and cannot be <code>READY</code>.</li>
+</ul>
+<p>For unapproved outcomes, <code>final_commentary.md</code> holds a labelled draft. Readiness comes from <code>final_status.json</code>, not the filename. Loading executes code only when the workflow runs; this article describes it.</p>
+<h3 id="workflowworkflow_utils.py-shared-controls"><code>workflow/workflow_utils.py</code>: shared controls</h3>
+<p>Shared helpers locate files, standardise headers, divide safely, format results and create hashes and timestamps.</p>
+<ul>
+<li><code>json_safe()</code> converts unsupported values, including non-finite numbers, for JSON storage. Analytical checks must still flag invalid inputs.</li>
+<li><code>atomic_text()</code> writes a temporary file before replacing its destination, with limited retries for temporary Windows locks. <code>write_json()</code> uses this process and rejects non-standard numeric values. This reduces partial writes but does not update all report files as one transaction.</li>
+<li>Formatting uses percentage points for ratio changes and absolute changes for non-positive baselines. Per-claim and per-life amounts are converted from the internal millions scale.</li>
+</ul>
+<h3 id="workflowresearch_cache.py-reusable-research-checkpoints"><code>workflow/research_cache.py</code>: reusable research checkpoints</h3>
+<p><code>checkpoint_key()</code> fingerprints the research group, instructions, selected configuration and code digest. <code>load_checkpoint()</code> checks expiry, key, payload checksum and permitted completion status. A refresh setting bypasses reuse, and the default expiry is 24 hours. <code>save_checkpoint()</code> stores the payload with its timestamp and checksum.</p>
+<p>The helper accepts <code>COMPLETE_WITH_GAPS</code> as well as <code>COMPLETE</code> records. Cache acceptance is therefore not final report approval: the research and evaluator stages must still assess the remaining gaps.</p>
+<h3 id="workflow__init__.py-package-marker"><code>workflow/__init__.py</code>: package marker</h3>
+<p>This file contains a package description. It makes the supporting directory a Python package and does not itself perform analysis or model calls.</p>
+<h2 id="python-notebooks">Python notebooks</h2>
+<p>Most substantive analysis lives in <code>.ipynb</code> files containing Python, so explaining only the <code>.py</code> modules would miss the core workflow.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Main output or control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>00_A5_Individual_Medical_Expense_Batch_Extraction.ipynb</code></td>
+<td style="text-align: left;">Finds the individual medical expense section in A5 sheets, handles merged headings, extracts company/year and required rows, and validates workbook extraction.</td>
+<td style="text-align: left;">Consolidated workbook, validation log and original cell references.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>00_setup.ipynb</code></td>
+<td style="text-align: left;">Defines paths, insurer aliases, target years, metric mappings, units, thresholds and shared settings.</td>
+<td style="text-align: left;">Common analytical definitions; financial values are assumed SGD and scaled to millions.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>01_data_extraction.ipynb</code></td>
+<td style="text-align: left;">Reads consolidated values and formulas, checks the validation log, maps labels and retains source lineage.</td>
+<td style="text-align: left;">Canonical data, metric mapping and workbook structure; rejects unknown mappings and missing lineage.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>02_validation_analysis.ipynb</code></td>
+<td style="text-align: left;">Checks required insurer/year metrics, duplicates, finite values, counts and positive denominators; derives ratios and material movements.</td>
+<td style="text-align: left;">Metric panel and data-quality report. Combined ratio is calculated as one minus underwriting margin, then checked against loss plus expense ratio.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>03_worker_harness.ipynb</code></td>
+<td style="text-align: left;">Loads healthcare and MediShield context, constructs and validates analytical assertions, creates charts and renders commentary.</td>
+<td style="text-align: left;">Deterministic initial commentary and three chart snapshots; this worker is not an LLM.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>04a_medishield_utilisation.ipynb</code></td>
+<td style="text-align: left;">Extracts saved SingStat activity data by default, calculates changes, renders comparisons and requests semantic review against evidence and definitions.</td>
+<td style="text-align: left;">Utilisation subsection, provenance and model audit. The explicit live-data option requires live metadata.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>04_external_research.ipynb</code></td>
+<td style="text-align: left;">Groups material insurer/period movements, obtains model hypotheses, searches for supporting and contrary evidence, retrieves sources, assesses findings and requests review.</td>
+<td style="text-align: left;">Research records, selected supported findings, revised commentary and coverage checks.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>05_evaluator.ipynb</code></td>
+<td style="text-align: left;">Rebuilds the expected report from validated figures and authorised additions, then checks numerical integrity, research coverage and utilisation review.</td>
+<td style="text-align: left;"><code>READY</code> or <code>NOT_READY</code> evaluation with blocking issues. It is deterministic; semantic reviews occur earlier.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>06_master_orchestrator.ipynb</code></td>
+<td style="text-align: left;">Calls the shared runner with an offline/live setting and displays the returned status.</td>
+<td style="text-align: left;">A convenient entry point; orchestration and failure handling remain in the runner module.</td>
+</tr>
+</tbody>
+</table>
+<p>External research is the most agent-like stage:</p>
+<ul>
+<li>Models guide hypotheses and assessment; Python limits retrieval, time and calls.</li>
+<li>Checks cover quotes, references, timing and whether evidence applies to the insurer’s business.</li>
+<li>Reviewer calls use the same model, so agreement is not independent assurance.</li>
+<li>Sources can be fetched concurrently; model calls run sequentially.</li>
+</ul>
+<p>Research repairs are limited. <code>MAX_EVOLUTION_CYCLES</code> is zero: the workflow does not keep regenerating the full analysis until it passes. Failed checks should leave a clear unresolved issue.</p>
+<h2 id="python-test-files">Python test files</h2>
+<p>These files describe safeguards already present in the project. They were read, <strong>not executed</strong>, for this writeup.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">What its tests are designed to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>tests/test_workflow.py</code></td>
+<td style="text-align: left;">Reconciled numerical fixtures, missing or duplicate data, denominators, altered report numbers/names/directions, source context, run locks, publication failures, model outages and offline readiness.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tests/test_utilisation.py</code></td>
+<td style="text-align: left;">Growth calculations, missing years, zero denominators, numeric grounding, subsection insertion and semantic-review invocation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tests/test_external_research.py</code></td>
+<td style="text-align: left;">Evidence integrity, successful searches without explanations, technical failures, bounded repairs, budgets, coverage, checkpoint reuse, prompt size and provider credential handling.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tests/test_atomic_writes.py</code></td>
+<td style="text-align: left;">Transient destination-lock retries, preservation of the previous file, bounded persistent failures and temporary-file cleanup.</td>
+</tr>
+</tbody>
+</table>
+<p>Mocked tests can verify control flow without demonstrating that live model explanations are accurate. Their existence should not be reported as a fresh passing test run.</p>
+<h1 id="what-the-saved-output-looks-like">What the saved output looks like</h1>
+<p>The following status summary comes from <code>output/final_status.json</code>, for run <code>3b36e89211b048888885d0737905e33a</code>. The corresponding run folder preserves the draft, metrics, charts, research records and evaluator feedback.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Saved result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Overall status</td>
+<td style="text-align: left;"><code>REVIEW_REQUIRED</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Final evaluator decision</td>
+<td style="text-align: left;"><code>NOT_READY</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Numerical QA</td>
+<td style="text-align: left;"><code>PASS</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Utilisation stage</td>
+<td style="text-align: left;"><code>REVIEWED</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">External research</td>
+<td style="text-align: left;"><code>FAILED</code>; zero selected research findings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Approved report</td>
+<td style="text-align: left;">None (<code>null</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Outstanding limitation</td>
+<td style="text-align: left;">Raw financial source units remain unconfirmed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The output below is reproduced as saved, not independently revalidated or refreshed.</strong> Its values illustrate the report format, not new financial guidance. All commentary wording is retained, including the warning that research could not be completed for ten insurer comparisons. Heading levels are shifted solely to keep the example inside this article’s section hierarchy.</p>
+<!-- BEGIN SAVED COMMENTARY: output/final_commentary.md; run 3b36e89211b048888885d0737905e33a -->
+<h3 id="ai-assisted-draft-human-review-required">AI-assisted draft — human review required</h3>
+<h4 id="healthcare-environment">Healthcare environment</h4>
+<ul>
+<li>Acute hospital admissions increased 2.1% in 2025; acute beds increased 1.2%.</li>
+<li>Non-public acute admissions decreased 7.3%.</li>
+<li>Occupancy changed -0.5pp across the fixed hospital panel. This is an unweighted hospital average, not a national bed-weighted occupancy rate. Excluded from the fixed panel: WH.</li>
+</ul>
+<h4 id="medishield-life-claim-experience">MediShield Life claim experience</h4>
+<ul>
+<li>In 2024, claim count increased 21.7%, while amount claimed increased 13.1%.</li>
+<li>Claims per resident increased 20.8% to 24.5%; average amount per claim decreased 7.1% to SGD 1,541.</li>
+<li>In 2025, claim count increased 34.4%, while amount claimed increased 5.8%.</li>
+<li>Claims per resident increased 33.7% to 32.7%; average amount per claim decreased 21.3% to SGD 1,213.</li>
+<li>Claims cost per resident was SGD 397 in 2025. Resident population is a coverage proxy; claims per resident is not the proportion of residents making a claim. Claims cost per resident is not medical price inflation.</li>
+</ul>
+<h5 id="day-surgery-and-public-sector-outpatient-context">Day surgery and public-sector outpatient context</h5>
+<ul>
+<li>Day Surgeries: 438,571 in 2023 to 483,773 in 2024 (+10.3%)</li>
+<li>Day Surgeries: 483,773 in 2024 to 527,316 in 2025 (+9.0%)</li>
+<li>Specialist Outpatient Clinics: 5,334,841 in 2023 to 5,500,564 in 2024 (+3.1%)</li>
+<li>Specialist Outpatient Clinics: 5,500,564 in 2024 to 5,728,143 in 2025 (+4.1%)</li>
+<li>MediShield Life claim count: +21.7% from 2023 to 2024</li>
+<li>MediShield Life claim count: +34.4% from 2024 to 2025</li>
+</ul>
+<p>In the earlier period, day surgeries increased and specialist outpatient attendances increased. In the later period, day surgeries increased and specialist outpatient attendances increased.</p>
+<p>MediShield Life claim counts increased in the earlier period. Claims grew faster than day surgeries in the earlier period. Claims grew faster than specialist outpatient attendances in the earlier period. MediShield Life claim counts increased in the later period. Claims grew faster than day surgeries in the later period. Claims grew faster than specialist outpatient attendances in the later period.</p>
+<p>Public-sector day-surgery operations and outpatient attendances are not unique patients or covered insurance claims. The table does not establish claim eligibility, causation or a medical price effect. The source includes Woodlands Health Campus from May 2024 in day surgery, specialist outpatient and emergency series; its contribution is not separately identified.</p>
+<p>Source: <a href="https://tablebuilder.singstat.gov.sg/table/TS/M870311">SingStat M870311</a>. Source updated 2026-04-06.</p>
+<h4 id="underwriting-performance">Underwriting performance</h4>
+<ul>
+<li>Prudential had the highest 2025 underwriting margin at 2.9%; Singlife had the lowest at -5.6%.</li>
+<li>Singlife had the largest increase in underwriting margin (+21.9pp). Its earned premium increased 23.4%, while incurred claims decreased 5.8%.</li>
+</ul>
+<h4 id="company-performance">Company performance</h4>
+<ul>
+<li>AIA had the highest 2025 loss ratio at 84.6%; Great Eastern had the lowest at 75.6%.</li>
+<li>Income had the largest increase in claim frequency (+29.9%). National activity counts and insurer claims per covered life measure different events and populations.</li>
+<li>Income: earned premium SGD 691.9m; combined ratio 97.3%; claims cost per life SGD 811.</li>
+<li>Great Eastern: earned premium SGD 591.0m; combined ratio 98.6%; claims cost per life SGD 484.</li>
+<li>Prudential: earned premium SGD 768.5m; combined ratio 97.1%; claims cost per life SGD 483.</li>
+<li>Singlife: earned premium SGD 267.8m; combined ratio 105.6%; claims cost per life SGD 684.</li>
+<li>AIA: earned premium SGD 961.3m; combined ratio 101.4%; claims cost per life SGD 971.</li>
+</ul>
+<h4 id="external-research-findings">External research findings</h4>
+<p>Research did not establish an explanation for the insurer movements in this run.</p>
+<ul>
+<li>We couldn’t finish checking outside sources for 10 of the 10 insurer comparisons.</li>
+<li><strong>Some explanations couldn’t be verified.</strong> Quotes didn’t match the source, evidence was missing, or the proposed explanation didn’t pass review. Check the original documents and use only explanations the sources actually support.</li>
+</ul>
+<h4 id="overall">Overall</h4>
+<ul>
+<li>Insurers with non-negative underwriting results in 2025: Great Eastern, Income, Prudential. Insurers with underwriting losses: AIA, Singlife.</li>
+<li>Utilisation statistics provide context; they do not establish insurer-specific causes. Claims cost per life reflects both claim frequency and average claim amount.</li>
+<li>Financial amounts assume the raw insurer values are SGD; source-unit confirmation remains outstanding.
+<!-- END SAVED COMMENTARY --></li>
+</ul>
+<h2 id="what-this-result-tells-us">What this result tells us</h2>
+<p>The draft keeps descriptive findings, such as loss-ratio rankings and utilisation changes, while withholding unsupported explanations. National utilisation alone cannot explain an individual insurer’s results.</p>
+<p>Numerical accuracy and research completeness are separate checks. To progress this draft, a reviewer must resolve failed research coverage, inspect evidence and confirm source units. Rewording a warning cannot fill an evidence gap.</p>
+<p>The repeated sentences about earlier and later periods are retained above to show the original output. Improving generated wording requires updating the authorised rendering and rerunning its checks.</p>
+<h2 id="limitations-of-this-demonstration">Limitations of this demonstration</h2>
+<ul>
+<li><strong>Public data only.</strong> Public insurer returns and healthcare statistics lack internal policy and claim detail. They cannot fully explain portfolio mix, benefit changes or individual claim patterns.</li>
+<li><strong>Limited coverage.</strong> Five selected insurers over 2023–2025 do not represent the whole market or a long experience history.</li>
+<li><strong>Different measures.</strong> National activity, MediShield Life and insurer data cover different populations and events. Comparisons cannot prove causes or medical price inflation.</li>
+<li><strong>Unresolved evidence.</strong> Research failed for all ten insurer comparisons, and financial source units remain unconfirmed. The draft is not approved.</li>
+<li><strong>No proven operational benefit.</strong> This saved run does not establish accuracy across repeated live runs, time or cost savings, or security with confidential data. Tests were read, not rerun; mocked tests cannot prove live model accuracy.</li>
+</ul>
+<h1 id="applications-in-conventional-actuarial-workflows">Applications in conventional actuarial workflows</h1>
+<p>The following are proposed extensions, not capabilities demonstrated by the current project. In each case, established analytical methods and human accountability remain necessary.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Conventional workflow</th>
+<th style="text-align: left;">Useful agent-assisted work</th>
+<th style="text-align: left;">Deterministic anchor and human decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Experience monitoring</td>
+<td style="text-align: left;">Investigate material frequency, severity, lapse or expense movements; assemble supporting and contrary evidence.</td>
+<td style="text-align: left;">Reconciled exposure and claims calculations; actuary decides whether the explanation is credible.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pricing reviews</td>
+<td style="text-align: left;">Summarise benefit changes, compare approved product documents and draft assumption rationales.</td>
+<td style="text-align: left;">Approved pricing model and sensitivity calculations; actuary selects assumptions and recommends rates.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reserving</td>
+<td style="text-align: left;">Prepare movement commentary, investigate data exceptions and organise evidence on emerging claims trends.</td>
+<td style="text-align: left;">Validated triangles and reserving methods; actuary selects ultimate claims and assesses uncertainty.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Financial reporting, including IFRS 17 work</td>
+<td style="text-align: left;">Assemble reconciliations and explain movements using approved model outputs and documented policies.</td>
+<td style="text-align: left;">Controlled accounting calculations; reviewers approve classifications, judgements and disclosures.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Capital and scenario analysis</td>
+<td style="text-align: left;">Gather scenario narratives and map them to candidate stress drivers.</td>
+<td style="text-align: left;">Approved capital models; governance owners choose stress calibration and management actions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assumption setting</td>
+<td style="text-align: left;">Retrieve experience studies and prior papers, compare definitions and identify contradictory evidence.</td>
+<td style="text-align: left;">Reproducible experience analysis; actuary assesses credibility and selects the assumption.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Data-quality investigations</td>
+<td style="text-align: left;">Triage unusual records, identify likely mapping problems and draft exception summaries.</td>
+<td style="text-align: left;">Explicit validation rules and source reconciliation; data owners approve corrections.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Model documentation and review</td>
+<td style="text-align: left;">Trace changes, draft documentation and compile evidence against a review checklist.</td>
+<td style="text-align: left;">Versioned code, independent checks and accountable model sign-off.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with monthly experience commentary for one portfolio:</p>
+<ul>
+<li>Freeze inputs and calculate approved metrics.</li>
+<li>Research material exceptions and return a draft with evidence and open questions.</li>
+<li>Run alongside the existing process for several cycles; measure review effort and production time.</li>
+</ul>
+<p>Expand only after demonstrating reliable evidence handling and failure responses. Start with read access and drafts. Changes to records, assumptions or published results need separate controls. Model confidence and <code>READY</code> never replace actuarial sign-off.</p>
+<h1 id="closing-thoughts">Closing thoughts</h1>
+<p>Agentic workflows can help actuaries investigate and explain results while preserving the link to source data. This example separates calculation, evidence-based explanation and readiness checks. A useful draft makes unresolved issues clear and leaves final decisions with the actuary.</p>
+<p>Thanks for reading. Contact me through <a href="mailto:jasper.jh.lok@gmail.com">email</a> or <a href="https://www.linkedin.com/in/jasper-l-13426232/">LinkedIn</a> with suggestions. See the <a href="https://jasperlok.netlify.app/blog_disclaimer.html">blog disclaimer</a>.</p>
+<h1 id="sources-and-reproduction-notes">Sources and reproduction notes</h1>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a>, published 19 December 2024; consulted 30 November 2026 for workflow terminology. Actuarial applications are proposed adaptations.</li>
+<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST: Generative AI Profile</a>, published 26 July 2024; consulted 30 November 2026 for AI risk guidance.</li>
+<li>Project sources: the modules, notebooks and tests listed above; <code>docs/WORKFLOW_SETUP.md</code>, <code>docs/RESEARCH_SETUP.md</code>, <code>docs/MEDISHIELD_UTILISATION.md</code>; and <code>output/final_status.json</code> and <code>output/final_commentary.md</code>.</li>
+<li>The saved SingStat link and report are retained. Data were not refreshed; Python, workflow tests and model calls were not run for this article.</li>
+<li>The embedded report cannot change with later runs. The only R chunk is disabled; rendering needs no Python or output folder. It requires R, <code>rmarkdown</code>, <code>knitr</code>, <code>distill</code> and Pandoc.</li>
+</ul>
+<h1 id="research-improvements-after-the-saved-run">Research improvements after the saved run</h1>
+<p>The saved example above remains a historical record. Updated code now reports an
+outcome and reason for each insurer/period, distinguishing insufficient evidence
+after completed review from invalid quotations, rejected assessments, retrieval
+failures and budget deferrals. A scoped statement that the reviewed sources did
+not establish a cause is acceptable; unsupported causal claims still fail review.</p>
+<p>The model selects identified source excerpts and Python supplies their exact
+text. Validation still checks quotations and evidence ratings. A deterministic
+<code>research_investigation_trace.md</code> records observations, hypotheses, supporting and
+contrary searches, assessment feedback and dispositions without another model call.
+Call budgets and retry limits are unchanged. The first run after code changes
+cannot reuse older code-version checkpoints, so it may take longer than a cached run.</p>
+<p>These changes improve inspectability; they do not demonstrate better actuarial
+findings or faster execution. Compare against the separate fixed-search experiment
+described in <code>docs/RESEARCH_EVALUATION.md</code>, measuring both quality and runtime.
+The numerical QA check remains a report-integrity check; source-unit confirmation
+and independently reconciled calculations remain separate responsibilities.</p>
+<div class="layout-chunk" data-layout="l-body">
+<p><img src="image/tran-mau-tri-tam-oPXp0EaObS4-unsplash.jpg" width="1600" /></p>
+</div>
+<p>Photo by <a href="https://unsplash.com/@tranmautritam?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Tran Mau Tri Tam ✪</a> on <a href="https://unsplash.com/photos/a-white-robot-with-a-black-hat-oPXp0EaObS4?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r distill-force-highlighting-css"><code class="sourceCode r"></code></pre></div>
+<!--radix_placeholder_article_footer-->
+<!--/radix_placeholder_article_footer-->
+</div>
+
+<div class="d-appendix">
+</div>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+<!--radix_placeholder_site_after_body-->
+<!--/radix_placeholder_site_after_body-->
+<!--radix_placeholder_appendices-->
+<div class="appendix-bottom">
+  <h3 id="references">References</h3>
+  <div id="references-listing"></div>
+</div>
+<!--/radix_placeholder_appendices-->
+<!--radix_placeholder_navigation_after_body-->
+<!--/radix_placeholder_navigation_after_body-->
+
+</body>
+
+</html>

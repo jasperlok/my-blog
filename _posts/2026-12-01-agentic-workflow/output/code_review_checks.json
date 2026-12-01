@@ -1,0 +1,65 @@
+{
+  "missing_source_group": {
+    "removed": "AIA 2025 (all 24 source metrics)",
+    "validation_status": "PASS",
+    "coverage_reports_present": true,
+    "fabricated_row_null_metric_count": 36
+  },
+  "missing_dataset_allowed": true,
+  "invented_loss_ratio": {
+    "value": "999.0%",
+    "decision": "READY",
+    "numeric_qa": {
+      "status": "PASS",
+      "flags": [],
+      "numeric_token_count": 38
+    }
+  },
+  "review_required_dataset_allowed": true,
+  "Income_frequency": {
+    "change_pct": 29.912240856293558,
+    "material_claim_exists": false
+  },
+  "Singlife_frequency": {
+    "change_pct": 20.871280785888757,
+    "material_claim_exists": false
+  },
+  "negative_base_change": {
+    "values_sgd_m": [
+      -59.668439,
+      -15.124199
+    ],
+    "shared_helper_pct": 74.65293335392937,
+    "chart_label": "+SGD 45m (-74.7%)"
+  },
+  "formatter_severity": "0.1%",
+  "formatter_change_ratio": "110.0%",
+  "strict_json_failure": "NaN",
+  "master_execution_counts": {
+    "06_master_orchestrator.ipynb": 1,
+    "00_setup.ipynb": 4,
+    "01_data_extraction.ipynb": 3,
+    "02_validation_analysis.ipynb": 2,
+    "05_evaluator.ipynb": 1,
+    "03_worker_harness.ipynb": 1,
+    "04_external_research.ipynb": 1,
+    "04a_medishield_utilisation.ipynb": 1
+  },
+  "unsupported_utilisation_passes": "Day surgeries fell sharply.\n\nThis proves the cause of the claims increase.",
+  "master_utilisation_failure": {
+    "exception": "simulated Ollama failure",
+    "state": "SYNTHESIS_RUNNING",
+    "final_status_written": false
+  },
+  "data_identity_residuals": {
+    "combined_minus_loss_expense": 2.220446049250313e-16
+  },
+  "source_reconciliation": {
+    "raw_workbooks": 21,
+    "pass_count": 21,
+    "consolidated_rows": 546,
+    "differing_rows": 0,
+    "configured_input_exists": false,
+    "configured_output_matches_main": false
+  }
+}

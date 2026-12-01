@@ -1,0 +1,94 @@
+[
+  {
+    "prompt_name": "commentary_context",
+    "topic": "Beds Occupancy Rate (BOR) - Ministry of Health",
+    "summary": "2 days ago · The beds occupancy rate is calculated based on the midnight bed census at each hospital. [For example, the BOR for Monday is based on the bed census taken at 0000hrs Tuesday].",
+    "source": "Beds Occupancy Rate (BOR) - Ministry of Health",
+    "source_url": "https://www.moh.gov.sg/others/resources-and-statistics/healthcare-institution-statistics-beds-occupancy-rate-(bor)/",
+    "relevance_keywords": [
+      "Singapore",
+      "hospital",
+      "admissions",
+      "occupancy",
+      "acute",
+      "beds"
+    ],
+    "commentary_point": "2 days ago · The beds occupancy rate is calculated based on the midnight bed census at each hospital. [For example, the BOR for Monday is based on the bed census taken at 0000hrs Tuesday].",
+    "query": "Singapore hospital admissions bed occupancy acute beds 2023 2024 2025 MOH",
+    "relevance_score": 5
+  },
+  {
+    "prompt_name": "commentary_context",
+    "topic": "Admissions To Public Sector Hospitals, Monthly | SINGSTAT",
+    "summary": "Nov 6, 2024 · Admissions To Public Sector Hospitals, Monthly SINGSTAT (Singapore Department of Statistics)",
+    "source": "Admissions To Public Sector Hospitals, Monthly | SINGSTAT",
+    "source_url": "https://data.gov.sg/datasets/d_1338b55f6d4ea6b2df9884ec4bce4464/view",
+    "relevance_keywords": [
+      "Singapore",
+      "hospital",
+      "admissions",
+      "occupancy",
+      "acute",
+      "beds"
+    ],
+    "commentary_point": "Nov 6, 2024 · Admissions To Public Sector Hospitals, Monthly SINGSTAT (Singapore Department of Statistics).",
+    "query": "Singapore hospital admissions bed occupancy acute beds 2023 2024 2025 MOH",
+    "relevance_score": 5
+  },
+  {
+    "prompt_name": "commentary_context",
+    "topic": "Admissions and Outpatient Attendances - Ministry of Health",
+    "summary": "May 7, 2018 · A residential health facility providing more than one residential care service will be categorised based on its highest level of medical capability (LMC), provided the highest LMC beds make up at least 25 per cent of total bed capacity.",
+    "source": "Admissions and Outpatient Attendances - Ministry of Health",
+    "source_url": "https://www.moh.gov.sg/others/resources-and-statistics/admissions-and-outpatient-attendances/",
+    "relevance_keywords": [
+      "Singapore",
+      "hospital",
+      "admissions",
+      "occupancy",
+      "acute",
+      "beds"
+    ],
+    "commentary_point": "May 7, 2018 · A residential health facility providing more than one residential care service will be categorised based on its highest level of medical capability (LMC), provided the highest LMC beds make up at least 25 per cent of total bed capacity.",
+    "query": "Singapore hospital admissions bed occupancy acute beds 2023 2024 2025 MOH",
+    "relevance_score": 5
+  },
+  {
+    "prompt_name": "hospital_changes_2023_2025",
+    "topic": "Woodlands Hospital - Wikipedia",
+    "summary": "In August 2025, it was reported that the hospital had eased the workload at Khoo Teck Puat Hospital, which was the sole public hospital serving the north region of Singapore before 2024.",
+    "source": "Woodlands Hospital - Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Woodlands_Hospital",
+    "relevance_keywords": [
+      "Woodlands",
+      "Health",
+      "hospital",
+      "opening",
+      "beds",
+      "capacity",
+      "Singapore"
+    ],
+    "commentary_point": "In August 2025, it was reported that the hospital had eased the workload at Khoo Teck Puat Hospital, which was the sole public hospital serving the north region of Singapore before 2024.",
+    "query": "Woodlands Health hospital opening beds capacity 2023 2024 2025 Singapore",
+    "relevance_score": 4
+  },
+  {
+    "prompt_name": "hospital_changes_2023_2025",
+    "topic": "New hospital opens in Woodlands, can expand to 1,800 beds for ...",
+    "summary": "Dec 22, 2023 · SINGAPORE – Singapore’s newest integrated acute and community hospital, Woodlands Health, welcomed its first patients on Dec 22 with the opening of its specialist clinics and 40 community...",
+    "source": "New hospital opens in Woodlands, can expand to 1,800 beds for ...",
+    "source_url": "https://www.straitstimes.com/singapore/new-integrated-hospital-in-woodlands-opens",
+    "relevance_keywords": [
+      "Woodlands",
+      "Health",
+      "hospital",
+      "opening",
+      "beds",
+      "capacity",
+      "Singapore"
+    ],
+    "commentary_point": "Dec 22, 2023 · SINGAPORE – Singapore’s newest integrated acute and community hospital, Woodlands Health, welcomed its first patients on Dec 22 with the opening of its specialist clinics and 40 community.",
+    "query": "Woodlands Health hospital opening beds capacity 2023 2024 2025 Singapore",
+    "relevance_score": 4
+  }
+]
