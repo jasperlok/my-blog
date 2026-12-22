@@ -1,0 +1,403 @@
+---
+title: "AutoML: a practical introduction with tidymodels and agua"
+description: |
+  How automated machine learning works, its benefits and limitations, and a practical R demonstration.
+author:
+  - name: Jasper Lok
+    url: https://jasperlok.netlify.app/
+date: 2026-12-12
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 4
+    self_contained: false
+bibliography: ["ref.bib"]
+biblio-style: "apa"
+link-citations: true
+categories:
+  - Machine Learning
+  - Supervised Learning
+---
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+  fig.retina = 3,
+  echo = TRUE,
+  eval = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  out.width = "100%",
+  fig.width = 8,
+  fig.height = 5
+)
+options(width = 95)
+```
+
+```{r opening-photo, echo = FALSE}
+knitr::include_graphics("image/robot.jpg")
+```
+
+Photo by <a href="https://unsplash.com/@ninjason?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Jason Leung</a> on <a href="https://unsplash.com/s/photos/robot?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+
+# Why automate model building?
+
+Building a machine learning model involves many choices. Which algorithm should we use? Which settings should we try? How do we compare the results?
+
+**Automated machine learning (AutoML)** automates parts of this process. We give it a prediction problem, training data, a way to measure success, and a search budget. It tries several models and identifies promising candidates.
+
+Think of it as an assistant that runs modelling experiments. We still need to ask a useful question, provide suitable data, and decide whether the results are good enough to use.
+
+Our question in this post is:
+
+> Can we explore several prediction models without manually setting up every experiment?
+
+We will work through three questions:
+
+1.  How does AutoML search for a useful model?
+2.  What are its strengths, limitations, and practical considerations?
+3.  How do we use `agua` and tidymodels to predict penguin body mass?
+
+The example uses regression, with both numeric and categorical predictors.
+
+# How does AutoML work?
+
+## Step 1: Define the prediction problem
+
+First, choose what to predict and how to measure success. Predicting a number, such as body mass, is regression. Predicting a category, such as species, is classification.
+
+We also check variable types, missing values, and unsuitable predictors. AutoML tools differ in how much preparation they automate.
+
+## Step 2: Generate candidate models
+
+Next, AutoML tries different algorithms and their settings, called *hyperparameters*. For a tree model, these might include the number of trees or how complex each tree can become.
+
+For example, a search might compare a linear model, a random forest, and a boosted-tree model. Each offers a different way of learning relationships between predictors and the outcome.
+
+A search budget limits how many models are fitted or how long the search runs. More searching can uncover better candidates, but it also consumes more computing resources.
+
+## Step 3: Compare performance
+
+Models are evaluated on observations they did not train on. With cross-validation, the training data are divided into folds:
+
+1.  Hold out one fold for assessment.
+2.  Fit the model using the remaining folds.
+3.  Predict the held-out observations and calculate the error.
+4.  Repeat so that each fold takes a turn as the assessment data.
+
+These results help compare candidates. For our regression example, smaller prediction errors are better.
+
+## Step 4: Combine promising models
+
+Some AutoML systems also build ensembles. An ensemble combines predictions from several models; a stacked ensemble learns how to combine them using another model.
+
+Combining models can improve prediction when they make different errors. It can also make the final model more complicated to explain and deploy.
+
+## Step 5: Select and test the model
+
+AutoML produces a leaderboard that ranks candidates using the chosen metric. After selecting a model, we evaluate it on a separate test set that was kept out of the search. The highest-ranked model is the best among the candidates tried under the chosen metric and budget. It is not guaranteed to be the best possible model.
+
+In this article, **H2O performs the AutoML search**, while **agua connects H2O to the tidymodels interface**. H2O can search across several model families and build stacked ensembles. See the [H2O AutoML documentation](https://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html) and [agua overview](https://agua.tidymodels.org/) [@H2OAutoML; @AguaOverview].
+
+# When is AutoML useful?
+
+AutoML is useful when we want a starting point for a tabular prediction problem or need to compare several model families. Its value depends on the data, the search budget, and how the model will be used.
+
+| Strength | Practical limitation |
+|:---|:---|
+| Reduces repetitive work when fitting and comparing candidates. | Preparing suitable data and defining the problem still require judgement. |
+| Explores model families that we might not try manually. | It can only search the algorithms and settings supported by the tool. |
+| Provides a consistent way to compare candidates. | Searching many candidates can produce optimistic validation scores. |
+| Can combine models to improve prediction. | The resulting ensemble may be harder to explain and deploy. |
+| Offers a useful benchmark for further modelling. | Training many models costs time and memory, and improvement is not guaranteed. |
+
+Choose comparison models that reflect your priorities:
+
+- **Simplicity:** compare with a basic baseline and a suitable linear model.
+- **Predictive accuracy:** check whether the improvement is meaningful on held-out data.
+- **Practical use:** consider prediction speed and how easily the result can be explained. \# Considerations before using AutoML
+
+## Choose a metric that matches the problem
+
+Start with the decision the prediction will support. A small improvement in accuracy may not justify a much slower or more complicated model.
+
+For numeric predictions:
+
+- **MAE** measures the average absolute error.
+- **RMSE** penalizes large errors more strongly.
+
+For classification, accuracy alone can be misleading when one class is rare. Consider precision, recall, and the consequences of different mistakes.
+
+## Prevent leakage and protect the test set
+
+Include only information available when making a real prediction. Split the data before learning preprocessing rules, such as imputation values.
+
+Keep the test set out of algorithm selection, tuning, and threshold selection. Repeatedly changing a model after inspecting test results turns that test set into part of the selection process.
+
+The leaderboard helps us choose a candidate. The independent test set helps us assess that choice.
+
+## Match validation to the intended use
+
+Make the split reflect how the model will be used:
+
+- **Independent observations:** a random row split may be appropriate.
+- **Future predictions:** use a time-based split that respects the order of observations.
+- **Repeated observations:** consider splitting by person, organisation, or site.
+
+An overall score can hide poor performance for particular groups. Inspect errors across relevant groups, and remember that predictive relationships do not establish cause and effect.
+
+## Control the search budget
+
+Set a limit on model count or runtime before starting. Record the random seeds, package versions, data version, and search settings.
+
+A time limit can produce different candidates on different computers. A fixed model count helps control this source of variation, although software versions and algorithm behaviour also matter.
+
+## Plan for using the model
+
+Before deployment, consider:
+
+- Whether sensitive data are being transferred to an appropriate environment.
+- How long predictions take and how the model will be stored.
+- Whether its predictions can be explained sufficiently for the application.
+- How performance will be monitored as new data arrive.
+
+A model that performs well today may deteriorate if the population or data collection process changes.
+
+# Demonstration
+
+## Which R package will we use?
+
+We will use `agua` to connect a tidymodels workflow to H2O AutoML. The recipe describes preprocessing, the workflow brings the steps together, and H2O runs the model search.
+
+Our workflow will be:
+
+1.  Prepare the penguin data and create a train-test split.
+2.  Define preprocessing for the categorical predictors.
+3.  Run AutoML and inspect its leaderboard.
+4.  Evaluate the selected model and a simple baseline on the test set. \## Setup
+
+Run the installation command once. The `distill` and `rmarkdown` packages are needed to render this article; the other packages support the analysis.
+
+```{r install-packages, eval=FALSE}
+install.packages(c("tidymodels", "agua", "h2o", "palmerpenguins",
+                   "distill", "rmarkdown"))
+```
+
+H2O also needs a compatible 64-bit Java installation. Consult its [Java requirements](https://docs.h2o.ai/h2o/latest-stable/h2o-docs/welcome.html#java-requirements) if startup fails. Run the following chunks in order in a fresh R session.
+
+```{r libraries}
+library(tidymodels)
+library(agua)
+library(palmerpenguins)
+
+# Start a local H2O server for this session.
+agua::h2o_start()
+```
+
+agua transfers the modelling data to H2O for us; there is no need to manually call `as.h2o()`. The server stores the fitted models while we work. This follows the [agua setup instructions](https://agua.tidymodels.org/).
+
+## Import and check the data
+
+We will use the `penguins` dataset from **palmerpenguins**. It contains 344 observations of three penguin species near Palmer Station, Antarctica. See the [dataset documentation and original data sources](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html) [@PenguinsData].
+
+Our illustrative prediction question is:
+
+> How well can we predict a penguin's body mass from its measurements, species, island, and sex?
+
+The outcome and predictors are:
+
+| Role | Variables | Type |
+|:---|:---|:---|
+| Outcome | `body_mass_g` | Numeric, in grams |
+| Predictors | `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` | Numeric, in millimetres |
+| Predictors | `species`, `island`, `sex` | Categorical |
+
+Assume these predictors are available when making a prediction. This small dataset illustrates the modelling steps; it does not establish performance for every penguin population.
+
+First, select the variables and inspect their types.
+
+```{r data}
+penguin_data <- penguins |>
+  select(body_mass_g, bill_length_mm, bill_depth_mm,
+         flipper_length_mm, species, island, sex) |>
+  filter(!is.na(body_mass_g))
+
+glimpse(penguin_data)
+```
+
+Rows without an observed outcome cannot be used to train or score this supervised model, so we remove them. We keep missing predictor values for now and handle them in the recipe below. The categorical columns are already factors in this dataset.
+
+## Train-test split
+
+```{r split}
+set.seed(2023)
+penguin_split <- initial_split(
+  penguin_data, prop = 0.80, strata = body_mass_g
+)
+penguin_train <- training(penguin_split)
+penguin_test  <- testing(penguin_split)
+
+tibble(training_rows = nrow(penguin_train),
+       test_rows = nrow(penguin_test))
+```
+
+About 80% of the observations go into training and 20% into testing. For a numeric outcome, stratification uses bins to help keep its distribution similar across the two sets. H2O will conduct its model search within the training portion.
+
+## Prepare the recipe
+
+```{r recipe}
+penguin_recipe <- recipe(body_mass_g ~ ., data = penguin_train) |>
+  step_unknown(all_nominal_predictors(), new_level = "missing") |>
+  step_novel(all_nominal_predictors(), new_level = "new") |>
+  step_dummy(all_nominal_predictors(), one_hot = TRUE)
+```
+
+The recipe gives missing categories a label, handles previously unseen categories, and converts categories into numeric indicator columns. For example, a species indicator is 1 when the row belongs to that species and 0 otherwise. This explicitly follows the [AutoML engine's documented categorical preprocessing requirement](https://parsnip.tidymodels.org/reference/details_auto_ml_h2o.html).
+
+We leave numeric missing values to H2O's model-specific handling. This keeps the example simple and avoids learning imputation values across H2O's internal validation folds. The recipe is prepared using training data when we fit the workflow; the same transformations are then applied to the test data.
+
+A subtle point: agua prepares a recipe before H2O performs its internal cross-validation. If you later add learned transformations, such as imputation, feature selection, or target encoding, that internal leaderboard may not fully assess the preprocessing procedure. Use an outer resampling loop that refits the whole workflow when you need that assessment. Our untouched test set still provides a separate final evaluation.
+
+## Specify and fit the model
+
+```{r fit-automl}
+auto_spec <- auto_ml() |>
+  set_engine(
+    "h2o",
+    max_models = 10,
+    nfolds = 5,
+    sort_metric = "RMSE",
+    exclude_algos = c("DeepLearning", "XGBoost"),
+    seed = 2023
+  ) |>
+  set_mode("regression")
+
+auto_workflow <- workflow() |>
+  add_recipe(penguin_recipe) |>
+  add_model(auto_spec)
+
+auto_fit <- fit(auto_workflow, data = penguin_train)
+```
+
+Here is what the settings mean:
+
+- `max_models = 10` limits the search to ten models, excluding stacked ensembles. It is not a ten-second limit.
+- `nfolds = 5` requests five-fold cross-validation within the training data.
+- `sort_metric = "RMSE"` ranks candidates by root mean squared error; smaller is better.
+- `exclude_algos` skips deep learning to improve reproducibility and skips XGBoost for portability, including Windows setups where H2O XGBoost is unavailable.
+- `seed = 2023` controls random choices in H2O. The earlier `set.seed()` controls the R data split.
+- `set_mode("regression")` tells tidymodels that our outcome is numeric.
+
+H2O documents model-count limits and the reproducibility implications of time limits and deep learning in its [AutoML options](https://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html). Runtime still depends on the machine and package versions. For a time-budgeted exploration, you could use `max_runtime_secs = 120`, accepting that the search may differ between runs.
+
+## Inspect the leaderboard
+
+```{r leaderboard}
+extract_fit_parsnip(auto_fit)
+
+rmse_leaderboard <- rank_results(auto_fit) |>
+  filter(.metric == "rmse") |>
+  arrange(rank)
+
+rmse_leaderboard |>
+  select(algorithm, mean, rank) |>
+  head(10)
+```
+
+The table identifies the algorithms, their cross-validation RMSE (`mean`), and their ranks. Rank 1 is best for this metric. An ensemble may win, but that is not guaranteed.
+
+These are **model-selection scores from training data**, not final test results. The default prediction method uses the leader; see [agua's AutoML result helpers](https://agua.tidymodels.org/reference/automl-tools.html).
+
+## Evaluate the final model
+
+```{r evaluate}
+auto_predictions <- predict(auto_fit, new_data = penguin_test) |>
+  bind_cols(penguin_test |> select(body_mass_g))
+
+regression_metrics <- metric_set(rmse, mae)
+
+auto_scores <- regression_metrics(
+  auto_predictions, truth = body_mass_g, estimate = .pred
+) |>
+  mutate(model = "AutoML")
+
+# A simple benchmark: predict the training mean for every test row.
+baseline_predictions <- penguin_test |>
+  transmute(body_mass_g, .pred = mean(penguin_train$body_mass_g))
+
+baseline_scores <- regression_metrics(
+  baseline_predictions, truth = body_mass_g, estimate = .pred
+) |>
+  mutate(model = "Training-mean baseline")
+
+bind_rows(auto_scores, baseline_scores) |>
+  select(model, .metric, .estimate)
+```
+
+Both metrics are in grams:
+
+- **MAE:** the average size of the absolute prediction error. For illustration, an MAE of 250 would mean predictions were off by 250 grams on average; this is not a reported result from this example.
+- **RMSE:** gives more weight to large errors, so it is useful when those errors are especially undesirable.
+
+AutoML should justify its extra complexity by improving on the baseline. If it does not, investigate the data, sample size, and problem setup before expanding the search. A stronger follow-up benchmark would be a simple linear regression, evaluated under a preplanned comparison.
+
+The code prints the scores from your own run. No model scores are hard-coded here, and the winning algorithm can vary with software versions. A single small test split also has uncertainty, so avoid reading too much into tiny differences.
+
+## Inspect the predictions
+
+```{r plot-predictions}
+ggplot(auto_predictions, aes(x = body_mass_g, y = .pred)) +
+  geom_point(alpha = 0.7) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
+  coord_equal() +
+  labs(x = "Observed body mass (g)",
+       y = "Predicted body mass (g)",
+       title = "AutoML predictions on the test set") +
+  theme_minimal()
+```
+
+Points near the dashed line are accurate predictions. Points far from it are large errors. Look for patterns, such as systematically underpredicting heavier penguins. Use these checks to understand limitations; further model selection would require a new independent evaluation.
+
+## Record the software environment
+
+```{r session-info, include = FALSE}
+sessionInfo()
+```
+
+Save this output with the results when running the analysis. It helps distinguish modelling changes from package updates.
+
+## Stop the H2O server
+
+When you have finished making predictions, you can stop the local server. Run this only when the server is not supporting other work. Models held only in its memory will no longer be available afterward.
+
+```{r shutdown, eval=FALSE}
+agua::h2o_end()
+```
+
+Saving only the R workflow with `saveRDS()` is not enough to preserve server-side models for a future session. A deployment workflow also needs to export the H2O model and preserve the preprocessing procedure.
+
+# Conclusion
+
+AutoML searches across candidate models and reduces the repetitive work involved in comparing them. In this example, `agua` connects that search to a tidymodels recipe and workflow, using numeric and categorical predictors to estimate penguin body mass.
+
+Before relying on a fitted model, ask:
+
+- **Is it useful?** Compare its test performance with a simple baseline and judge whether the improvement matters.
+- **Is the evaluation fair?** Prevent leakage and keep model selection separate from the final test.
+- **Is it practical?** Consider explanation, prediction speed, and ongoing monitoring.
+
+The example has not been executed in this environment because the required R packages are not installed. When running it, examine the fitting messages, leaderboard, and test results before drawing conclusions.
+
+Thanks for reading the post until the end.
+
+Feel free to contact me through [email](mailto:jasper.jh.lok@gmail.com) or [LinkedIn](https://www.linkedin.com/in/jasper-l-13426232/) if you have any suggestions on future topics to share.
+
+Refer to this link for the [blog disclaimer](https://jasperlok.netlify.app/blog_disclaimer.html).
+
+Till next time, happy learning!
+
+```{r closing-photo, echo = FALSE}
+knitr::include_graphics("image/robot_plants.jpg")
+```
+
+Photo by <a href="https://unsplash.com/@ninjason?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Jason Leung</a> on <a href="https://unsplash.com/s/photos/robot?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>

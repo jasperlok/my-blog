@@ -1,0 +1,504 @@
+---
+title: "Does this claim look familiar? Applicability domains in R"
+description: |
+  Use binary similarity to identify unfamiliar insurance claims, understand its limitations, and check whether a review flag is useful.
+author:
+  - name: Jasper Lok
+    url: https://jasperlok.netlify.app/
+date: 2026-12-20
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 3
+    self_contained: true
+categories:
+  - Machine Learning
+  - Model Validation
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = TRUE,
+                      fig.width = 8, fig.height = 5, out.width = "100%")
+options(width = 95)
+options(pillar.width = 110)
+```
+
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/brett-jordan-MHS7g_q-6mE-unsplash.jpg")
+
+```
+
+Photo by <a href="https://unsplash.com/@brett_jordan?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Brett Jordan</a> on <a href="https://unsplash.com/photos/brown-wooden-letter-i-and-i-love-you-letter-MHS7g_q-6mE?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+
+# When should we pause before using a prediction?
+
+Imagine a claims team using a model trained on its historical motor claims. A new claim arrives from a combination of customer and vehicle categories that rarely appeared in that history. The model can still produce a number. But how much relevant experience supports it?
+
+An **applicability domain** describes the kinds of inputs for which we have supporting training experience. A domain check asks whether a new case resembles that experience. Think of it as a familiarity check before relying on a prediction.
+
+This article develops the binary-similarity approach in the [applicable vignette](https://applicable.tidymodels.org/articles/binary-data.html). We will use real insurance claims, build a familiarity score, and examine prediction errors alongside it.
+
+Three distinctions matter from the start:
+
+- **Binary means the input columns contain zero or one.** The outcome can still be a continuous claim amount.
+- **Unfamiliar does not mean wrong.** It means the chosen representation provides less evidence of comparable training experience.
+- **Familiar does not mean safe or accurate.** Important variables may be missing, the prediction model may be poor, or claim costs may have changed.
+
+A similarity cutoff creates an operational boundary. There is no universal natural boundary separating all reliable predictions from unreliable ones.
+
+# How binary similarity works
+
+## Represent each case as a checklist
+
+Suppose the following invented indicators describe two claims:
+
+| Indicator | Claim A | Claim B |
+|:--|--:|--:|
+| Private vehicle use | 1 | 1 |
+| Driver under 25 | 1 | 0 |
+| Urban area | 0 | 1 |
+| Windscreen damage | 0 | 0 |
+
+One means the condition is present; zero means it is absent. Zero must not silently mean “we do not know.”
+
+The **Jaccard similarity** counts shared presences and divides by the number of conditions present in either case:
+
+\[
+J(A,B)=\frac{\text{number of shared ones}}
+{\text{number of positions where at least one case has a one}}.
+\]
+
+Here, one condition is shared and three are present in either claim, giving $1/3$. The shared absence of windscreen damage does not contribute. Adding another hundred conditions absent from both cases would leave the score unchanged.
+
+```{r jaccard-by-hand}
+a <- c(1, 1, 0, 0)
+b <- c(1, 0, 1, 0)
+sum(a == 1 & b == 1) / sum(a == 1 | b == 1)
+```
+
+For nonempty profiles, zero means no shared presences and one means identical presences. Two entirely empty profiles give a zero denominator; handle such records explicitly instead of relying on a software convention.
+
+Jaccard is useful when a shared presence means more than a shared absence. If both yes and no carry equally meaningful evidence, a measure counting both kinds of agreement may be more appropriate. Changing which category is coded as one can change Jaccard similarity, so the coding is part of the method.
+
+## Compare one case with the training set
+
+A new claim has one pairwise similarity for every training claim. We need to summarize those comparisons:
+
+| Summary | Question it roughly answers | Limitation |
+|:--|:--|:--|
+| Mean | How familiar is this case across the portfolio? | Common groups dominate; a well-supported minority group can score low. |
+| Median, or 50th percentile | How similar is a typical training case? | Many zero comparisons can make the median uninformative. |
+| Higher quantile, such as the 90th percentile | How similar are cases toward the more similar end? | It still depends on how frequent a subgroup is; it is not a nearest-neighbour average. |
+| Maximum | Is there at least one exact or close match? | One duplicate can conceal a lack of broader support. |
+
+The [`apd_similarity()` argument reference](https://applicable.tidymodels.org/reference/apd_similarity.html) specifies `quantile = NA_real_` for the mean and a number between zero and one for a quantile. Some accompanying prose mentions a median default; we specify the mean explicitly to remove that ambiguity.
+
+The original vignette relates low within-training similarity to diversity. Diversity can improve coverage, but low similarity can also reflect noise or poor feature choices. Maximizing diversity alone does not establish that the training set adequately represents the intended population.
+
+## Turn similarity into a relative position
+
+`score()` returns `similarity` and, when requested, `similarity_pctl`. The latter is on a **0–100 scale** and places the score relative to the fitted training reference. See the [scoring reference](https://applicable.tidymodels.org/reference/score.apd_similarity.html).
+
+A percentile near five means the score is near the low end of that reference. It does **not** mean a 5% probability of correctness, a 95% probability of error, or a confidence level.
+
+There are implementation details worth knowing. In applicable 0.2.1, the [implementation](https://github.com/tidymodels/applicable/blob/main/R/similarity.R) constructs reference scores using up to 5,000 sampled training rows, compared with the full reference set, including their own matches. Percentiles are linearly interpolated between cumulative reference values and capped at zero and 100 outside the reference range. They are not an exact leave-one-out rank or a calibrated statistical p-value. Self-matches are especially problematic for a maximum-similarity summary.
+
+We therefore use a separate validation set to examine any proposed review rule. A training percentile cutoff of five need not flag exactly 5% of unseen claims, especially with tied scores.
+
+# Strengths, limitations, and practical choices
+
+| What this approach offers | What to watch |
+|:--|:--|
+| An understandable comparison of recorded characteristics. | Results depend heavily on the chosen variables and coding. |
+| A check that does not require outcomes for new claims. | It cannot detect a change in claim costs when recorded inputs stay the same. |
+| A diagnostic that can accompany many prediction models. | It does not measure the uncertainty of a particular model directly. |
+| Jaccard avoids rewarding large numbers of shared zeros. | It discards shared absences even when those absences are meaningful. |
+| Percentiles provide a relative scale within one fitted reference. | Scores from different encodings, portfolios, or summary methods are not interchangeable. |
+| A way to prioritize investigation. | Rare groups can be flagged disproportionately without having larger errors. |
+
+Feature design needs particular care:
+
+- **One-hot encoding:** give every category its own indicator. Dropping a reference category makes that category look like an absence of information to Jaccard.
+- **Numeric variables:** converting age or vehicle value into bands loses detail and creates artificial boundaries. Two ages in the same band become identical on that feature; two nearby ages on opposite sides become different.
+- **Repeated information:** including several related indicators can give one underlying characteristic extra influence. A constant-one column also increases similarities without adding discrimination.
+- **Unseen categories:** a level absent from training has no empirical support. A placeholder column that is always zero during training may be removed by the similarity method. Detect novelty separately before scoring.
+- **Missing values:** an unknown category is not an observed “no.” Choose and validate a missing-data policy rather than replacing all missing entries with zero.
+
+For genuinely continuous predictors, consider the package's [continuous-data methods](https://applicable.tidymodels.org/articles/continuous-data.html). For mixed data, a mixed-type distance or separate, validated checks may preserve more information than forcing everything into binary columns.
+
+Computation also matters: comparisons between $m$ new rows and $n$ reference rows grow with $mn$, and building a training reference can be expensive. Representative reference samples, batching, and alternative neighbour methods may help at scale, but changing the reference changes the scores and requires reassessment.
+
+# Demonstration: closed motor insurance claims
+
+## Data and prediction question
+
+We use `insuranceData::AutoClaims`: 6,773 closed automobile claims from a US insurer. `PAID` is the settlement amount in US dollars. The available descriptors include state, rating class, gender, and driver age. The state labels are anonymized codes. See the [insuranceData manual](https://cran.r-project.org/web/packages/insuranceData/insuranceData.pdf).
+
+Our illustrative question is:
+
+> When predicting the amount paid on a claim, does an unfamiliar recorded profile identify cases that deserve additional review?
+
+We use state, rating class, and age band. We omit the separate gender field, but rating class already incorporates demographic and vehicle-use information: omission of that field does not remove demographic influence. This is an educational model, not a proposed pricing or claims decision policy.
+
+This dataset contains closed claims. It cannot by itself establish claim occurrence rates, expected cost per policy, or performance on claims still open. We assume the chosen predictors would be available at the intended prediction time; the dataset does not verify that deployment assumption.
+
+## Setup and checks
+
+Run the installation once if needed, then run the remaining chunks in order.
+
+```{r install, eval=FALSE}
+install.packages(c("applicable", "insuranceData", "dplyr", "ggplot2",
+                   "rpart", "distill", "rmarkdown"))
+```
+
+```{r packages}
+library(applicable)
+library(dplyr)
+library(ggplot2)
+library(rpart)
+```
+
+```{r data-checks}
+data("AutoClaims", package = "insuranceData")
+raw <- tibble::as_tibble(AutoClaims)
+stopifnot(all(c("STATE", "CLASS", "AGE", "PAID") %in% names(raw)))
+print(summary(raw))
+print(colSums(is.na(raw)))
+
+claims <- raw |>
+  transmute(claim_id = row_number(),  # row tracker, never a predictor
+            PAID, AGE,
+            STATE = trimws(as.character(STATE)),
+            CLASS = trimws(as.character(CLASS)))
+
+# Fail visibly rather than silently dropping or imputing records.
+stopifnot(!anyNA(claims),
+          all(is.finite(claims$PAID)), all(claims$PAID >= 0),
+          all(is.finite(claims$AGE)), all(claims$AGE >= 0 & claims$AGE <= 110),
+          all(nzchar(claims$STATE)), all(nzchar(claims$CLASS)))
+
+# Fixed teaching bands, chosen before splitting or inspecting outcomes.
+claims <- claims |>
+  mutate(AGE_BAND = as.character(cut(
+    AGE, breaks = c(-Inf, 25, 45, 65, Inf), right = FALSE,
+    labels = c("under_25", "25_to_44", "45_to_64", "65_plus")
+  )))
+claims |> count(AGE_BAND) |> knitr::kable()
+```
+
+If a check fails on another dataset, investigate its coding and missingness first. Production preprocessing should handle those cases explicitly. We retain valid large claim amounts; removing them merely because they are inconvenient would change the prediction task.
+
+Inspect the age range and band counts rather than assuming a broad customer population. This dataset populates only the 45–64 and 65-plus bands in this run. The empty younger bands do not become training-supported categories merely because we named them in `cut()`.
+
+## Separate training, validation, and test data
+
+Training supplies both the model and the reference cases. Validation lets us examine the review rule. Testing provides a final assessment after choices are fixed.
+
+```{r split}
+set.seed(20261204)
+idx <- sample.int(nrow(claims))
+n_train <- floor(0.60 * length(idx))
+n_valid <- floor(0.20 * length(idx))
+train <- claims[idx[seq_len(n_train)], ]
+valid <- claims[idx[n_train + seq_len(n_valid)], ]
+test  <- claims[idx[(n_train + n_valid + 1):length(idx)], ]
+tibble(split = c("training", "validation", "test"),
+       n = c(nrow(train), nrow(valid), nrow(test)))
+```
+
+This random split is a teaching assumption. For future claims, prefer a time-based evaluation. For repeated customers or policies, consider group-based splits. The available fields do not support either check here. Identical recorded profiles can be legitimate different claims; do not automatically delete them as duplicate records.
+
+## Build binary features using training categories only
+
+We write a small encoder so that its treatment of new levels is visible. The learned vocabulary comes only from training. Each of the three variables contributes exactly one active indicator for a supported row.
+
+```{r encoder}
+feature_vars <- c("STATE", "CLASS", "AGE_BAND")
+vocabulary <- lapply(train[feature_vars], function(x) sort(unique(x)))
+
+encode_claims <- function(dat, vocabulary) {
+  supported <- rep(TRUE, nrow(dat))
+  pieces <- lapply(names(vocabulary), function(v) {
+    values <- as.character(dat[[v]])
+    supported <<- supported & !is.na(values) & values %in% vocabulary[[v]]
+    block <- outer(values, vocabulary[[v]], `==`) * 1L
+    block[is.na(block)] <- 0L
+    colnames(block) <- paste(v, vocabulary[[v]], sep = "__")
+    block
+  })
+  x <- do.call(cbind, pieces)
+  colnames(x) <- make.names(colnames(x), unique = TRUE)
+  list(x = x, supported = supported)
+}
+
+tr <- encode_claims(train, vocabulary)
+va <- encode_claims(valid, vocabulary)
+te <- encode_claims(test, vocabulary)
+stopifnot(all(tr$supported), all(tr$x %in% c(0, 1)),
+          all(rowSums(tr$x) == length(feature_vars)),
+          all(colSums(tr$x) > 0),
+          identical(colnames(tr$x), colnames(va$x)),
+          identical(colnames(tr$x), colnames(te$x)))
+
+tibble(feature = colnames(tr$x), prevalence = colMeans(tr$x)) |>
+  arrange(prevalence) |>
+  head(12)
+```
+
+The zero entries created for unknown values are placeholders only. Rows containing them are marked unsupported and will **not** be passed to the model or similarity scorer. This prevents novelty from being concealed as ordinary absence.
+
+With three complete one-hot groups, pairwise similarities take only four values: zero, $1/5$, $2/4$, and one, corresponding to zero, one, two, or three matching categories. Average similarities can vary more finely, but the underlying representation remains coarse. State, class, and age band each receive one unit of matching evidence; this is a modelling choice, not an estimate of their predictive importance.
+
+## Fit and inspect the similarity reference
+
+```{r fit-domain}
+set.seed(20261205)
+domain_mean <- apd_similarity(tr$x, quantile = NA_real_, method = "jaccard")
+domain_mean
+autoplot(domain_mean)
+```
+
+Read the plot from left to right: the horizontal axis is a summarized similarity; the vertical axis is the cumulative reference proportion. A point around 0.8 vertically means roughly 80% of the reference distribution has accumulated by that score. A steep section indicates many similar scores. This plot describes the reference; it does not show prediction accuracy.
+
+Use a wrapper to keep row order, flag unsupported categories, and check the returned scale.
+
+```{r scoring-helper}
+score_encoded <- function(object, encoded) {
+  ans <- tibble(similarity = rep(NA_real_, nrow(encoded$x)),
+                similarity_pctl = rep(NA_real_, nrow(encoded$x)))
+  ok <- which(encoded$supported)
+  if (length(ok)) {
+    ans[ok, ] <- applicable::score(
+      object, new_data = encoded$x[ok, , drop = FALSE], add_percentile = TRUE
+    )
+    stopifnot(all(is.finite(as.matrix(ans[ok, ]))),
+              all(ans$similarity[ok] >= 0 & ans$similarity[ok] <= 1),
+              all(ans$similarity_pctl[ok] >= 0 & ans$similarity_pctl[ok] <= 100))
+  }
+  ans
+}
+valid_scores <- score_encoded(domain_mean, va)
+bind_cols(valid |> select(claim_id, STATE, CLASS, AGE_BAND), valid_scores) |>
+  arrange(similarity_pctl) |>
+  head(10)
+```
+
+A small `similarity` means weak average overlap in the recorded indicators. A small `similarity_pctl` means that this average overlap is low relative to the training reference. Neither column uses `PAID`.
+
+## Check the calculation and a different summary
+
+For one validation claim, verify that the package score agrees with an explicit mean of pairwise Jaccard scores. This also helps reveal accidental column mismatches.
+
+```{r verify-score}
+i <- which(va$supported)[1]
+stopifnot(!is.na(i))
+new_x <- va$x[i, ]
+shared <- as.vector(tr$x %*% new_x)
+union <- rowSums(tr$x) + sum(new_x) - shared
+manual_mean <- mean(shared / union)
+stopifnot(isTRUE(all.equal(manual_mean, valid_scores$similarity[i],
+                          tolerance = 1e-8)))
+tibble(manual_mean, package_mean = valid_scores$similarity[i])
+
+set.seed(20261205)
+domain_q90 <- apd_similarity(tr$x, quantile = 0.90, method = "jaccard")
+valid_q90 <- score_encoded(domain_q90, va)
+tibble(mean_similarity = valid_scores$similarity,
+       q90_similarity = valid_q90$similarity) |>
+  summarise(across(everything(), list(min = ~min(.x, na.rm = TRUE),
+                                     max = ~max(.x, na.rm = TRUE))),
+            distinct_q90 = n_distinct(q90_similarity, na.rm = TRUE)) |>
+  knitr::kable(digits = 3)
+```
+
+The 90th-percentile summary has its **own** fitted reference. Do not reuse a raw mean-similarity cutoff for it. With these few categorical groups, the higher quantile may have many ties and poor resolution. We retain the mean for the main example; a fuller comparison would evaluate candidate summaries on validation data before fixing one.
+
+## Fit a prediction model separately
+
+The domain method does not predict claim payments. To examine its practical relevance, fit a small regression tree using the same binary predictors. Its settings are fixed for this tutorial; it is not a tuned benchmark.
+
+```{r severity-model}
+model_data <- data.frame(PAID = train$PAID, tr$x, check.names = FALSE)
+severity_fit <- rpart(
+  PAID ~ ., data = model_data, method = "anova",
+  control = rpart.control(cp = 0.01, minbucket = 40, maxdepth = 4, xval = 0)
+)
+terminal_nodes <- sum(severity_fit$frame$var == "<leaf>")
+tibble(terminal_nodes) |> knitr::kable()
+
+predict_supported <- function(encoded) {
+  out <- rep(NA_real_, nrow(encoded$x))
+  ok <- which(encoded$supported)
+  if (length(ok)) out[ok] <- predict(
+    severity_fit, newdata = as.data.frame(encoded$x[ok, , drop = FALSE])
+  )
+  out
+}
+
+make_results <- function(dat, encoded, scores) {
+  bind_cols(dat |> select(claim_id, PAID, STATE, CLASS, AGE_BAND), scores) |>
+    mutate(supported = encoded$supported,
+           prediction = predict_supported(encoded),
+           baseline = mean(train$PAID))
+}
+valid_results <- make_results(valid, va, valid_scores)
+```
+
+The baseline predicts the training mean for every claim. It provides a minimum comparison for squared-error prediction. We report both MAE (average absolute error) and RMSE (which emphasizes large errors), in dollars. A model need not outperform this baseline on both measures.
+
+Check `terminal_nodes` before interpreting performance. A value of one means the tree found no split satisfying these settings and predicts the training mean. That is what happens in the verified run: the two models coincide. We retain this result rather than adjusting settings after inspecting the test set. A separate modelling exercise could tune the tree or compare other severity models using training resamples and validation data.
+
+## Examine a review rule on validation data
+
+Our illustrative rule flags supported claims below the fifth similarity percentile and separately routes unknown categories to review. Five is a teaching choice, **not** a statistically established safety threshold.
+
+```{r validation-rule}
+add_review <- function(results, cutoff) {
+  results |>
+    mutate(review_reason = case_when(
+      !supported ~ "Unknown category / missing input",
+      similarity_pctl < cutoff ~ "Low similarity",
+      TRUE ~ "No domain flag"
+    ))
+}
+
+error_table <- function(results) {
+  results |>
+    group_by(review_reason) |>
+    summarise(n = n(), predicted_n = sum(is.finite(prediction)),
+              mean_paid = mean(PAID),
+              mae = if (any(is.finite(prediction)))
+                mean(abs(PAID - prediction), na.rm = TRUE) else NA_real_,
+              rmse = if (any(is.finite(prediction)))
+                sqrt(mean((PAID - prediction)^2, na.rm = TRUE)) else NA_real_,
+              .groups = "drop") |>
+    mutate(share = n / sum(n))
+}
+
+# Sensitivity analysis uses validation only.
+validation_sensitivity <- bind_rows(lapply(c(1, 5, 10), function(cutoff) {
+  error_table(add_review(valid_results, cutoff)) |>
+    mutate(cutoff_percentile = cutoff, .before = 1)
+}))
+knitr::kable(validation_sensitivity, digits = 2)
+cutoff <- 5  # Retained for illustration; freeze before examining test results.
+```
+
+Read counts and errors together. Increasing the cutoff usually increases the workload, but tied scores can produce jumps. A small flagged group yields uncertain error estimates. Unsupported rows have no model predictions, so their errors are `NA`; do not treat these as zero error.
+
+If low-similarity claims have similar or smaller errors, this experiment has not demonstrated that the flag identifies worse predictions. Larger errors in a group can also reflect larger claim amounts, rather than a causal effect of unfamiliarity. Examine `mean_paid` alongside the error metrics.
+
+In a real application, choose the rule using validation evidence, review capacity, and the consequences of missed errors. Assess uncertainty with repeated appropriate splits or resampling; learn preprocessing and the reference within each analysis fold. Do not keep changing the cutoff after seeing test outcomes.
+
+## Final test assessment
+
+We keep the original training reference and tree fixed. Refitting on training plus validation would change both scores and predictions and would require reconsidering the threshold calibration.
+
+```{r test-assessment}
+test_scores <- score_encoded(domain_mean, te)
+test_results <- make_results(test, te, test_scores) |>
+  add_review(cutoff)
+knitr::kable(error_table(test_results), digits = 2)
+
+# Compare models on exactly the same supported test rows.
+comparison <- test_results |>
+  filter(supported) |>
+  summarise(n = n(),
+            tree_mae = mean(abs(PAID - prediction)),
+            baseline_mae = mean(abs(PAID - baseline)),
+            tree_rmse = sqrt(mean((PAID - prediction)^2)),
+            baseline_rmse = sqrt(mean((PAID - baseline)^2)))
+knitr::kable(comparison, digits = 2)
+
+test_results |>
+  summarise(total_claims = n(),
+            prediction_coverage = mean(supported),
+            no_flag_share = mean(review_reason == "No domain flag"),
+            review_share = mean(review_reason != "No domain flag"))
+```
+
+In this run, the rule flags `r sum(test_results$review_reason == "Low similarity")` of `r nrow(test_results)` test claims for low similarity. The flagged group has higher MAE but lower RMSE than the unflagged group. The warning therefore does not consistently separate larger errors across metrics. With a constant prediction model, much of this comparison reflects differences in the groups' observed claim payments. The tree also provides no improvement over the baseline. These results illustrate how to assess the diagnostic; they do not validate it for operational use.
+
+Report overall coverage as well as error. Reporting only unflagged errors hides the cases sent elsewhere. A review flag does not itself reduce error: a review process or fallback must actually improve the eventual decision, and its cost and performance need separate evaluation.
+
+```{r errors-by-similarity}
+ggplot(filter(test_results, supported),
+       aes(similarity_pctl, abs(PAID - prediction))) +
+  geom_point(alpha = 0.25) +
+  geom_vline(xintercept = cutoff, linetype = "dashed") +
+  scale_y_continuous(trans = "log1p") +
+  labs(x = "Training-reference similarity percentile (0–100)",
+       y = "Absolute payment error, USD (log1p scale)",
+       title = "Does unfamiliarity coincide with larger errors?") +
+  theme_minimal()
+```
+
+Look for large errors across the whole horizontal range. Errors on the right demonstrate that familiar profiles can still have unpredictable claim costs. The transformed vertical scale keeps extreme losses from obscuring the other points; equal vertical distances are not equal dollar differences.
+
+```{r subgroup-check}
+test_results |>
+  group_by(AGE_BAND) |>
+  summarise(n = n(), review_rate = mean(review_reason != "No domain flag"),
+            mae = if (any(supported))
+              mean(abs(PAID - prediction), na.rm = TRUE) else NA_real_,
+            .groups = "drop") |>
+  knitr::kable(digits = 2)
+```
+
+Inspect state and rating class similarly, retaining counts and uncertainty. Higher review rates for a group deserve investigation; this table alone neither proves nor rules out unfair treatment.
+
+## Stress-test what the check can and cannot see
+
+Create three controlled examples from one training record. These are diagnostic inputs, not additional observed claims.
+
+```{r stress-tests}
+probe <- train[rep(1, 3), ]
+probe$STATE[2] <- "UNSEEN_STATE"
+probe$AGE[3] <- 120  # Deliberately implausible; keep its existing encoded band.
+probe_encoded <- encode_claims(probe, vocabulary)
+probe_scores <- score_encoded(domain_mean, probe_encoded)
+tibble(scenario = c("Recorded training profile", "Unseen state",
+                    "Age changed without updating encoded band"),
+       supported = probe_encoded$supported,
+       raw_age_valid = is.finite(probe$AGE) & probe$AGE >= 0 & probe$AGE <= 110) |>
+  bind_cols(probe_scores)
+
+stopifnot(!probe_encoded$supported[2],
+          is.na(probe_scores$similarity[2]),
+          isTRUE(all.equal(probe_scores$similarity[1],
+                           probe_scores$similarity[3])))
+```
+
+The unseen state is caught by the separate vocabulary check. The implausible raw age is invisible to a score that receives an unchanged age band: raw-field validation and a consistent transformation pipeline are still necessary. In deployment, regenerate all derived features from validated inputs every time. Even correctly banded ages within the same band remain indistinguishable to this representation.
+
+An exact training profile need not have mean similarity one, or the highest percentile: it is compared with the whole portfolio, not just its own match. This is why the mean can identify rarity rather than a complete lack of close neighbours.
+
+# What would make this useful in practice?
+
+Before using the check operationally, establish:
+
+1. **A meaningful representation.** Are the selected inputs available and relevant, and is ignoring shared zeros appropriate?
+2. **A relevant reference.** Does training cover the claims population, and do time or customer dependencies affect evaluation?
+3. **Evidence for the review rule.** Does the flag help find consequential errors on validation data, with enough cases to support the comparison?
+4. **A defined response.** Who investigates an unfamiliar case, what information do they obtain, and how is the final outcome measured?
+5. **Ongoing monitoring.** Track missingness, new categories, score distributions, subgroup flag rates, and eventual errors when outcomes mature. Familiar inputs do not rule out changing payment behaviour.
+
+The value of an applicability-domain check is that it makes the limits of training experience visible. Whether those limits help improve insurance decisions must be demonstrated alongside prediction performance and the cost of acting on a flag.
+
+## Reproducibility
+
+```{r session-info}
+sessionInfo()
+```
+
+Record package versions, split seeds, the feature vocabulary, the reference data version, and the selected cutoff with the fitted model. A percentile belongs to that particular configuration.
+
+
+```{r, echo = FALSE}
+knitr::include_graphics("image/raymond-petrik-OlIUGzk4His-unsplash.jpg")
+
+```
+
+
+Photo by <a href="https://unsplash.com/@raymondpetrik?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Raymond Petrik</a> on <a href="https://unsplash.com/photos/a-wooden-wax-seal-stamp-on-a-table-OlIUGzk4His?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
